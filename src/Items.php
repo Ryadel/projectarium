@@ -13,8 +13,9 @@ defined( 'ABSPATH' ) || exit;
  * Builds, queries and caches the normalized items behind the public PHP API (includes/functions.php).
  *
  * A portfolio holds tens of projects, not thousands: the published projects of a language are read once per request,
- * normalized, and filtered and sorted in PHP. With Polylang every project appears once, in the requested language,
- * or in another language when it has no translation (default language first).
+ * normalized, and filtered and sorted in PHP. With Polylang every project appears in its own language only, like any
+ * translated content: a project without a translation is not shown in the other languages, unless the
+ * projectarium_language_fallback filter turns the fallback on (default language first, then any).
  */
 final class Items {
 
@@ -137,7 +138,8 @@ final class Items {
 	}
 
 	/**
-	 * One post per translation group: the one in the language, else in the default language, else the first.
+	 * One post per translation group: the one in the language; with the fallback on, else the one in the default
+	 * language, else the first. Posts without a language are kept in every language.
 	 *
 	 * @param \WP_Post[] $posts Posts, any language.
 	 * @param string     $lang  Wanted language.
@@ -156,9 +158,26 @@ final class Items {
 
 			$groups[ $group ][ '' !== $post_lang ? $post_lang : '_' . $post->ID ] = $post;
 		}
-		$picked = array();
+		/**
+		 * Filters whether a project without a translation in the requested language is shown in another language.
+		 *
+		 * @param bool   $fallback False by default: a project is shown only in its own languages.
+		 * @param string $lang     Requested language.
+		 */
+		$fallback = (bool) apply_filters( 'projectarium_language_fallback', false, $lang );
+		$picked   = array();
 		foreach ( $groups as $group ) {
-			$picked[] = isset( $group[ $lang ] ) ? $group[ $lang ] : ( isset( $group[ $default ] ) ? $group[ $default ] : reset( $group ) );
+			if ( isset( $group[ $lang ] ) ) {
+				$picked[] = $group[ $lang ];
+			} elseif ( $fallback ) {
+				$picked[] = isset( $group[ $default ] ) ? $group[ $default ] : reset( $group );
+			} else {
+				foreach ( $group as $key => $post ) {
+					if ( '_' === substr( (string) $key, 0, 1 ) ) {
+						$picked[] = $post;
+					}
+				}
+			}
 		}
 		return $picked;
 	}
