@@ -32,3 +32,22 @@ defined( 'ABSPATH' ) || exit;
 
 const PROJECTARIUM_VERSION = '0.1.0';
 const PROJECTARIUM_FILE    = __FILE__;
+
+spl_autoload_register(
+	static function ( $class_name ) {
+		$prefix = 'Ryadel\\Projectarium\\';
+		if ( 0 === strpos( $class_name, $prefix ) ) {
+			$file = __DIR__ . '/src/' . str_replace( '\\', '/', substr( $class_name, strlen( $prefix ) ) ) . '.php';
+			if ( is_readable( $file ) ) {
+				require $file;
+			}
+		}
+	}
+);
+
+require __DIR__ . '/includes/functions.php';
+
+Ryadel\Projectarium\Plugin::boot();
+
+register_activation_hook( __FILE__, array( 'Ryadel\\Projectarium\\Plugin', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'Ryadel\\Projectarium\\Plugin', 'deactivate' ) );

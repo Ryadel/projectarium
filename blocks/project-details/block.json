@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "projectarium/project-details",
+	"title": "Project Details",
+	"category": "widgets",
+	"icon": "list-view",
+	"description": "The details box of a portfolio project: type, platforms, technologies, version, client, links.",
+	"keywords": [ "portfolio", "project" ],
+	"textdomain": "projectarium",
+	"attributes": {
+		"projectId": { "type": "integer", "default": 0 }
+	},
+	"usesContext": [ "postId", "postType" ],
+	"supports": { "html": false, "multiple": false },
+	"editorScript": "projectarium-blocks"
+}

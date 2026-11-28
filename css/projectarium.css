@@ -1,0 +1,106 @@
+/*
+ * Projectarium: minimal fallback styles, loaded only for themes without add_theme_support( 'projectarium' ).
+ * Colours and fonts come from the theme.
+ */
+
+.projectarium-projects {
+	display: grid;
+	gap: 1.5rem;
+	margin: 1.5rem 0;
+}
+
+.projectarium-projects--grid {
+	grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+
+@media (min-width: 782px) {
+	.projectarium-projects--grid.projectarium-projects--columns-2 { grid-template-columns: repeat(2, 1fr); }
+	.projectarium-projects--grid.projectarium-projects--columns-3 { grid-template-columns: repeat(3, 1fr); }
+	.projectarium-projects--grid.projectarium-projects--columns-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+.projectarium-projects--list {
+	grid-template-columns: 1fr;
+}
+
+.projectarium-projects--list .projectarium-card {
+	display: grid;
+	grid-template-columns: 8rem 1fr;
+	column-gap: 1rem;
+	align-items: start;
+}
+
+.projectarium-projects--list .projectarium-card__image {
+	grid-row: span 3;
+}
+
+.projectarium-card__image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: contain;
+	border: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+.projectarium-card__title {
+	margin: 0.5rem 0 0.25rem;
+	font-size: 1.125em;
+}
+
+.projectarium-card__meta {
+	margin: 0;
+	font-size: 0.875em;
+	opacity: 0.75;
+}
+
+.projectarium-card__text {
+	margin: 0.25rem 0 0;
+}
+
+.projectarium-details {
+	margin: 2rem 0;
+	padding: 1.25rem;
+	border: 1px solid rgba(127, 127, 127, 0.3);
+}
+
+.projectarium-details__title {
+	margin: 0 0 0.75rem;
+	font-size: 1.125em;
+}
+
+.projectarium-details__list {
+	margin: 0;
+}
+
+.projectarium-details__row {
+	display: grid;
+	grid-template-columns: minmax(7rem, 30%) 1fr;
+	gap: 0.75rem;
+	padding: 0.375rem 0;
+	border-top: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.projectarium-details__row dt {
+	font-weight: 600;
+}
+
+.projectarium-details__row dd {
+	margin: 0;
+}
+
+.projectarium-details__row ul {
+	margin: 0;
+	padding-left: 1.1em;
+}
+
+.projectarium-details__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	margin: 1rem 0 0;
+}
+
+.projectarium-details__quote {
+	margin: 1rem 0 0;
+}

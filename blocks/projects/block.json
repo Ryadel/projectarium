@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "projectarium/projects",
+	"title": "Projects",
+	"category": "widgets",
+	"icon": "portfolio",
+	"description": "A list of portfolio projects, for themes that do not present the portfolio themselves.",
+	"keywords": [ "portfolio", "products", "case studies" ],
+	"textdomain": "projectarium",
+	"attributes": {
+		"kind": { "type": "string", "enum": [ "any", "product", "solution" ], "default": "any" },
+		"status": { "type": "string", "enum": [ "active", "legacy", "any" ], "default": "active" },
+		"type": { "type": "string", "default": "" },
+		"featured": { "type": "boolean", "default": false },
+		"number": { "type": "integer", "default": 12 },
+		"layout": { "type": "string", "enum": [ "grid", "list" ], "default": "grid" },
+		"columns": { "type": "integer", "default": 3 },
+		"showImage": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "projectarium-blocks"
+}
