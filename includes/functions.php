@@ -57,7 +57,8 @@ function projectarium_get_project( $post = null ) {
 }
 
 /**
- * Related projects of a project: the chosen ones, else the active projects of the same kind sharing a type.
+ * Related projects of a project: the chosen ones, else the active projects of the same kind sharing a type, then
+ * the other open source ones.
  *
  * @param int|WP_Post|null $post   Project; default the current post.
  * @param int              $number Maximum number, -1 for all.

@@ -479,7 +479,7 @@
 				Panel,
 				{ name: 'projectarium-related', title: __( 'Related content', 'projectarium' ), className: 'projectarium-panel' },
 				el( PostTokens, { meta: meta, name: 'related', postType: data.postType, label: __( 'Related projects', 'projectarium' ) } ),
-				el( 'p', { className: 'components-base-control__help' }, __( 'Empty: projects of the same kind sharing a type.', 'projectarium' ) ),
+				el( 'p', { className: 'components-base-control__help' }, __( 'Empty: projects of the same kind sharing a type, then the other open source ones.', 'projectarium' ) ),
 				el( PostTokens, { meta: meta, name: 'related_posts', postType: 'post', label: __( 'Related posts', 'projectarium' ) } )
 			)
 		);

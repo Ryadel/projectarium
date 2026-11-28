@@ -294,6 +294,7 @@ final class Items {
 		$item = array(
 			'id'             => $id,
 			'slug'           => $post->post_name,
+			'key'            => self::group_key( $post ),
 			'language'       => Polylang::post_language( $id ),
 			'translations'   => self::translation_ids( $id ),
 			'kind'           => (string) $f( 'kind' ),
@@ -354,6 +355,23 @@ final class Items {
 		 * @param string   $lang Language of the item ('' without Polylang).
 		 */
 		return apply_filters( 'projectarium_item', $item, $post, $lang );
+	}
+
+	/**
+	 * Slug that names a project in every language: the slug of its translation in the default language, else its own.
+	 * Useful for HTML anchors and keys that must not change with the language.
+	 *
+	 * @param \WP_Post $post Project.
+	 * @return string
+	 */
+	private static function group_key( \WP_Post $post ) {
+		if ( Polylang::active() ) {
+			$default = (int) pll_get_post( $post->ID, (string) pll_default_language() );
+			if ( $default && $default !== (int) $post->ID ) {
+				return (string) get_post_field( 'post_name', $default, 'raw' );
+			}
+		}
+		return $post->post_name;
 	}
 
 	/**
@@ -466,8 +484,8 @@ final class Items {
 	}
 
 	/**
-	 * Related projects of a project: the chosen ones, else the active projects of the same kind sharing a type
-	 * (any active solution for a solution), newest first.
+	 * Related projects of a project: the chosen ones, else the active projects of the same kind sharing a type, then
+	 * the other open source ones when the project is open source (any active solution for a solution), newest first.
 	 *
 	 * @param int    $post_id Project ID (any translation).
 	 * @param int    $number  Maximum number, -1 for all.
@@ -493,21 +511,24 @@ final class Items {
 				)
 			);
 		} else {
+			// Same kind, active; solutions: any other solution; products: sharing a type first, then, both open source.
 			$types = wp_list_pluck( $self['types'], 'slug' );
-			$items = array_values(
-				array_filter(
-					self::query(
-						array(
-							'kind'    => $self['kind'],
-							'exclude' => $exclude,
-							'lang'    => $lang,
-						)
-					),
-					static function ( array $item ) use ( $self, $types ) {
-						return 'solution' === $self['kind'] || array_intersect( $types, wp_list_pluck( $item['types'], 'slug' ) );
-					}
+			$first = array();
+			$then  = array();
+			foreach ( self::query(
+				array(
+					'kind'    => $self['kind'],
+					'exclude' => $exclude,
+					'lang'    => $lang,
 				)
-			);
+			) as $item ) {
+				if ( 'solution' === $self['kind'] || array_intersect( $types, wp_list_pluck( $item['types'], 'slug' ) ) ) {
+					$first[] = $item;
+				} elseif ( $self['open_source'] && $item['open_source'] ) {
+					$then[] = $item;
+				}
+			}
+			$items = array_merge( $first, $then );
 			$items = $number >= 0 ? array_slice( $items, 0, $number ) : $items;
 		}
 		/**
