@@ -513,7 +513,7 @@ final class Jetpack {
 	private static function map_indexables( array $map ) {
 		global $wpdb;
 		$table = $wpdb->prefix . 'yoast_indexable';
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from the prefix.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from the prefix.
 		if ( $table !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) {
 			return;
 		}

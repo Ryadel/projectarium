@@ -63,7 +63,7 @@ final class Items {
 				'open_source' => null,
 				'type'        => '',
 				'include'     => array(),
-				'exclude'     => array(),
+				'exclude'     => array(), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- filtered in PHP by query(), not a WP_Query argument.
 				'orderby'     => 'release',
 				'order'       => '',
 				'number'      => -1,
@@ -522,7 +522,7 @@ final class Items {
 			$items = self::query(
 				array(
 					'include' => $self['related'],
-					'exclude' => $exclude,
+					'exclude' => $exclude, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- filtered in PHP by query(), not a WP_Query argument.
 					'status'  => 'any',
 					'orderby' => 'include',
 					'number'  => $number,
@@ -537,7 +537,7 @@ final class Items {
 			foreach ( self::query(
 				array(
 					'kind'    => $self['kind'],
-					'exclude' => $exclude,
+					'exclude' => $exclude, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- filtered in PHP by query(), not a WP_Query argument.
 					'lang'    => $lang,
 				)
 			) as $item ) {

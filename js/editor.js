@@ -106,7 +106,16 @@
 	var c = wp.components;
 	var useSelect = wp.data.useSelect;
 	var useDispatch = wp.data.useDispatch;
-	var Panel = ( wp.editor && wp.editor.PluginDocumentSettingPanel ) || ( wp.editPost && wp.editPost.PluginDocumentSettingPanel );
+	var DocumentPanel = ( wp.editor && wp.editor.PluginDocumentSettingPanel ) || ( wp.editPost && wp.editPost.PluginDocumentSettingPanel );
+
+	// A document panel whose controls are spaced evenly: they have no bottom margin of their own (__nextHasNoMarginBottom).
+	function Panel( props ) {
+		return el(
+			DocumentPanel,
+			{ name: props.name, title: props.title, className: props.className },
+			el( 'div', { className: 'projectarium-fields', style: { display: 'flex', flexDirection: 'column', gap: '16px' } }, props.children )
+		);
+	}
 	var MediaUpload = ( wp.blockEditor && wp.blockEditor.MediaUpload ) || ( wp.editor && wp.editor.MediaUpload );
 	var MediaUploadCheck = ( wp.blockEditor && wp.blockEditor.MediaUploadCheck ) || ( wp.editor && wp.editor.MediaUploadCheck );
 	var F = data.fields;

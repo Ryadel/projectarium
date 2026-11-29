@@ -1,20 +1,91 @@
 === Projectarium ===
 Contributors: neilgaiman
-Tags: portfolio, projects, case studies, products, rest api
+Tags: portfolio, projects, case studies, products, jetpack
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Portfolio data for your theme: own products and client work, with fields, taxonomies and REST API.
+Portfolio data for your theme: your own products and the work you do for clients, with fields, taxonomies, REST API and a Jetpack migration.
 
 == Description ==
 
-Work in progress.
+Projectarium stores your portfolio and leaves the presentation to your theme. It handles two kinds of projects: **products** you make and maintain, and **custom solutions** you built for a client.
+
+**Projects**
+
+* A Projects content type with types, technologies and clients.
+* Fields for what a portfolio page usually shows: label, lead, platforms, version and release date, license, languages, website and repository, download and trial links, call-to-action buttons, official links, related projects and articles. Solutions also have the client, what was done, and a quote.
+* Clients with logo, website, sector and description, reused across solutions. They have no public pages.
+* Status (active or legacy), featured projects and manual order.
+* Every field is available in the block editor and in the REST API.
+
+**For themes**
+
+A theme declares `add_theme_support( 'projectarium' )` and reads ready-made data with a small PHP API, such as `projectarium_get_projects()` and `projectarium_get_project()`. The plugin then prints nothing on the front end.
+
+Other themes get two blocks, **Projects** and **Project Details**, and a details box after the content of each project, with minimal CSS.
+
+**Portfolio index**
+
+Pick a page as the portfolio index. The archive of the content type redirects to it, and its filters (products or solutions, type) use readable query parameters.
+
+**Multilingual with Polylang**
+
+Projects, types, technologies and clients are translatable. Fields that do not depend on the language, such as the version or the repository, stay in sync across translations. A project is listed only in the languages it is written in.
+
+**Migration from Jetpack Portfolio**
+
+Move your Jetpack portfolio projects to Projectarium in place: same IDs, same URLs, same translations, with their types, tags, menus and Yoast SEO data. Try it first with a dry run; you can go back at any time.
+
+== Installation ==
+
+1. Install and activate Projectarium.
+2. Go to **Projects > Settings** to choose the portfolio index page and the URL bases.
+3. If you used Jetpack Portfolio, run the migration from the same page or with WP-CLI.
+
+== Frequently Asked Questions ==
+
+= Does it work with my theme? =
+
+Yes. Without theme support, each project page shows a details box after the content, and you can use the Projects block on any page. Themes that support Projectarium present the data in their own way.
+
+= How does a theme support Projectarium? =
+
+It declares `add_theme_support( 'projectarium' )` and reads the projects with the functions in `includes/functions.php`, for example:
+
+`projectarium_get_projects( array( 'kind' => 'product', 'featured' => true ) );`
+
+Each project comes back as an array with every field, already normalized and in the current language.
+
+= How do I migrate from Jetpack Portfolio? =
+
+Back up your site first. Then use **Projects > Settings > Migration from Jetpack**, or WP-CLI:
+
+`wp projectarium migrate-jetpack --dry-run`
+`wp projectarium migrate-jetpack --disable-jetpack-portfolio`
+
+Projects keep their IDs and URLs. `--solutions=<slugs>` marks some projects as custom solutions, `--meta-map=_subtitle:lead` copies an existing field into a Projectarium one, and `--revert` goes back to Jetpack.
+
+= What happens to a project that is not translated? =
+
+With Polylang, it is shown only in its own language, like any other translated content. A theme can show it in the other languages too with the `projectarium_language_fallback` filter.
+
+= What happens to my data if I delete the plugin? =
+
+By default, projects, terms and fields stay in the database: they are your content. Only the settings of the plugin are deleted. To remove everything, turn on **Delete every project, project type, technology and client when the plugin is deleted** in **Projects > Settings** before deleting it.
+
+== Screenshots ==
+
+1. The Projects list, with kind, featured, status and year columns, and a filter by kind.
+2. The project fields in the block editor.
+3. Projects > Settings: index page, URL bases and the migration from Jetpack.
+4. The details box on a project page, with a theme that does not support Projectarium.
+5. The Projects block on the portfolio index page, with the same theme.
 
 == Changelog ==
 
-= 0.1.0 =
-* Skeleton.
+= 1.0.0 =
+* First release: projects with types, technologies and clients, fields in the editor and REST API, PHP API for themes, blocks for other themes, index page, Polylang support, migration from Jetpack Portfolio.
