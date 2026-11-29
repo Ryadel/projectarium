@@ -4,7 +4,7 @@ Tags: portfolio, projects, case studies, products, jetpack
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,9 @@ By default, projects, terms and fields stay in the database: they are your conte
 5. The Projects block on the portfolio index page, with the same theme.
 
 == Changelog ==
+
+= 1.0.1 =
+* Jetpack migration: the record of what changed is saved before each change, so an interrupted migration can always be reverted completely. The revert reports success only when everything is back.
 
 = 1.0.0 =
 * First release: projects with types, technologies and clients, fields in the editor and REST API, PHP API for themes, blocks for other themes, index page, Polylang support, migration from Jetpack Portfolio.

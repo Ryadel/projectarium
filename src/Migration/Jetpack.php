@@ -195,23 +195,30 @@ final class Jetpack {
 			'added_meta'     => array(),
 			'jetpack_option' => get_option( 'jetpack_portfolio', null ),
 		);
-		// Saved first: if anything below fails, the revert still knows what to undo.
+		// Saved first, and again before every write whose previous value it must keep: if the migration stops at any
+		// point, the revert still knows everything that was changed.
 		update_option( self::RECORD, $record, false );
+		self::step( 'record' );
 
 		if ( $post_ids ) {
 			$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->posts} SET post_type = %s WHERE post_type = %s", Content::POST_TYPE, 'jetpack-portfolio' ) );
 		}
+		self::step( 'posts' );
 		foreach ( $tt_ids as $taxonomy => $ids ) {
 			if ( $ids ) {
 				$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->term_taxonomy} SET taxonomy = %s WHERE taxonomy = %s", self::KEYS[ $taxonomy ], $taxonomy ) );
 			}
 		}
+		self::step( 'terms' );
 		foreach ( $menu_meta as $row ) {
 			$wpdb->update( $wpdb->postmeta, array( 'meta_value' => self::KEYS[ $row->meta_value ] ), array( 'meta_id' => (int) $row->meta_id ) );
 		}
+		self::step( 'menus' );
 		$wpdb->query( "UPDATE {$wpdb->postmeta} SET meta_key = REPLACE(meta_key, 'jetpack-portfolio-type', 'projectarium_type') WHERE meta_key = '_yoast_wpseo_primary_jetpack-portfolio-type'" );
 		$wpdb->query( "UPDATE {$wpdb->postmeta} SET meta_key = REPLACE(meta_key, 'jetpack-portfolio-tag', 'projectarium_tag') WHERE meta_key = '_yoast_wpseo_primary_jetpack-portfolio-tag'" );
+		self::step( 'yoast_meta' );
 		self::map_indexables( self::KEYS );
+		self::step( 'indexables' );
 		// phpcs:enable
 
 		// The rows changed under the object cache: what is cached (post type, meta keys, terms) is stale.
@@ -220,31 +227,57 @@ final class Jetpack {
 		}
 		wp_cache_flush();
 
-		$record['polylang']     = self::map_polylang( self::KEYS );
-		$record['wpseo_titles'] = self::map_wpseo_titles( self::KEYS );
+		// Polylang and Yoast SEO settings: the previous values go in the record before the options are written.
+		$record['polylang'] = self::polylang_lists();
+		if ( null !== $record['polylang'] ) {
+			update_option( self::RECORD, $record, false );
+			self::map_polylang( self::KEYS );
+			self::step( 'polylang' );
+		}
+		$record['wpseo_titles'] = self::wpseo_titles_previous( self::KEYS );
+		if ( $record['wpseo_titles'] ) {
+			update_option( self::RECORD, $record, false );
+			self::map_wpseo_titles( self::KEYS );
+			self::step( 'wpseo_titles' );
+		}
 		if ( null !== $record['jetpack_option'] && get_option( 'jetpack_portfolio' ) ) {
 			update_option( 'jetpack_portfolio', 0 );
+			self::step( 'jetpack_option' );
 		}
 		Settings::update( self::BASES );
+		self::step( 'settings' );
 
-		// Fields: kind of the custom solutions, primary type from Yoast, mapped meta.
+		// Fields: kind of the custom solutions, primary type from Yoast, mapped meta. Only fields without a value are
+		// set, and each post's list is in the record before its fields are added.
 		foreach ( $post_ids as $post_id ) {
-			$added = array();
-			if ( in_array( $post_id, $solution_ids, true ) && self::add_field( $post_id, 'kind', 'solution' ) ) {
-				$added[] = 'kind';
+			$values = array();
+			if ( in_array( $post_id, $solution_ids, true ) ) {
+				$values['kind'] = 'solution';
 			}
 			$primary = (int) get_post_meta( $post_id, '_yoast_wpseo_primary_projectarium_type', true );
-			if ( $primary && self::add_field( $post_id, 'primary_type', $primary ) ) {
-				$added[] = 'primary_type';
+			if ( $primary ) {
+				$values['primary_type'] = $primary;
 			}
 			foreach ( (array) $options['meta_map'] as $from => $field ) {
 				$value = get_post_meta( $post_id, $from, true );
-				if ( '' !== $value && null !== $value && self::add_field( $post_id, $field, $value ) ) {
-					$added[] = $field;
+				if ( '' !== $value && null !== $value && ! isset( $values[ $field ] ) ) {
+					$values[ $field ] = $value;
 				}
 			}
-			if ( $added ) {
-				$record['added_meta'][ $post_id ] = $added;
+			$values = array_filter(
+				$values,
+				static function ( $field ) use ( $post_id ) {
+					return ! metadata_exists( 'post', $post_id, Fields::key( $field ) );
+				},
+				ARRAY_FILTER_USE_KEY
+			);
+			if ( $values ) {
+				$record['added_meta'][ $post_id ] = array_keys( $values );
+				update_option( self::RECORD, $record, false );
+				foreach ( $values as $field => $value ) {
+					self::add_field( $post_id, $field, $value );
+				}
+				self::step( 'fields' );
 			}
 			clean_post_cache( $post_id );
 		}
@@ -257,6 +290,7 @@ final class Jetpack {
 		update_option( Settings::FLUSH_OPTION, 1 );
 		Items::flush();
 		wp_cache_flush();
+		self::step( 'done' );
 
 		$result['ok']         = true;
 		$result['messages'][] = __( 'Migration done. Permalinks are rebuilt on the next request.', 'projectarium' );
@@ -343,7 +377,7 @@ final class Jetpack {
 			}
 		}
 		$titles = self::raw_option( 'wpseo_titles' );
-		if ( is_array( $titles ) && $record['wpseo_titles'] ) {
+		if ( is_array( $titles ) && ! empty( $record['wpseo_titles'] ) ) {
 			foreach ( (array) $record['wpseo_titles'] as $key => $value ) {
 				if ( null === $value ) {
 					unset( $titles[ $key ] );
@@ -370,9 +404,18 @@ final class Jetpack {
 			delete_option( $taxonomy . '_children' );
 			delete_option( self::KEYS[ $taxonomy ] . '_children' );
 		}
-		delete_option( self::RECORD );
 		Items::flush();
 		wp_cache_flush();
+
+		// Success only when everything the record says was changed is back; otherwise the record stays, and the revert
+		// can run again (every step is idempotent).
+		$problems = self::revert_problems( $record );
+		if ( $problems ) {
+			$result['messages']   = array_merge( $result['messages'], $problems );
+			$result['messages'][] = __( 'The revert is incomplete: the record of the migration was kept. Run the revert again after fixing the cause.', 'projectarium' );
+			return $result;
+		}
+		delete_option( self::RECORD );
 
 		$result['ok']         = true;
 		$result['messages'][] = __( 'Migration reverted. Permalinks are rebuilt on the next request.', 'projectarium' );
@@ -418,20 +461,109 @@ final class Jetpack {
 	}
 
 	/**
-	 * Replaces the keys in the translated post types and taxonomies of Polylang.
+	 * Marks the end of a write of the migration.
 	 *
-	 * @param array $map Old key => new key.
-	 * @return array|null The previous lists, null when Polylang has no settings.
+	 * @param string $step Step just written: record, posts, terms, menus, yoast_meta, indexables, polylang,
+	 *                     wpseo_titles, jetpack_option, settings, fields (once per post with fields), done.
+	 * @return void
 	 */
-	private static function map_polylang( array $map ) {
+	private static function step( $step ) {
+		/**
+		 * Fires after each write of the Jetpack migration, when the record already holds what it changed. The tests
+		 * use it to stop the migration at every step and check that the revert brings everything back.
+		 *
+		 * @param string $step Step just written.
+		 */
+		do_action( 'projectarium_migration_step', $step );
+	}
+
+	/**
+	 * What the revert could not bring back, as messages.
+	 *
+	 * @param array $record Record of the migration.
+	 * @return string[]
+	 */
+	private static function revert_problems( array $record ) {
+		global $wpdb;
+		$problems = array();
+		$posts    = array_map( 'intval', (array) $record['posts'] );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- checks after the revert; $in holds only %d placeholders.
+		if ( $posts ) {
+			$in = implode( ',', array_fill( 0, count( $posts ), '%d' ) );
+			if ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = %s AND ID IN ($in)", array_merge( array( Content::POST_TYPE ), $posts ) ) ) ) {
+				$problems[] = __( 'Some entries still have the post type of the plugin.', 'projectarium' );
+			}
+		}
+		foreach ( (array) $record['tt_ids'] as $taxonomy => $ids ) {
+			$ids = array_map( 'intval', (array) $ids );
+			if ( $ids ) {
+				$in = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+				if ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->term_taxonomy} WHERE taxonomy <> %s AND term_taxonomy_id IN ($in)", array_merge( array( $taxonomy ), $ids ) ) ) ) {
+					/* translators: %s: taxonomy. */
+					$problems[] = sprintf( __( 'Some terms are not back in %s.', 'projectarium' ), $taxonomy );
+				}
+			}
+		}
+		$menu = array_map( 'intval', (array) $record['menu_meta'] );
+		if ( $menu ) {
+			$in = implode( ',', array_fill( 0, count( $menu ), '%d' ) );
+			if ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_value IN (%s, %s, %s) AND meta_id IN ($in)", array_merge( array_values( self::KEYS ), $menu ) ) ) ) {
+				$problems[] = __( 'Some menu items still point to the plugin.', 'projectarium' );
+			}
+		}
+		// phpcs:enable
+		foreach ( (array) $record['added_meta'] as $post_id => $fields ) {
+			foreach ( (array) $fields as $field ) {
+				if ( metadata_exists( 'post', (int) $post_id, Fields::key( $field ) ) ) {
+					$problems[] = __( 'Some fields added by the migration are still there.', 'projectarium' );
+					break 2;
+				}
+			}
+		}
+		if ( is_array( $record['polylang'] ) && self::polylang_lists() !== $record['polylang'] ) {
+			$problems[] = __( 'The Polylang settings could not be restored.', 'projectarium' );
+		}
+		if ( ! empty( $record['wpseo_titles'] ) ) {
+			$titles = self::raw_option( 'wpseo_titles' );
+			foreach ( (array) $record['wpseo_titles'] as $key => $value ) {
+				$current = is_array( $titles ) && array_key_exists( $key, $titles ) ? $titles[ $key ] : null;
+				if ( ! is_array( $titles ) || $current !== $value ) {
+					$problems[] = __( 'The Yoast SEO settings could not be restored.', 'projectarium' );
+					break;
+				}
+			}
+		}
+		return $problems;
+	}
+
+	/**
+	 * Translated post types and taxonomies of Polylang.
+	 *
+	 * @return array|null Keys post_types and taxonomies; null when Polylang has no settings.
+	 */
+	private static function polylang_lists() {
 		$options = get_option( 'polylang' );
 		if ( ! is_array( $options ) ) {
 			return null;
 		}
-		$before = array(
+		return array(
 			'post_types' => (array) ( $options['post_types'] ?? array() ),
 			'taxonomies' => (array) ( $options['taxonomies'] ?? array() ),
 		);
+	}
+
+	/**
+	 * Replaces the keys in the translated post types and taxonomies of Polylang.
+	 *
+	 * @param array $map Old key => new key.
+	 * @return void
+	 */
+	private static function map_polylang( array $map ) {
+		$options = get_option( 'polylang' );
+		$before  = self::polylang_lists();
+		if ( ! is_array( $options ) || null === $before ) {
+			return;
+		}
 		foreach ( array( 'post_types', 'taxonomies' ) as $list ) {
 			$options[ $list ] = array_values(
 				array_unique(
@@ -445,7 +577,24 @@ final class Jetpack {
 			);
 		}
 		update_option( 'polylang', $options );
-		return $before;
+	}
+
+	/**
+	 * Previous values of the Yoast SEO settings that map_wpseo_titles() is going to write.
+	 *
+	 * @param array $map Old key => new key.
+	 * @return array New key => its current value (null when it does not exist).
+	 */
+	private static function wpseo_titles_previous( array $map ) {
+		$titles   = self::raw_option( 'wpseo_titles' );
+		$previous = array();
+		foreach ( is_array( $titles ) ? $titles : array() as $key => $value ) {
+			if ( false !== strpos( (string) $key, 'jetpack-portfolio' ) ) {
+				$new_key              = strtr( (string) $key, $map );
+				$previous[ $new_key ] = array_key_exists( $new_key, $titles ) ? $titles[ $new_key ] : null;
+			}
+		}
+		return $previous;
 	}
 
 	/**
@@ -453,26 +602,24 @@ final class Jetpack {
 	 * replace what Yoast SEO may have set for the new keys by default when the plugin was activated.
 	 *
 	 * @param array $map Old key => new key.
-	 * @return array New key => its previous value (null when it did not exist), for the revert.
+	 * @return void
 	 */
 	private static function map_wpseo_titles( array $map ) {
 		$titles = self::raw_option( 'wpseo_titles' );
 		if ( ! is_array( $titles ) ) {
-			return array();
+			return;
 		}
-		$previous = array();
+		$changed = false;
 		foreach ( $titles as $key => $value ) {
 			if ( false === strpos( (string) $key, 'jetpack-portfolio' ) ) {
 				continue;
 			}
-			$new_key              = strtr( (string) $key, $map );
-			$previous[ $new_key ] = array_key_exists( $new_key, $titles ) ? $titles[ $new_key ] : null;
-			$titles[ $new_key ]   = is_string( $value ) && isset( $map[ $value ] ) ? $map[ $value ] : $value;
+			$titles[ strtr( (string) $key, $map ) ] = is_string( $value ) && isset( $map[ $value ] ) ? $map[ $value ] : $value;
+			$changed                                = true;
 		}
-		if ( $previous ) {
+		if ( $changed ) {
 			self::save_raw_option( 'wpseo_titles', $titles );
 		}
-		return $previous;
 	}
 
 	/**
