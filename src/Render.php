@@ -10,8 +10,9 @@ namespace Ryadel\Projectarium;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Minimal, escaped markup: the details box of a project and a list of projects. Themes that declare
- * `add_theme_support( 'projectarium' )` never get it, except through a block placed on purpose.
+ * Minimal markup: the details box of a project and a list of projects, printed by the overridable templates of
+ * `templates/`. Themes that declare `add_theme_support( 'projectarium' )` never get it, except through a block placed
+ * on purpose.
  */
 final class Render {
 
@@ -135,71 +136,77 @@ final class Render {
 	}
 
 	/**
-	 * The details box of a project.
+	 * Arguments of the details template: rows, buttons and links, quote.
+	 *
+	 * @param array $item Normalized item.
+	 * @return array { item, rows, links, quote }.
+	 */
+	public static function details_args( array $item ) {
+		$links = array();
+		foreach ( $item['cta'] as $link ) {
+			$links[] = self::link( $link, 'cta' );
+		}
+		if ( $item['trial'] ) {
+			$links[] = self::link( array_merge( $item['trial'], array( 'new_tab' => false ) ), 'trial' );
+		}
+		foreach ( $item['links'] as $link ) {
+			$links[] = self::link( $link, 'link' );
+		}
+		$quote = null;
+		if ( $item['quote'] ) {
+			$quote = array(
+				'text' => $item['quote']['text'],
+				'cite' => trim( $item['quote']['author'] . ( '' !== $item['quote']['role'] ? ', ' . $item['quote']['role'] : '' ), ', ' ),
+			);
+		}
+		return array(
+			'item'  => $item,
+			'rows'  => self::detail_rows( $item ),
+			'links' => $links,
+			'quote' => $quote,
+		);
+	}
+
+	/**
+	 * A button or link of a project, with the host as label when it has none.
+	 *
+	 * @param array  $link { label, url, new_tab? }.
+	 * @param string $kind cta, trial or link.
+	 * @return array { label, url, new_tab, kind }.
+	 */
+	public static function link( array $link, $kind ) {
+		$label = isset( $link['label'] ) ? (string) $link['label'] : '';
+		return array(
+			'label'   => '' !== $label ? $label : (string) wp_parse_url( $link['url'], PHP_URL_HOST ),
+			'url'     => (string) $link['url'],
+			'new_tab' => ! empty( $link['new_tab'] ),
+			'kind'    => $kind,
+		);
+	}
+
+	/**
+	 * The details box of a project (template "details").
 	 *
 	 * @param array $item Normalized item.
 	 * @return string HTML, '' when there is nothing to show.
 	 */
 	public static function details( array $item ) {
-		$rows = self::detail_rows( $item );
-		$cta  = $item['cta'];
-		if ( $item['trial'] ) {
-			$cta[] = array(
-				'label'   => $item['trial']['label'],
-				'url'     => $item['trial']['url'],
-				'new_tab' => false,
-			);
-		}
-		if ( ! $rows && ! $cta && ! $item['links'] && ! $item['quote'] ) {
+		$args = self::details_args( $item );
+		if ( ! $args['rows'] && ! $args['links'] && ! $args['quote'] ) {
 			return '';
 		}
-		$html = '<aside class="projectarium-details"><h2 class="projectarium-details__title">' . esc_html__( 'Project details', 'projectarium' ) . '</h2>';
-		if ( $rows ) {
-			$html .= '<dl class="projectarium-details__list">';
-			foreach ( $rows as $row ) {
-				$html .= '<div class="projectarium-details__row"><dt>' . esc_html( $row['label'] ) . '</dt><dd>';
-				if ( ! empty( $row['list'] ) ) {
-					$html .= '<ul>';
-					foreach ( (array) $row['list'] as $entry ) {
-						$html .= '<li>' . esc_html( $entry ) . '</li>';
-					}
-					$html .= '</ul>';
-				} elseif ( ! empty( $row['url'] ) ) {
-					$html .= '<a href="' . esc_url( $row['url'] ) . '">' . esc_html( $row['value'] ) . '</a>';
-				} else {
-					$html .= esc_html( $row['value'] );
-				}
-				$html .= '</dd></div>';
-			}
-			$html .= '</dl>';
-		}
-		$links = array();
-		foreach ( array_merge( $cta, $item['links'] ) as $link ) {
-			$label   = '' !== $link['label'] ? $link['label'] : wp_parse_url( $link['url'], PHP_URL_HOST );
-			$target  = ! empty( $link['new_tab'] ) ? ' target="_blank" rel="noopener"' : '';
-			$links[] = '<a class="projectarium-details__link" href="' . esc_url( $link['url'] ) . '"' . $target . '>' . esc_html( $label ) . '</a>';
-		}
-		if ( $links ) {
-			$html .= '<p class="projectarium-details__links">' . implode( ' ', $links ) . '</p>';
-		}
-		if ( $item['quote'] ) {
-			$cite  = trim( $item['quote']['author'] . ( '' !== $item['quote']['role'] ? ', ' . $item['quote']['role'] : '' ), ', ' );
-			$html .= '<blockquote class="projectarium-details__quote"><p>' . esc_html( $item['quote']['text'] ) . '</p>';
-			$html .= '' !== $cite ? '<cite>' . esc_html( $cite ) . '</cite>' : '';
-			$html .= '</blockquote>';
-		}
-		return $html . '</aside>';
+		return Templates::render( 'details', $args );
 	}
 
 	/**
-	 * A list of projects.
+	 * A list of projects (templates "projects" and "card").
 	 *
 	 * @param array[] $items   Normalized items.
 	 * @param array   $options { layout: grid|list, columns: 2-4, show_image: bool }.
 	 * @return string HTML.
 	 */
 	public static function projects( array $items, array $options = array() ) {
-		$options = wp_parse_args(
+		$options               = wp_parse_args(
 			$options,
 			array(
 				'layout'     => 'grid',
@@ -207,37 +214,85 @@ final class Render {
 				'show_image' => true,
 			)
 		);
-		if ( ! $items ) {
-			return '<p class="projectarium-projects__empty">' . esc_html__( 'No projects yet.', 'projectarium' ) . '</p>';
+		$options['layout']     = 'list' === $options['layout'] ? 'list' : 'grid';
+		$options['columns']    = max( 2, min( 4, (int) $options['columns'] ) );
+		$options['show_image'] = (bool) $options['show_image'];
+		return Templates::render(
+			'projects',
+			array(
+				'items'   => array_values( $items ),
+				'options' => $options,
+			)
+		);
+	}
+
+	/**
+	 * Buttons and links of a project (template "links").
+	 *
+	 * @param array  $item Normalized item.
+	 * @param string $show all, actions (buttons and trial) or links (official links).
+	 * @return string HTML, '' when there is nothing to show.
+	 */
+	public static function links( array $item, $show = 'all' ) {
+		$links = array();
+		foreach ( self::details_args( $item )['links'] as $link ) {
+			if ( 'all' === $show || ( 'links' === $show ) === ( 'link' === $link['kind'] ) ) {
+				$links[] = $link;
+			}
 		}
-		$layout  = 'list' === $options['layout'] ? 'list' : 'grid';
-		$columns = max( 2, min( 4, (int) $options['columns'] ) );
-		$html    = sprintf( '<div class="projectarium-projects projectarium-projects--%1$s projectarium-projects--columns-%2$d">', esc_attr( $layout ), $columns );
-		foreach ( $items as $item ) {
-			$meta  = array_filter( array( $item['tag'], $item['year'] ) );
-			$html .= '<article class="projectarium-card projectarium-card--' . esc_attr( $item['kind'] ) . '">';
-			if ( $options['show_image'] && $item['image'] ) {
-				$html .= '<a class="projectarium-card__image" href="' . esc_url( $item['url'] ) . '" tabindex="-1" aria-hidden="true">';
-				$html .= wp_get_attachment_image(
-					$item['image']['id'],
-					'medium_large',
-					false,
-					array(
-						'alt'     => '',
-						'loading' => 'lazy',
-					)
-				);
-				$html .= '</a>';
-			}
-			$html .= '<h3 class="projectarium-card__title"><a href="' . esc_url( $item['url'] ) . '">' . esc_html( $item['title'] ) . '</a></h3>';
-			if ( $meta ) {
-				$html .= '<p class="projectarium-card__meta">' . esc_html( implode( ' · ', $meta ) ) . '</p>';
-			}
-			if ( '' !== $item['text'] ) {
-				$html .= '<p class="projectarium-card__text">' . esc_html( $item['text'] ) . '</p>';
-			}
-			$html .= '</article>';
+		if ( ! $links ) {
+			return '';
 		}
-		return $html . '</div>';
+		return Templates::render(
+			'links',
+			array(
+				'item'  => $item,
+				'links' => $links,
+				'show'  => $show,
+			)
+		);
+	}
+
+	/**
+	 * The fields a list block can show, with their labels.
+	 *
+	 * @return string[] field => label.
+	 */
+	public static function list_fields() {
+		return array(
+			'platforms'    => __( 'Platforms', 'projectarium' ),
+			'technologies' => __( 'Technologies', 'projectarium' ),
+			'types'        => __( 'Project types', 'projectarium' ),
+			'clients'      => __( 'Clients', 'projectarium' ),
+			'deliverables' => __( 'What we did', 'projectarium' ),
+		);
+	}
+
+	/**
+	 * A list field of a project (template "list").
+	 *
+	 * @param array  $item   Normalized item.
+	 * @param string $field  platforms, technologies, types, clients or deliverables.
+	 * @param string $layout list or inline.
+	 * @return string HTML, '' when the field is empty or unknown.
+	 */
+	public static function field_list( array $item, $field, $layout = 'list' ) {
+		if ( ! isset( self::list_fields()[ $field ] ) ) {
+			return '';
+		}
+		$values = in_array( $field, array( 'platforms', 'deliverables' ), true ) ? $item[ $field ] : wp_list_pluck( $item[ $field ], 'name' );
+		$values = array_values( array_filter( array_map( 'strval', (array) $values ), 'strlen' ) );
+		if ( ! $values ) {
+			return '';
+		}
+		return Templates::render(
+			'list',
+			array(
+				'item'   => $item,
+				'field'  => $field,
+				'values' => $values,
+				'layout' => 'inline' === $layout ? 'inline' : 'list',
+			)
+		);
 	}
 }

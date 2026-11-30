@@ -38,6 +38,9 @@ final class Plugin {
 		Polylang::register_hooks();
 		Frontend::register_hooks();
 		Blocks::register_hooks();
+		Bindings::register_hooks();
+		Query_Loop::register_hooks();
+		Patterns::register_hooks();
 		if ( is_admin() ) {
 			Admin\Settings_Page::register_hooks();
 			Admin\Editor::register_hooks();

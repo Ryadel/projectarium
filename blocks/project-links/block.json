@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "projectarium/project-links",
+	"title": "Project Links",
+	"category": "widgets",
+	"icon": "button",
+	"description": "The buttons and links of a portfolio project: download, trial, official links.",
+	"keywords": [ "portfolio", "project", "buttons" ],
+	"textdomain": "projectarium",
+	"attributes": {
+		"projectId": { "type": "integer", "default": 0 },
+		"show": { "type": "string", "enum": [ "all", "actions", "links" ], "default": "all" }
+	},
+	"usesContext": [ "postId", "postType" ],
+	"supports": { "html": false, "align": true, "spacing": { "margin": true } },
+	"editorScript": "projectarium-blocks"
+}

@@ -134,3 +134,15 @@ function projectarium_current_filter() {
 function projectarium_theme_supports() {
 	return current_theme_supports( 'projectarium' );
 }
+
+/**
+ * HTML of a Projectarium template: the copy in `projectarium/<name>.php` of the theme, else the plugin's.
+ * Useful inside an overridden template, for example to print a card from the "projects" template.
+ *
+ * @param string $name Template name: details, projects, card, links or list.
+ * @param array  $args Arguments of the template (see the header of each file in the plugin's `templates/`).
+ * @return string Escaped HTML, '' for an unknown name.
+ */
+function projectarium_get_template( $name, $args = array() ) {
+	return \Ryadel\Projectarium\Templates::render( $name, (array) $args );
+}

@@ -63,17 +63,46 @@ final class Frontend {
 	}
 
 	/**
-	 * Adds the details box after the text of a single project, in the main loop.
+	 * Whether a piece of block markup already shows project data: a Projectarium block about the project, or a block
+	 * bound to a project field.
+	 *
+	 * @param string $markup Block markup.
+	 * @return bool
+	 */
+	public static function shows_project_data( $markup ) {
+		$markup = (string) $markup;
+		foreach ( array( 'project-details', 'project-links', 'project-list' ) as $name ) {
+			if ( false !== strpos( $markup, '<!-- wp:projectarium/' . $name ) ) {
+				return true;
+			}
+		}
+		return false !== strpos( $markup, '"source":"' . Bindings::SOURCE . '"' ) || false !== strpos( $markup, '"source":"projectarium\/field"' );
+	}
+
+	/**
+	 * Adds the details box after the text of a single project, in the main loop. It is left out when the project
+	 * content or the block template already shows project data with blocks.
 	 *
 	 * @param string $content Post content.
 	 * @return string
 	 */
 	public static function append_details( $content ) {
+		global $_wp_current_template_content;
 		if ( current_theme_supports( 'projectarium' ) || ! is_singular( Content::POST_TYPE ) || ! in_the_loop() || ! is_main_query() ) {
 			return $content;
 		}
 		$item = projectarium_get_project( get_the_ID() );
-		if ( ! $item || has_block( 'projectarium/project-details', get_post() ) ) {
+		if ( ! $item ) {
+			return $content;
+		}
+		$show = ! self::shows_project_data( get_post_field( 'post_content', get_the_ID(), 'raw' ) ) && ! self::shows_project_data( $_wp_current_template_content );
+		/**
+		 * Filters whether the details box is added after the content of a project (themes without portfolio support).
+		 *
+		 * @param bool  $show False when the content or the block template already shows project data with blocks.
+		 * @param array $item Normalized item.
+		 */
+		if ( ! apply_filters( 'projectarium_details_box', $show, $item ) ) {
 			return $content;
 		}
 		return $content . Render::details( $item );

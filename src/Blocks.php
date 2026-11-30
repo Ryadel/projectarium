@@ -44,6 +44,8 @@ final class Blocks {
 		$dir = dirname( PROJECTARIUM_FILE ) . '/blocks/';
 		register_block_type( $dir . 'projects', array( 'render_callback' => array( __CLASS__, 'render_projects' ) ) );
 		register_block_type( $dir . 'project-details', array( 'render_callback' => array( __CLASS__, 'render_details' ) ) );
+		register_block_type( $dir . 'project-links', array( 'render_callback' => array( __CLASS__, 'render_links' ) ) );
+		register_block_type( $dir . 'project-list', array( 'render_callback' => array( __CLASS__, 'render_list' ) ) );
 	}
 
 	/**
@@ -88,6 +90,35 @@ final class Blocks {
 	}
 
 	/**
+	 * The project of a block: the chosen one, else the project being shown (block context, then the current post).
+	 *
+	 * @param array          $attributes Block attributes.
+	 * @param \WP_Block|null $block      Block instance.
+	 * @return array|null Normalized item.
+	 */
+	private static function item( $attributes, $block ) {
+		$id = isset( $attributes['projectId'] ) ? (int) $attributes['projectId'] : 0;
+		if ( ! $id && $block instanceof \WP_Block && isset( $block->context['postId'] ) ) {
+			$id = (int) $block->context['postId'];
+		}
+		return projectarium_get_project( $id ? $id : null );
+	}
+
+	/**
+	 * Wraps the HTML of a block, or returns '' when there is none.
+	 *
+	 * @param string $html HTML.
+	 * @return string
+	 */
+	private static function wrap( $html ) {
+		if ( '' === trim( $html ) ) {
+			return '';
+		}
+		Render::enqueue_style();
+		return '<div ' . get_block_wrapper_attributes() . '>' . $html . '</div>';
+	}
+
+	/**
 	 * Renders `projectarium/project-details`: the chosen project, else the project being shown.
 	 *
 	 * @param array     $attributes Block attributes.
@@ -96,19 +127,46 @@ final class Blocks {
 	 * @return string
 	 */
 	public static function render_details( $attributes, $content = '', $block = null ) {
-		$id = isset( $attributes['projectId'] ) ? (int) $attributes['projectId'] : 0;
-		if ( ! $id && $block instanceof \WP_Block && isset( $block->context['postId'] ) ) {
-			$id = (int) $block->context['postId'];
-		}
-		$item = projectarium_get_project( $id ? $id : null );
+		$item = self::item( $attributes, $block );
+		return $item ? self::wrap( Render::details( $item ) ) : '';
+	}
+
+	/**
+	 * Renders `projectarium/project-links`: buttons and links of the project (template "links").
+	 *
+	 * @param array     $attributes Block attributes { projectId, show: all|actions|links }.
+	 * @param string    $content    Inner content (none).
+	 * @param \WP_Block $block      Block instance.
+	 * @return string
+	 */
+	public static function render_links( $attributes, $content = '', $block = null ) {
+		$item = self::item( $attributes, $block );
 		if ( ! $item ) {
 			return '';
 		}
-		$html = Render::details( $item );
-		if ( '' === $html ) {
+		$show = isset( $attributes['show'] ) && in_array( $attributes['show'], array( 'actions', 'links' ), true ) ? $attributes['show'] : 'all';
+		return self::wrap( Render::links( $item, $show ) );
+	}
+
+	/**
+	 * Renders `projectarium/project-list`: a list field of the project (template "list").
+	 *
+	 * @param array     $attributes Block attributes { projectId, field, layout: list|inline }.
+	 * @param string    $content    Inner content (none).
+	 * @param \WP_Block $block      Block instance.
+	 * @return string
+	 */
+	public static function render_list( $attributes, $content = '', $block = null ) {
+		$item = self::item( $attributes, $block );
+		if ( ! $item ) {
 			return '';
 		}
-		Render::enqueue_style();
-		return '<div ' . get_block_wrapper_attributes() . '>' . $html . '</div>';
+		return self::wrap(
+			Render::field_list(
+				$item,
+				isset( $attributes['field'] ) ? (string) $attributes['field'] : 'platforms',
+				isset( $attributes['layout'] ) && 'inline' === $attributes['layout'] ? 'inline' : 'list'
+			)
+		);
 	}
 }

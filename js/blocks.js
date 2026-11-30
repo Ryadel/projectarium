@@ -119,8 +119,18 @@
 		},
 	} );
 
-	wp.blocks.registerBlockType( 'projectarium/project-details', {
-		edit: function ( props ) {
+	/**
+	 * Edit function of a block about one project: a project chooser ("the current project" by default, which is the
+	 * project being edited or the one of the Query Loop item) and the server rendering.
+	 *
+	 * @param {string}   name     Block name.
+	 * @param {string}   title    Block title, for the placeholders.
+	 * @param {string}   empty    Text when the project has nothing to show.
+	 * @param {Function} controls Extra controls: ( attributes, setAttributes ) => elements.
+	 * @return {Function} Edit component.
+	 */
+	function projectBlock( name, title, empty, controls ) {
+		return function ( props ) {
 			var postId = props.context && props.context.postId;
 			var postType = props.context && props.context.postType;
 			var projects = useSelect( function ( select ) {
@@ -131,6 +141,7 @@
 				options.push( { label: project.title.rendered || '#' + project.id, value: project.id } );
 			} );
 			var id = props.attributes.projectId || ( 'projectarium' === postType ? postId : 0 );
+			var attributes = Object.assign( {}, props.attributes, { projectId: id } );
 			return el(
 				'div',
 				useBlockProps(),
@@ -148,20 +159,85 @@
 								props.setAttributes( { projectId: parseInt( value, 10 ) || 0 } );
 							},
 							__nextHasNoMarginBottom: true,
-						} )
+						} ),
+						controls ? controls( props.attributes, props.setAttributes ) : null
 					)
 				),
 				id
 					? el( ServerSideRender, {
-							block: 'projectarium/project-details',
-							attributes: { projectId: id },
+							block: name,
+							attributes: attributes,
 							EmptyResponsePlaceholder: function () {
-								return el( c.Placeholder, { label: __( 'Project Details', 'projectarium' ) }, __( 'This project has no details yet.', 'projectarium' ) );
+								return el( c.Placeholder, { label: title }, empty );
 							},
 					  } )
-					: el( c.Placeholder, { label: __( 'Project Details', 'projectarium' ) }, __( 'Choose a project in the block settings.', 'projectarium' ) )
+					: el( c.Placeholder, { label: title }, __( 'Choose a project in the block settings.', 'projectarium' ) )
 			);
+		};
+	}
+
+	wp.blocks.registerBlockType( 'projectarium/project-details', {
+		edit: projectBlock( 'projectarium/project-details', __( 'Project Details', 'projectarium' ), __( 'This project has no details yet.', 'projectarium' ) ),
+		save: function () {
+			return null;
 		},
+	} );
+
+	wp.blocks.registerBlockType( 'projectarium/project-links', {
+		edit: projectBlock( 'projectarium/project-links', __( 'Project Links', 'projectarium' ), __( 'This project has no buttons or links yet.', 'projectarium' ), function ( a, set ) {
+			return el( c.SelectControl, {
+				label: __( 'Show', 'projectarium' ),
+				value: a.show,
+				options: [
+					{ label: __( 'Buttons and links', 'projectarium' ), value: 'all' },
+					{ label: __( 'Buttons only', 'projectarium' ), value: 'actions' },
+					{ label: __( 'Official links only', 'projectarium' ), value: 'links' },
+				],
+				onChange: function ( value ) {
+					set( { show: value } );
+				},
+				__nextHasNoMarginBottom: true,
+			} );
+		} ),
+		save: function () {
+			return null;
+		},
+	} );
+
+	wp.blocks.registerBlockType( 'projectarium/project-list', {
+		edit: projectBlock( 'projectarium/project-list', __( 'Project List', 'projectarium' ), __( 'This field is empty for this project.', 'projectarium' ), function ( a, set ) {
+			return [
+				el( c.SelectControl, {
+					key: 'field',
+					label: __( 'Field', 'projectarium' ),
+					value: a.field,
+					options: [
+						{ label: __( 'Platforms', 'projectarium' ), value: 'platforms' },
+						{ label: __( 'Technologies', 'projectarium' ), value: 'technologies' },
+						{ label: __( 'Project types', 'projectarium' ), value: 'types' },
+						{ label: __( 'Clients', 'projectarium' ), value: 'clients' },
+						{ label: __( 'What we did', 'projectarium' ), value: 'deliverables' },
+					],
+					onChange: function ( value ) {
+						set( { field: value } );
+					},
+					__nextHasNoMarginBottom: true,
+				} ),
+				el( c.SelectControl, {
+					key: 'layout',
+					label: __( 'Layout', 'projectarium' ),
+					value: a.layout,
+					options: [
+						{ label: __( 'List', 'projectarium' ), value: 'list' },
+						{ label: __( 'On one line', 'projectarium' ), value: 'inline' },
+					],
+					onChange: function ( value ) {
+						set( { layout: value } );
+					},
+					__nextHasNoMarginBottom: true,
+				} ),
+			];
+		} ),
 		save: function () {
 			return null;
 		},

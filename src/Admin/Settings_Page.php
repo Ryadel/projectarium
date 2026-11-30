@@ -10,6 +10,7 @@ namespace Ryadel\Projectarium\Admin;
 use Ryadel\Projectarium\Content;
 use Ryadel\Projectarium\Migration\Jetpack;
 use Ryadel\Projectarium\Settings;
+use Ryadel\Projectarium\Templates;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -165,9 +166,72 @@ final class Settings_Page {
 				<?php submit_button(); ?>
 			</form>
 
+			<h2><?php esc_html_e( 'Theme and templates', 'projectarium' ); ?></h2>
+			<?php self::render_templates(); ?>
+
 			<h2><?php esc_html_e( 'Migration from Jetpack Portfolio', 'projectarium' ); ?></h2>
 			<?php self::render_jetpack( $status ); ?>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Prints the theme section: whether the theme presents the portfolio, and the templates it overrides.
+	 *
+	 * @return void
+	 */
+	private static function render_templates() {
+		$overrides = Templates::overrides();
+		?>
+		<p>
+			<?php
+			if ( current_theme_supports( 'projectarium' ) ) {
+				esc_html_e( 'The active theme presents the portfolio itself: the plugin prints nothing on the front end, apart from the blocks you place.', 'projectarium' );
+			} else {
+				esc_html_e( 'The active theme does not present the portfolio itself: each project shows a details box after its content, and the Projectarium blocks are available.', 'projectarium' );
+			}
+			?>
+		</p>
+		<p class="description">
+			<?php
+			printf(
+				/* translators: 1: folder of the plugin templates, 2: folder in the theme. */
+				esc_html__( 'To change the HTML of the details box and of the blocks, copy a file from %1$s to %2$s in your theme and edit it.', 'projectarium' ),
+				'<code>wp-content/plugins/' . esc_html( basename( dirname( PROJECTARIUM_FILE ) ) ) . '/templates/</code>',
+				'<code>projectarium/</code>'
+			);
+			?>
+		</p>
+		<?php if ( $overrides ) : ?>
+			<table class="widefat striped" style="max-width:60em">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Template', 'projectarium' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'File in the theme', 'projectarium' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Version', 'projectarium' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $overrides as $override ) : ?>
+						<tr>
+							<td><?php echo esc_html( Templates::names()[ $override['name'] ] ); ?></td>
+							<td><code><?php echo esc_html( str_replace( wp_normalize_path( get_theme_root() ) . '/', '', wp_normalize_path( $override['path'] ) ) ); ?></code></td>
+							<td>
+								<?php echo esc_html( '' !== $override['version'] ? $override['version'] : '—' ); ?>
+								<?php if ( $override['outdated'] ) : ?>
+									<br /><span style="color:#b32d2e">
+									<?php
+									/* translators: %s: version of the template in the plugin. */
+									echo esc_html( sprintf( __( 'Outdated: the plugin has version %s. Compare the two files and update the copy in the theme.', 'projectarium' ), $override['current'] ) );
+									?>
+									</span>
+								<?php endif; ?>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		<?php endif; ?>
 		<?php
 	}
 

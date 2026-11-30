@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "projectarium/project-list",
+	"title": "Project List",
+	"category": "widgets",
+	"icon": "editor-ul",
+	"description": "A list field of a portfolio project: platforms, technologies, types, clients or what was done.",
+	"keywords": [ "portfolio", "project", "platforms", "technologies" ],
+	"textdomain": "projectarium",
+	"attributes": {
+		"projectId": { "type": "integer", "default": 0 },
+		"field": { "type": "string", "enum": [ "platforms", "technologies", "types", "clients", "deliverables" ], "default": "platforms" },
+		"layout": { "type": "string", "enum": [ "list", "inline" ], "default": "list" }
+	},
+	"usesContext": [ "postId", "postType" ],
+	"supports": { "html": false, "spacing": { "margin": true }, "typography": { "fontSize": true } },
+	"editorScript": "projectarium-blocks"
+}
