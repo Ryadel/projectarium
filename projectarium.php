@@ -3,7 +3,7 @@
  * Plugin Name:       Projectarium
  * Plugin URI:        https://github.com/Ryadel/projectarium
  * Description:       Portfolio data for your theme: own products and client work, with the fields, taxonomies and REST API a theme needs to present them.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Requires at least: 6.8
  * Requires PHP:      7.4
  * Author:            Ryadel
@@ -30,7 +30,7 @@ GNU General Public License for more details.
 
 defined( 'ABSPATH' ) || exit;
 
-const PROJECTARIUM_VERSION = '1.0.1';
+const PROJECTARIUM_VERSION = '1.1.0';
 const PROJECTARIUM_FILE    = __FILE__;
 
 spl_autoload_register(

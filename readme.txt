@@ -4,7 +4,7 @@ Tags: portfolio, projects, case studies, products, jetpack
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,11 +22,15 @@ Projectarium stores your portfolio and leaves the presentation to your theme. It
 * Status (active or legacy), featured projects and manual order.
 * Every field is available in the block editor and in the REST API.
 
-**For themes**
+**Fully customizable**
 
-A theme declares `add_theme_support( 'projectarium' )` and reads ready-made data with a small PHP API, such as `projectarium_get_projects()` and `projectarium_get_project()`. The plugin then prints nothing on the front end.
+Projectarium never decides how your portfolio looks. Pick the way that suits you, or mix them:
 
-Other themes get two blocks, **Projects** and **Project Details**, and a details box after the content of each project, with minimal CSS.
+* **Blocks, no code.** Build project pages and lists with any block. Paragraphs, headings, buttons and images can show a project field (block bindings), and you can edit simple fields right in the block. The **Projects (Query Loop)** block filters by kind, status and featured projects. **Project Links** and **Project List** show buttons and list fields. Three patterns get you started.
+* **Templates.** The HTML of the details box and of the blocks comes from small templates. Copy one to a `projectarium` folder in your theme and change it. The settings page tells you when a copy is older than the plugin's.
+* **PHP API.** A theme declares `add_theme_support( 'projectarium' )` and reads ready-made data, such as `projectarium_get_projects()` and `projectarium_get_project()`. The plugin then prints nothing on the front end.
+
+Without any of these, each project page shows a details box after its content, and the **Projects** and **Project Details** blocks are ready to use, with minimal CSS.
 
 **Portfolio index**
 
@@ -51,6 +55,14 @@ Move your Jetpack portfolio projects to Projectarium in place: same IDs, same UR
 = Does it work with my theme? =
 
 Yes. Without theme support, each project page shows a details box after the content, and you can use the Projects block on any page. Themes that support Projectarium present the data in their own way.
+
+= How do I change the HTML of the details box or of the blocks? =
+
+Copy the template from the plugin's `templates` folder to a `projectarium` folder in your theme (for example `my-theme/projectarium/details.php`) and edit it. Each template documents what it receives. The guide is in [docs/customization.md](https://github.com/Ryadel/projectarium/blob/main/docs/customization.md).
+
+= Can I lay out the projects with my own blocks? =
+
+Yes. Insert **Projects (Query Loop)** and put any block inside it, or start from the **Portfolio** patterns. Bind a paragraph, heading, button or image to a project field from **Attributes** in the block settings. When a project page already shows project data with blocks, the automatic details box is left out.
 
 = How does a theme support Projectarium? =
 
@@ -86,6 +98,14 @@ By default, projects, terms and fields stay in the database: they are your conte
 5. The Projects block on the portfolio index page, with the same theme.
 
 == Changelog ==
+
+= 1.1.0 =
+* Fully customizable: the HTML of the details box and of the blocks comes from templates a theme can override, with a version check in the settings.
+* Block bindings: paragraphs, headings, buttons and images can show any project field, and edit the simple ones.
+* New blocks: Project Links (buttons and official links) and Project List (platforms, technologies, types, clients, what was done).
+* Projects (Query Loop): a Query Loop of projects with kind, status and featured filters.
+* Patterns: a grid of projects, a project header and project facts.
+* The automatic details box is left out when the project page already shows project data with blocks.
 
 = 1.0.1 =
 * Jetpack migration: the record of what changed is saved before each change, so an interrupted migration can always be reverted completely. The revert reports success only when everything is back.

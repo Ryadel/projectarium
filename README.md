@@ -4,8 +4,9 @@ Portfolio data for WordPress themes: your own products and the work you do for c
 and REST API a theme needs to present them. The plugin stores the data; the theme decides how it looks.
 
 - Projects with types, technologies and clients; fields in the block editor and in the REST API.
-- A PHP API for themes (`add_theme_support( 'projectarium' )`, `projectarium_get_projects()`), and two blocks for the
-  other themes.
+- Fully customizable: block bindings for every field, a Query Loop of projects, blocks and patterns for site owners;
+  templates a theme can override; a PHP API for themes that print everything themselves. See
+  [docs/customization.md](docs/customization.md).
 - A portfolio index page with readable filters.
 - Polylang: translatable projects and terms, language-independent fields kept in sync.
 - In-place migration from Jetpack Portfolio (same IDs and URLs), with a dry run and a way back.

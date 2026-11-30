@@ -7,4 +7,5 @@
 .gitattributes
 .editorconfig
 README.md
+/docs
 phpcs.xml.dist

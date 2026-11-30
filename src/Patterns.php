@@ -74,7 +74,6 @@ final class Patterns {
 				'orderBy'              => 'date',
 				'author'               => '',
 				'search'               => '',
-				'exclude'              => array(),
 				'sticky'               => '',
 				'inherit'              => false,
 				'projectariumKind'     => 'any',

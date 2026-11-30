@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Projectarium 0.1.0\n"
+"Project-Id-Version: Projectarium 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Ryadel/projectarium/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T19:38:36+00:00\n"
+"POT-Creation-Date: 2026-11-30T05:15:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: projectarium\n"
@@ -40,33 +40,40 @@ msgid "https://www.ryadel.com/"
 msgstr ""
 
 #: src/Admin/List_Table.php:42
+#: src/Bindings.php:122
 msgid "Product"
 msgstr ""
 
 #: src/Admin/List_Table.php:43
+#: src/Bindings.php:122
 msgid "Custom solution"
 msgstr ""
 
 #: src/Admin/List_Table.php:58
+#: src/Bindings.php:58
+#: js/bindings.js:221
 #: js/blocks.js:53
-#: js/editor.js:372
+#: js/editor.js:381
 msgid "Kind"
 msgstr ""
 
 #: src/Admin/List_Table.php:59
 #: src/Admin/List_Table.php:83
-#: js/editor.js:395
+#: js/editor.js:404
 msgid "Featured"
 msgstr ""
 
 #: src/Admin/List_Table.php:60
+#: src/Bindings.php:59
+#: js/bindings.js:232
 #: js/blocks.js:64
-#: js/editor.js:383
+#: js/editor.js:392
 msgid "Status"
 msgstr ""
 
 #: src/Admin/List_Table.php:61
-#: src/Render.php:59
+#: src/Bindings.php:63
+#: src/Render.php:60
 msgid "Year"
 msgstr ""
 
@@ -75,8 +82,10 @@ msgid "Past"
 msgstr ""
 
 #: src/Admin/List_Table.php:87
+#: src/Bindings.php:123
+#: js/bindings.js:235
 #: js/blocks.js:67
-#: js/editor.js:386
+#: js/editor.js:395
 msgid "Active"
 msgstr ""
 
@@ -88,123 +97,163 @@ msgstr ""
 msgid "All kinds"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:54
-#: src/Admin/Settings_Page.php:107
+#: src/Admin/Settings_Page.php:55
+#: src/Admin/Settings_Page.php:108
 msgid "Projectarium Settings"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:55
-#: src/Admin/Settings_Page.php:69
+#: src/Admin/Settings_Page.php:56
+#: src/Admin/Settings_Page.php:70
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:85
+#: src/Admin/Settings_Page.php:86
 msgid "Portfolio Index"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:119
+#: src/Admin/Settings_Page.php:120
 msgid "Index and URLs"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:122
+#: src/Admin/Settings_Page.php:123
 msgid "Index page"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:130
+#: src/Admin/Settings_Page.php:131
 msgid "— None (archive of the projects) —"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:136
+#: src/Admin/Settings_Page.php:137
 msgid "The page that lists the projects, like the posts page for the blog. With Polylang, each language uses its translation of this page."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:141
+#: src/Admin/Settings_Page.php:142
 msgid "Projects base"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:142
+#: src/Admin/Settings_Page.php:143
 msgid "Project types base"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:143
+#: src/Admin/Settings_Page.php:144
 msgid "Technologies base"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:155
+#: src/Admin/Settings_Page.php:156
 msgid "Uninstall"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:158
+#: src/Admin/Settings_Page.php:159
 msgid "Data"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:160
+#: src/Admin/Settings_Page.php:161
 msgid "Delete every project, project type, technology and client when the plugin is deleted"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:161
+#: src/Admin/Settings_Page.php:162
 msgid "Off by default: the projects are content, and stay in the database when the plugin is removed."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:168
+#: src/Admin/Settings_Page.php:169
+msgid "Theme and templates"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:172
 msgid "Migration from Jetpack Portfolio"
 msgstr ""
 
+#: src/Admin/Settings_Page.php:189
+msgid "The active theme presents the portfolio itself: the plugin prints nothing on the front end, apart from the blocks you place."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:191
+msgid "The active theme does not present the portfolio itself: each project shows a details box after its content, and the Projectarium blocks are available."
+msgstr ""
+
+#. translators: 1: folder of the plugin templates, 2: folder in the theme.
+#: src/Admin/Settings_Page.php:199
+#, php-format
+msgid "To change the HTML of the details box and of the blocks, copy a file from %1$s to %2$s in your theme and edit it."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:209
+msgid "Template"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:210
+msgid "File in the theme"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:211
+#: src/Bindings.php:65
+#: src/Patterns.php:104
+#: src/Render.php:102
+msgid "Version"
+msgstr ""
+
+#. translators: %s: version of the template in the plugin.
+#: src/Admin/Settings_Page.php:225
+#, php-format
+msgid "Outdated: the plugin has version %s. Compare the two files and update the copy in the theme."
+msgstr ""
+
 #. translators: 1: date, 2: number of entries.
-#: src/Admin/Settings_Page.php:185
+#: src/Admin/Settings_Page.php:249
 #, php-format
 msgid "Migrated on %1$s: %2$d entries."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:190
+#: src/Admin/Settings_Page.php:254
 msgid "Revert the migration"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:194
+#: src/Admin/Settings_Page.php:258
 msgid "No Jetpack Portfolio entries found."
 msgstr ""
 
 #. translators: 1: entries, 2: project types, 3: technologies.
-#: src/Admin/Settings_Page.php:200
+#: src/Admin/Settings_Page.php:264
 #, php-format
 msgid "Found %1$d Jetpack Portfolio entries, %2$d project types and %3$d technologies."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:206
+#: src/Admin/Settings_Page.php:270
 msgid "The entries become projects in place: same IDs, same URLs, same translations. The URL bases are set to the ones of Jetpack. Back up the database first."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:213
+#: src/Admin/Settings_Page.php:277
+#: js/bindings.js:226
 #: js/blocks.js:58
 msgid "Custom solutions"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:216
+#: src/Admin/Settings_Page.php:280
 msgid "Comma-separated slugs of the entries made for clients. The others become products; you can change it later in the editor."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:221
+#: src/Admin/Settings_Page.php:285
 msgid "Jetpack"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:222
+#: src/Admin/Settings_Page.php:286
 msgid "Turn the Jetpack Portfolio module off"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:227
+#: src/Admin/Settings_Page.php:291
 msgid "Check (dry run)"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:228
+#: src/Admin/Settings_Page.php:292
 msgid "Migrate"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:260
-#: src/Admin/Settings_Page.php:281
+#: src/Admin/Settings_Page.php:324
+#: src/Admin/Settings_Page.php:345
 msgid "Sorry, you are not allowed to manage these settings."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:269
+#: src/Admin/Settings_Page.php:333
 msgid "Settings saved."
 msgstr ""
 
@@ -235,13 +284,13 @@ msgid "Shown in the clients strip of the index."
 msgstr ""
 
 #: src/Admin/Terms.php:81
-#: src/Render.php:111
-#: js/editor.js:469
+#: src/Render.php:112
+#: js/editor.js:478
 msgid "Website"
 msgstr ""
 
 #: src/Admin/Terms.php:85
-#: src/Render.php:54
+#: src/Render.php:55
 msgid "Sector"
 msgstr ""
 
@@ -255,6 +304,168 @@ msgstr ""
 
 #: src/Admin/Terms.php:108
 msgid "Remove"
+msgstr ""
+
+#: src/Bindings.php:55
+msgid "Card text"
+msgstr ""
+
+#: src/Bindings.php:56
+#: js/editor.js:411
+msgid "Lead"
+msgstr ""
+
+#: src/Bindings.php:57
+#: js/editor.js:219
+#: js/editor.js:241
+#: js/editor.js:409
+msgid "Label"
+msgstr ""
+
+#: src/Bindings.php:60
+#: js/blocks.js:25
+msgid "Project type"
+msgstr ""
+
+#: src/Bindings.php:61
+#: src/Patterns.php:110
+#: src/Render.php:68
+#: src/Render.php:86
+#: src/Render.php:264
+#: js/blocks.js:216
+msgid "Technologies"
+msgstr ""
+
+#: src/Bindings.php:62
+#: src/Patterns.php:108
+#: src/Render.php:64
+#: src/Render.php:82
+#: src/Render.php:263
+#: js/blocks.js:215
+#: js/editor.js:439
+msgid "Platforms"
+msgstr ""
+
+#: src/Bindings.php:64
+#: src/Render.php:98
+msgid "First release"
+msgstr ""
+
+#: src/Bindings.php:66
+msgid "Version date"
+msgstr ""
+
+#: src/Bindings.php:67
+#: js/editor.js:442
+msgid "Release notes URL"
+msgstr ""
+
+#: src/Bindings.php:68
+#: src/Render.php:90
+#: js/editor.js:443
+msgid "Usage"
+msgstr ""
+
+#: src/Bindings.php:69
+#: src/Patterns.php:106
+#: src/Render.php:94
+#: js/editor.js:444
+msgid "License"
+msgstr ""
+
+#: src/Bindings.php:70
+#: src/Render.php:107
+#: js/editor.js:445
+msgid "Languages"
+msgstr ""
+
+#: src/Bindings.php:71
+msgid "Project link"
+msgstr ""
+
+#: src/Bindings.php:72
+msgid "Website URL"
+msgstr ""
+
+#: src/Bindings.php:73
+msgid "Repository URL"
+msgstr ""
+
+#: src/Bindings.php:74
+#: src/Render.php:50
+msgid "Client"
+msgstr ""
+
+#: src/Bindings.php:75
+msgid "Client website"
+msgstr ""
+
+#: src/Bindings.php:76
+msgid "Client sector"
+msgstr ""
+
+#: src/Bindings.php:77
+msgid "Main button: text"
+msgstr ""
+
+#: src/Bindings.php:78
+msgid "Main button: link"
+msgstr ""
+
+#: src/Bindings.php:79
+msgid "Second button: text"
+msgstr ""
+
+#: src/Bindings.php:80
+msgid "Second button: link"
+msgstr ""
+
+#: src/Bindings.php:81
+msgid "Trial: text"
+msgstr ""
+
+#: src/Bindings.php:82
+msgid "Trial: link"
+msgstr ""
+
+#: src/Bindings.php:83
+#: js/editor.js:454
+msgid "Quote"
+msgstr ""
+
+#: src/Bindings.php:84
+msgid "Quote: author"
+msgstr ""
+
+#: src/Bindings.php:85
+msgid "Quote: role"
+msgstr ""
+
+#: src/Bindings.php:86
+#: js/editor.js:434
+msgid "Wide image"
+msgstr ""
+
+#: src/Bindings.php:87
+msgid "Wide image: address"
+msgstr ""
+
+#: src/Bindings.php:88
+msgid "Wide image: alternative text"
+msgstr ""
+
+#: src/Bindings.php:123
+#: js/editor.js:396
+msgid "Past project"
+msgstr ""
+
+#: src/Bindings.php:168
+#: js/bindings.js:104
+msgid "Project field"
+msgstr ""
+
+#: src/Bindings.php:261
+msgid "Values of the project fields that blocks can be bound to."
 msgstr ""
 
 #: src/Content.php:67
@@ -579,7 +790,7 @@ msgstr ""
 
 #. translators: 1: entries, 2: project types, 3: technologies.
 #: src/Migration/Jetpack.php:177
-#: src/Migration/Jetpack.php:295
+#: src/Migration/Jetpack.php:329
 #, php-format
 msgid "Entries: %1$d. Project types: %2$d. Technologies: %3$d."
 msgstr ""
@@ -591,113 +802,177 @@ msgid "Menu items: %1$d. Yoast primary terms: %2$d. Custom solutions: %3$d."
 msgstr ""
 
 #: src/Migration/Jetpack.php:182
-#: src/Migration/Jetpack.php:298
+#: src/Migration/Jetpack.php:332
 msgid "Dry run: nothing was changed."
 msgstr ""
 
-#: src/Migration/Jetpack.php:262
+#: src/Migration/Jetpack.php:296
 msgid "Migration done. Permalinks are rebuilt on the next request."
 msgstr ""
 
-#: src/Migration/Jetpack.php:282
+#: src/Migration/Jetpack.php:316
 msgid "There is no migration to revert."
 msgstr ""
 
-#: src/Migration/Jetpack.php:378
+#: src/Migration/Jetpack.php:415
+msgid "The revert is incomplete: the record of the migration was kept. Run the revert again after fixing the cause."
+msgstr ""
+
+#: src/Migration/Jetpack.php:421
 msgid "Migration reverted. Permalinks are rebuilt on the next request."
 msgstr ""
 
-#: src/Render.php:49
-msgid "Client"
+#: src/Migration/Jetpack.php:494
+msgid "Some entries still have the post type of the plugin."
 msgstr ""
 
-#: src/Render.php:63
-#: src/Render.php:81
-#: js/editor.js:430
-msgid "Platforms"
+#. translators: %s: taxonomy.
+#: src/Migration/Jetpack.php:503
+#, php-format
+msgid "Some terms are not back in %s."
 msgstr ""
 
-#: src/Render.php:67
-#: src/Render.php:85
-msgid "Technologies"
+#: src/Migration/Jetpack.php:511
+msgid "Some menu items still point to the plugin."
 msgstr ""
 
-#: src/Render.php:71
-#: js/editor.js:437
-msgid "What we did"
+#: src/Migration/Jetpack.php:518
+msgid "Some fields added by the migration are still there."
 msgstr ""
 
-#: src/Render.php:77
-#: js/editor.js:234
-msgid "Type"
+#: src/Migration/Jetpack.php:524
+msgid "The Polylang settings could not be restored."
 msgstr ""
 
-#: src/Render.php:89
-#: js/editor.js:434
-msgid "Usage"
+#: src/Migration/Jetpack.php:531
+msgid "The Yoast SEO settings could not be restored."
 msgstr ""
 
-#: src/Render.php:93
-#: js/editor.js:435
-msgid "License"
-msgstr ""
-
-#: src/Render.php:97
-msgid "First release"
-msgstr ""
-
-#: src/Render.php:101
-msgid "Version"
-msgstr ""
-
-#: src/Render.php:106
-#: js/editor.js:436
-msgid "Languages"
-msgstr ""
-
-#: src/Render.php:116
-msgid "Source code"
-msgstr ""
-
-#: src/Render.php:156
-#: js/editor.js:429
-msgid "Project details"
-msgstr ""
-
-#: src/Render.php:211
+#: src/Patterns.php:93
+#: templates/projects.php:20
+#: js/bindings.js:191
 msgid "No projects yet."
 msgstr ""
 
-#: js/blocks.js:20
-msgid "All types"
+#: src/Patterns.php:117
+msgid "Grid of projects"
 msgstr ""
 
-#: js/blocks.js:25
-msgid "Project type"
+#: src/Patterns.php:118
+msgid "Projects in three columns: image, label, title and card text."
 msgstr ""
 
+#: src/Patterns.php:123
+msgid "Project header"
+msgstr ""
+
+#: src/Patterns.php:124
+msgid "Label, title, lead and buttons of the project."
+msgstr ""
+
+#: src/Patterns.php:129
+msgid "Project facts"
+msgstr ""
+
+#: src/Patterns.php:130
+msgid "Version, license, platforms, technologies and official links of the project."
+msgstr ""
+
+#: src/Patterns.php:146
+msgid "Portfolio"
+msgstr ""
+
+#: src/Render.php:72
+#: src/Render.php:267
+#: js/blocks.js:219
+#: js/editor.js:446
+msgid "What we did"
+msgstr ""
+
+#: src/Render.php:78
+#: js/editor.js:243
+msgid "Type"
+msgstr ""
+
+#: src/Render.php:117
+msgid "Source code"
+msgstr ""
+
+#: src/Render.php:265
+#: js/blocks.js:217
+msgid "Project types"
+msgstr ""
+
+#: src/Render.php:266
+#: js/blocks.js:218
+msgid "Clients"
+msgstr ""
+
+#: src/Templates.php:26
+msgid "Details box of a project"
+msgstr ""
+
+#: src/Templates.php:27
+msgid "List of projects"
+msgstr ""
+
+#: src/Templates.php:28
+msgid "One project in a list"
+msgstr ""
+
+#: src/Templates.php:29
+msgid "Buttons and links of a project"
+msgstr ""
+
+#: src/Templates.php:30
+msgid "A list field of a project"
+msgstr ""
+
+#: templates/details.php:22
+#: js/editor.js:438
+msgid "Project details"
+msgstr ""
+
+#: js/bindings.js:153
+msgid "Projects (Query Loop)"
+msgstr ""
+
+#: js/bindings.js:154
+msgid "Portfolio projects, laid out with any blocks. Filter by kind, status and featured projects."
+msgstr ""
+
+#: js/bindings.js:219
 #: js/blocks.js:51
 msgid "Projects"
 msgstr ""
 
+#: js/bindings.js:224
 #: js/blocks.js:56
 msgid "Products and solutions"
 msgstr ""
 
+#: js/bindings.js:225
 #: js/blocks.js:57
 msgid "Products"
 msgstr ""
 
+#: js/bindings.js:236
 #: js/blocks.js:68
 msgid "Past projects"
 msgstr ""
 
+#: js/bindings.js:237
 #: js/blocks.js:69
 msgid "All"
 msgstr ""
 
+#: js/bindings.js:243
 #: js/blocks.js:76
 msgid "Featured only"
+msgstr ""
+
+#: js/blocks.js:20
+msgid "All types"
 msgstr ""
 
 #: js/blocks.js:82
@@ -705,6 +980,7 @@ msgid "Number of projects"
 msgstr ""
 
 #: js/blocks.js:89
+#: js/blocks.js:228
 msgid "Layout"
 msgstr ""
 
@@ -713,6 +989,7 @@ msgid "Grid"
 msgstr ""
 
 #: js/blocks.js:93
+#: js/blocks.js:231
 msgid "List"
 msgstr ""
 
@@ -724,285 +1001,298 @@ msgstr ""
 msgid "Show images"
 msgstr ""
 
-#: js/blocks.js:129
+#: js/blocks.js:139
 msgid "The current project"
 msgstr ""
 
-#: js/blocks.js:142
-#: js/blocks.js:144
-#: js/editor.js:370
+#: js/blocks.js:153
+#: js/blocks.js:155
+#: js/editor.js:379
 msgid "Project"
 msgstr ""
 
-#: js/blocks.js:159
-#: js/blocks.js:162
-msgid "Project Details"
-msgstr ""
-
-#: js/blocks.js:159
-msgid "This project has no details yet."
-msgstr ""
-
-#: js/blocks.js:162
+#: js/blocks.js:174
 msgid "Choose a project in the block settings."
 msgstr ""
 
-#: js/editor.js:171
+#: js/blocks.js:180
+msgid "Project Details"
+msgstr ""
+
+#: js/blocks.js:180
+msgid "This project has no details yet."
+msgstr ""
+
+#: js/blocks.js:187
+msgid "Project Links"
+msgstr ""
+
+#: js/blocks.js:187
+msgid "This project has no buttons or links yet."
+msgstr ""
+
+#: js/blocks.js:189
+msgid "Show"
+msgstr ""
+
+#: js/blocks.js:192
+msgid "Buttons and links"
+msgstr ""
+
+#: js/blocks.js:193
+msgid "Buttons only"
+msgstr ""
+
+#: js/blocks.js:194
+msgid "Official links only"
+msgstr ""
+
+#: js/blocks.js:208
+msgid "Project List"
+msgstr ""
+
+#: js/blocks.js:208
+msgid "This field is empty for this project."
+msgstr ""
+
+#: js/blocks.js:212
+msgid "Field"
+msgstr ""
+
+#: js/blocks.js:232
+msgid "On one line"
+msgstr ""
+
+#: js/editor.js:180
 msgid "YYYY, YYYY-MM or YYYY-MM-DD."
 msgstr ""
 
-#: js/editor.js:171
+#: js/editor.js:180
 msgid "Not a valid date: it will not be saved."
 msgstr ""
 
-#: js/editor.js:185
+#: js/editor.js:194
 msgid "One per line."
 msgstr ""
 
-#: js/editor.js:210
-#: js/editor.js:232
-#: js/editor.js:400
-msgid "Label"
-msgstr ""
-
-#: js/editor.js:211
-#: js/editor.js:233
+#: js/editor.js:220
+#: js/editor.js:242
 msgid "URL"
 msgstr ""
 
-#: js/editor.js:213
+#: js/editor.js:222
 msgid "Open in a new tab"
 msgstr ""
 
-#: js/editor.js:227
+#: js/editor.js:236
 msgid "Official links"
 msgstr ""
 
-#: js/editor.js:234
+#: js/editor.js:243
 msgid "Optional, e.g. app-store, google-play, github."
 msgstr ""
 
-#: js/editor.js:235
+#: js/editor.js:244
 msgid "Remove link"
 msgstr ""
 
-#: js/editor.js:238
+#: js/editor.js:247
 msgid "Add link"
 msgstr ""
 
-#: js/editor.js:310
+#: js/editor.js:319
 msgid "Replace image"
 msgstr ""
 
-#: js/editor.js:310
+#: js/editor.js:319
 msgid "Choose image"
 msgstr ""
 
-#: js/editor.js:313
+#: js/editor.js:322
 msgid "Remove image"
 msgstr ""
 
-#: js/editor.js:329
+#: js/editor.js:338
 msgid "Primary type"
 msgstr ""
 
-#: js/editor.js:330
+#: js/editor.js:339
 msgid "The type shown on the page of the project."
 msgstr ""
 
-#: js/editor.js:332
+#: js/editor.js:341
 msgid "The first one"
 msgstr ""
 
-#: js/editor.js:345
+#: js/editor.js:354
 msgid "Fit (whole image)"
 msgstr ""
 
-#: js/editor.js:346
+#: js/editor.js:355
 msgid "Padding"
 msgstr ""
 
-#: js/editor.js:347
+#: js/editor.js:356
 msgid "Plain background"
 msgstr ""
 
-#: js/editor.js:348
+#: js/editor.js:357
 msgid "Solid colour background"
 msgstr ""
 
-#: js/editor.js:349
+#: js/editor.js:358
 msgid "White background"
 msgstr ""
 
-#: js/editor.js:350
+#: js/editor.js:359
 msgid "Align to top"
 msgstr ""
 
-#: js/editor.js:351
+#: js/editor.js:360
 msgid "Align to bottom"
 msgstr ""
 
-#: js/editor.js:352
+#: js/editor.js:361
 msgid "Placeholder"
 msgstr ""
 
-#: js/editor.js:375
+#: js/editor.js:384
 msgid "Own product"
 msgstr ""
 
-#: js/editor.js:376
+#: js/editor.js:385
 msgid "Custom solution for a client"
 msgstr ""
 
-#: js/editor.js:387
-msgid "Past project"
-msgstr ""
-
-#: js/editor.js:394
+#: js/editor.js:403
 msgid "Release date"
 msgstr ""
 
-#: js/editor.js:395
+#: js/editor.js:404
 msgid "Shown among the featured products (ordered by the \"Order\" attribute)."
 msgstr ""
 
-#: js/editor.js:399
+#: js/editor.js:408
 msgid "Project card"
 msgstr ""
 
-#: js/editor.js:400
+#: js/editor.js:409
 msgid "Short label on the card, e.g. \"VS Code extension\"."
 msgstr ""
 
-#: js/editor.js:401
+#: js/editor.js:410
 msgid "Short text"
 msgstr ""
 
-#: js/editor.js:401
+#: js/editor.js:410
 msgid "One or two lines for the cards. Empty: the excerpt."
 msgstr ""
 
-#: js/editor.js:402
-msgid "Lead"
-msgstr ""
-
-#: js/editor.js:402
+#: js/editor.js:411
 msgid "Summary under the title of the page. Empty: the excerpt."
 msgstr ""
 
-#: js/editor.js:405
+#: js/editor.js:414
 msgid "Wide card"
 msgstr ""
 
-#: js/editor.js:411
+#: js/editor.js:420
 msgid "Image treatment"
 msgstr ""
 
-#: js/editor.js:423
+#: js/editor.js:432
 msgid "Background colour"
 msgstr ""
 
-#: js/editor.js:423
+#: js/editor.js:432
 msgid "Hexadecimal, e.g. #10223B."
 msgstr ""
 
-#: js/editor.js:424
+#: js/editor.js:433
 msgid "Image position"
 msgstr ""
 
-#: js/editor.js:424
+#: js/editor.js:433
 msgid "CSS object-position, e.g. \"center 40%\"."
 msgstr ""
 
-#: js/editor.js:425
-msgid "Wide image"
-msgstr ""
-
-#: js/editor.js:425
+#: js/editor.js:434
 msgid "Optional wide logo, for narrow screens and related projects."
 msgstr ""
 
-#: js/editor.js:431
+#: js/editor.js:440
 msgid "Latest version"
 msgstr ""
 
-#: js/editor.js:432
+#: js/editor.js:441
 msgid "Date of the latest version"
 msgstr ""
 
-#: js/editor.js:433
-msgid "Release notes URL"
-msgstr ""
-
-#: js/editor.js:434
+#: js/editor.js:443
 msgid "E.g. \"Graphical interface and command line\"."
 msgstr ""
 
-#: js/editor.js:442
+#: js/editor.js:451
 msgid "Client quote"
 msgstr ""
 
-#: js/editor.js:445
-msgid "Quote"
-msgstr ""
-
-#: js/editor.js:452
+#: js/editor.js:461
 msgid "Author"
 msgstr ""
 
-#: js/editor.js:459
+#: js/editor.js:468
 msgid "Role"
 msgstr ""
 
-#: js/editor.js:468
+#: js/editor.js:477
 msgid "Project links"
 msgstr ""
 
-#: js/editor.js:470
+#: js/editor.js:479
 msgid "Source code repository"
 msgstr ""
 
-#: js/editor.js:470
+#: js/editor.js:479
 msgid "A repository makes the project open source."
 msgstr ""
 
-#: js/editor.js:471
+#: js/editor.js:480
 msgid "Open source"
 msgstr ""
 
-#: js/editor.js:472
+#: js/editor.js:481
 msgid "Card link"
 msgstr ""
 
-#: js/editor.js:472
+#: js/editor.js:481
 msgid "Where the cards point when it is not this page, e.g. an article."
 msgstr ""
 
-#: js/editor.js:473
+#: js/editor.js:482
 msgid "Trial version"
 msgstr ""
 
-#: js/editor.js:474
+#: js/editor.js:483
 msgid "Main button"
 msgstr ""
 
-#: js/editor.js:475
+#: js/editor.js:484
 msgid "Second button"
 msgstr ""
 
-#: js/editor.js:480
+#: js/editor.js:489
 msgid "Related content"
 msgstr ""
 
-#: js/editor.js:481
+#: js/editor.js:490
 msgid "Related projects"
 msgstr ""
 
-#: js/editor.js:482
+#: js/editor.js:491
 msgid "Empty: projects of the same kind sharing a type, then the other open source ones."
 msgstr ""
 
-#: js/editor.js:483
+#: js/editor.js:492
 msgid "Related posts"
 msgstr ""
 
@@ -1025,14 +1315,53 @@ msgid "The details box of a portfolio project: type, platforms, technologies, ve
 msgstr ""
 
 #: blocks/project-details/block.json
+#: blocks/project-links/block.json
+#: blocks/project-list/block.json
 #: blocks/projects/block.json
 msgctxt "block keyword"
 msgid "portfolio"
 msgstr ""
 
 #: blocks/project-details/block.json
+#: blocks/project-links/block.json
+#: blocks/project-list/block.json
 msgctxt "block keyword"
 msgid "project"
+msgstr ""
+
+#: blocks/project-links/block.json
+msgctxt "block title"
+msgid "Project Links"
+msgstr ""
+
+#: blocks/project-links/block.json
+msgctxt "block description"
+msgid "The buttons and links of a portfolio project: download, trial, official links."
+msgstr ""
+
+#: blocks/project-links/block.json
+msgctxt "block keyword"
+msgid "buttons"
+msgstr ""
+
+#: blocks/project-list/block.json
+msgctxt "block title"
+msgid "Project List"
+msgstr ""
+
+#: blocks/project-list/block.json
+msgctxt "block description"
+msgid "A list field of a portfolio project: platforms, technologies, types, clients or what was done."
+msgstr ""
+
+#: blocks/project-list/block.json
+msgctxt "block keyword"
+msgid "platforms"
+msgstr ""
+
+#: blocks/project-list/block.json
+msgctxt "block keyword"
+msgid "technologies"
 msgstr ""
 
 #: blocks/projects/block.json

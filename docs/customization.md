@@ -1,0 +1,135 @@
+# Customizing Projectarium
+
+Projectarium stores the portfolio; how it looks is up to you. There are three ways to change it, from no code to full
+control, and they can be mixed.
+
+| Way | For | What you change |
+|---|---|---|
+| [Blocks](#blocks) | site owners | project pages and lists, built in the editor with any block |
+| [Templates](#templates) | theme developers | the HTML of the details box and of the plugin blocks |
+| [PHP API](#php-api) | theme developers | everything: the theme reads the data and prints its own HTML |
+
+## Blocks
+
+### Block bindings
+
+Paragraphs, headings, buttons and images can take their value from a project field. In the editor, select the block,
+open **Attributes** in the block settings and choose a **Project field**. On a project page the value is the project's;
+inside a Query Loop of projects, each item shows its own.
+
+The fields are `text` (card text), `lead`, `tag` (label), `kind`, `status`, `type`, `technologies`, `platforms`, `year`,
+`first_release`, `version`, `version_date`, `version_url`, `usage`, `license`, `languages`, `url` (project link),
+`website_url`, `repository_url`, `client`, `client_url`, `client_sector`, `cta_label`, `cta_url`, `cta2_label`,
+`cta2_url`, `trial_label`, `trial_url`, `quote_text`, `quote_author`, `quote_role`, `image_wide_id`, `image_wide_url` and
+`image_wide_alt`. Values are in the language of the project.
+
+Simple text fields (lead, card text, label, version, license, URLs…) can be edited right in the block while you edit
+the project. In a Query Loop they are read-only, as with the fields of WordPress.
+
+In code, a bound paragraph looks like this:
+
+```html
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"projectarium/field","args":{"key":"lead"}}}}} -->
+<p></p>
+<!-- /wp:paragraph -->
+```
+
+### Projects (Query Loop)
+
+**Projects (Query Loop)** in the inserter is a Query Loop already set to projects. Lay out each item with any block
+(featured image, title, bound paragraphs, Project Links…). The block settings add three filters: kind (products or
+custom solutions), status (active or past) and featured projects only. They also work in the editor preview.
+
+### Project Links and Project List
+
+Some fields are lists, so they do not fit a single paragraph or button:
+
+- **Project Links**: the buttons (download, call to action, trial) and the official links of a project, with the
+  classes of the Buttons block, so they look like the theme's buttons. Show all, buttons only or links only.
+- **Project List**: platforms, technologies, project types, clients or what was done, as a list or on one line.
+
+Both use the project of the page or of the Query Loop item, or a project you choose. They print nothing when the
+field is empty. Technologies, types and clients are taxonomies, so the standard **Terms** block works too.
+
+### Patterns
+
+The **Portfolio** category of the pattern inserter has a grid of projects, a project header (label, title, lead,
+buttons) and project facts (version, license, platforms, technologies, links). They are a starting point: change,
+move or remove any block.
+
+### The details box
+
+Themes without portfolio support show a details box after the content of each project. It is left out when the
+project content or the block template already shows project data with blocks (a Projectarium block or a bound
+block). The `projectarium_details_box` filter decides in the other cases:
+
+```php
+add_filter( 'projectarium_details_box', '__return_false' );
+```
+
+## Templates
+
+The details box and the plugin blocks print their HTML through small templates in the plugin's `templates/` folder:
+
+| Template | Prints |
+|---|---|
+| `details.php` | the details box (Project Details block and the box after the content) |
+| `projects.php` | the list of the Projects block |
+| `card.php` | one project in that list |
+| `links.php` | the Project Links block |
+| `list.php` | the Project List block |
+
+To change one, copy it to a `projectarium` folder in your theme (child theme first, then parent theme) and edit the
+copy:
+
+```
+wp-content/themes/my-theme/projectarium/details.php
+```
+
+Each template receives `$args`, described in its header: the normalized project (`$args['item']`, the same array as
+`projectarium_get_project()`) and what that template needs (rows, links, values, options). Escape what you print, as
+the plugin's templates do. Inside a template, `projectarium_get_template( $name, $args )` returns the HTML of another
+one, for example a card.
+
+Each template has a `Version:` header. **Projects > Settings** lists the copies in the active theme and flags those
+older than the plugin's, so you know when to compare them.
+
+Two filters work without copying files:
+
+```php
+// Use another file.
+add_filter( 'projectarium_template', function ( $path, $name, $args ) {
+	return $path;
+}, 10, 3 );
+
+// Change the final HTML.
+add_filter( 'projectarium_template_html', function ( $html, $name, $args ) {
+	return $html;
+}, 10, 3 );
+```
+
+The rows of the details box can also be changed with `projectarium_detail_rows`.
+
+## PHP API
+
+A theme that presents the portfolio itself declares it:
+
+```php
+add_theme_support( 'projectarium' );
+```
+
+The plugin then prints nothing on the front end (no details box, no stylesheet), apart from the blocks placed on
+purpose. The theme reads ready-made data, already normalized and in the current language, and prints its own HTML:
+
+```php
+foreach ( projectarium_get_projects( array( 'kind' => 'product', 'featured' => true ) ) as $project ) {
+	printf( '<h3><a href="%s">%s</a></h3>', esc_url( $project['url'] ), esc_html( $project['title'] ) );
+}
+```
+
+Other functions: `projectarium_get_project()`, `projectarium_get_related()`, `projectarium_get_types()`,
+`projectarium_get_clients()`, `projectarium_index_url()`, `projectarium_is_index()`, `projectarium_query_vars()`,
+`projectarium_current_filter()`. Their documentation is in `includes/functions.php`. Strings are not escaped: escape
+them for their context.
+
+A normalized project can be changed for every consumer with the `projectarium_item` filter.
