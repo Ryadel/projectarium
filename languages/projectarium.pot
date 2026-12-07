@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Projectarium 1.1.0\n"
+"Project-Id-Version: Projectarium 1.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Ryadel/projectarium/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T05:15:24+00:00\n"
+"POT-Creation-Date: 2026-12-07T22:10:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: projectarium\n"
@@ -187,7 +187,7 @@ msgstr ""
 
 #: src/Admin/Settings_Page.php:211
 #: src/Bindings.php:65
-#: src/Patterns.php:104
+#: src/Patterns.php:103
 #: src/Render.php:102
 msgid "Version"
 msgstr ""
@@ -328,7 +328,7 @@ msgid "Project type"
 msgstr ""
 
 #: src/Bindings.php:61
-#: src/Patterns.php:110
+#: src/Patterns.php:109
 #: src/Render.php:68
 #: src/Render.php:86
 #: src/Render.php:264
@@ -337,7 +337,7 @@ msgid "Technologies"
 msgstr ""
 
 #: src/Bindings.php:62
-#: src/Patterns.php:108
+#: src/Patterns.php:107
 #: src/Render.php:64
 #: src/Render.php:82
 #: src/Render.php:263
@@ -367,7 +367,7 @@ msgid "Usage"
 msgstr ""
 
 #: src/Bindings.php:69
-#: src/Patterns.php:106
+#: src/Patterns.php:105
 #: src/Render.php:94
 #: js/editor.js:444
 msgid "License"
@@ -848,37 +848,37 @@ msgstr ""
 msgid "The Yoast SEO settings could not be restored."
 msgstr ""
 
-#: src/Patterns.php:93
+#: src/Patterns.php:92
 #: templates/projects.php:20
 #: js/bindings.js:191
 msgid "No projects yet."
 msgstr ""
 
-#: src/Patterns.php:117
+#: src/Patterns.php:116
 msgid "Grid of projects"
 msgstr ""
 
-#: src/Patterns.php:118
+#: src/Patterns.php:117
 msgid "Projects in three columns: image, label, title and card text."
 msgstr ""
 
-#: src/Patterns.php:123
+#: src/Patterns.php:122
 msgid "Project header"
 msgstr ""
 
-#: src/Patterns.php:124
+#: src/Patterns.php:123
 msgid "Label, title, lead and buttons of the project."
 msgstr ""
 
-#: src/Patterns.php:129
+#: src/Patterns.php:128
 msgid "Project facts"
 msgstr ""
 
-#: src/Patterns.php:130
+#: src/Patterns.php:129
 msgid "Version, license, platforms, technologies and official links of the project."
 msgstr ""
 
-#: src/Patterns.php:146
+#: src/Patterns.php:145
 msgid "Portfolio"
 msgstr ""
 

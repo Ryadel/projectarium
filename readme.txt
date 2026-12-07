@@ -4,7 +4,7 @@ Tags: portfolio, projects, case studies, products, jetpack
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,9 @@ By default, projects, terms and fields stay in the database: they are your conte
 5. The Projects block on the portfolio index page, with the same theme.
 
 == Changelog ==
+
+= 1.1.1 =
+* Italian translation: the list of what was done for a client is now "Attività svolte", in the details box, in the Project List block and in the editor.
 
 = 1.1.0 =
 * Fully customizable: the HTML of the details box and of the blocks comes from templates a theme can override, with a version check in the settings.
