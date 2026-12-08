@@ -3,7 +3,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Projectarium 1.1.1\n"
+"Project-Id-Version: Projectarium 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Ryadel/projectarium/issues\n"
 "Last-Translator: Ryadel\n"
 "Language-Team: Italiano\n"
@@ -12,8 +12,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T22:10:10+00:00\n"
-"PO-Revision-Date: 2026-12-07T22:10:10+00:00
+"POT-Creation-Date: 2026-12-08T00:00:42+00:00\n"
+"PO-Revision-Date: 2026-12-08T00:00:42+00:00
 "
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: projectarium\n"
@@ -55,23 +55,23 @@ msgstr "Soluzione personalizzata"
 
 #: src/Admin/List_Table.php:58
 #: src/Bindings.php:58
+#: src/Fields.php:285
 #: js/bindings.js:221
 #: js/blocks.js:53
-#: js/editor.js:381
 msgid "Kind"
 msgstr "Tipo di voce"
 
 #: src/Admin/List_Table.php:59
 #: src/Admin/List_Table.php:83
-#: js/editor.js:404
+#: src/Fields.php:315
 msgid "Featured"
 msgstr "In evidenza"
 
 #: src/Admin/List_Table.php:60
 #: src/Bindings.php:59
+#: src/Fields.php:294
 #: js/bindings.js:232
 #: js/blocks.js:64
-#: js/editor.js:392
 msgid "Status"
 msgstr "Stato"
 
@@ -87,9 +87,9 @@ msgstr "Storico"
 
 #: src/Admin/List_Table.php:87
 #: src/Bindings.php:123
+#: src/Fields.php:296
 #: js/bindings.js:235
 #: js/blocks.js:67
-#: js/editor.js:395
 msgid "Active"
 msgstr "Attivo"
 
@@ -100,6 +100,51 @@ msgstr "Filtra per tipo di voce"
 #: src/Admin/List_Table.php:109
 msgid "All kinds"
 msgstr "Tutti i tipi di voce"
+
+#: src/Admin/Meta_Boxes.php:189
+#: js/editor.js:195
+msgid "One per line."
+msgstr "Uno per riga."
+
+#: src/Admin/Meta_Boxes.php:191
+#: js/editor.js:179
+msgid "YYYY, YYYY-MM or YYYY-MM-DD."
+msgstr "AAAA, AAAA-MM o AAAA-MM-GG."
+
+#: src/Admin/Meta_Boxes.php:249
+#: js/editor.js:344
+msgid "Replace image"
+msgstr "Sostituisci l'immagine"
+
+#: src/Admin/Meta_Boxes.php:249
+#: js/editor.js:344
+msgid "Choose image"
+msgstr "Scegli un'immagine"
+
+#: src/Admin/Meta_Boxes.php:250
+#: js/editor.js:347
+msgid "Remove image"
+msgstr "Rimuovi l'immagine"
+
+#: src/Admin/Meta_Boxes.php:275
+#: js/editor.js:266
+msgid "Add link"
+msgstr "Aggiungi un link"
+
+#: src/Admin/Meta_Boxes.php:288
+#: src/Admin/Meta_Boxes.php:359
+#: src/Admin/Terms.php:108
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: src/Admin/Meta_Boxes.php:289
+msgid "Search to add…"
+msgstr "Cerca per aggiungere…"
+
+#: src/Admin/Meta_Boxes.php:344
+#: js/editor.js:263
+msgid "Remove link"
+msgstr "Rimuovi il link"
 
 #: src/Admin/Settings_Page.php:55
 #: src/Admin/Settings_Page.php:108
@@ -288,8 +333,8 @@ msgid "Shown in the clients strip of the index."
 msgstr "Mostrato nella fascia dei clienti dell'indice."
 
 #: src/Admin/Terms.php:81
+#: src/Fields.php:435
 #: src/Render.php:112
-#: js/editor.js:478
 msgid "Website"
 msgstr "Sito web"
 
@@ -306,23 +351,18 @@ msgstr "Per esempio \"Editoria\", \"Sanità\"."
 msgid "Choose logo"
 msgstr "Scegli il logo"
 
-#: src/Admin/Terms.php:108
-msgid "Remove"
-msgstr "Rimuovi"
-
 #: src/Bindings.php:55
 msgid "Card text"
-msgstr "Testo della scheda"
+msgstr "Testo della card"
 
 #: src/Bindings.php:56
-#: js/editor.js:411
+#: src/Fields.php:334
 msgid "Lead"
 msgstr "Sommario"
 
 #: src/Bindings.php:57
-#: js/editor.js:219
-#: js/editor.js:241
-#: js/editor.js:409
+#: src/Fields.php:272
+#: src/Fields.php:322
 msgid "Label"
 msgstr "Etichetta"
 
@@ -341,12 +381,12 @@ msgid "Technologies"
 msgstr "Tecnologie"
 
 #: src/Bindings.php:62
+#: src/Fields.php:382
 #: src/Patterns.php:107
 #: src/Render.php:64
 #: src/Render.php:82
 #: src/Render.php:263
 #: js/blocks.js:215
-#: js/editor.js:439
 msgid "Platforms"
 msgstr "Piattaforme"
 
@@ -360,26 +400,26 @@ msgid "Version date"
 msgstr "Data della versione"
 
 #: src/Bindings.php:67
-#: js/editor.js:442
+#: src/Fields.php:397
 msgid "Release notes URL"
 msgstr "URL delle note di rilascio"
 
 #: src/Bindings.php:68
+#: src/Fields.php:402
 #: src/Render.php:90
-#: js/editor.js:443
 msgid "Usage"
 msgstr "Uso"
 
 #: src/Bindings.php:69
+#: src/Fields.php:408
 #: src/Patterns.php:105
 #: src/Render.php:94
-#: js/editor.js:444
 msgid "License"
 msgstr "Licenza"
 
 #: src/Bindings.php:70
+#: src/Fields.php:413
 #: src/Render.php:107
-#: js/editor.js:445
 msgid "Languages"
 msgstr "Lingue"
 
@@ -433,7 +473,7 @@ msgid "Trial: link"
 msgstr "Prova: link"
 
 #: src/Bindings.php:83
-#: js/editor.js:454
+#: src/Fields.php:426
 msgid "Quote"
 msgstr "Citazione"
 
@@ -446,7 +486,7 @@ msgid "Quote: role"
 msgstr "Citazione: ruolo"
 
 #: src/Bindings.php:86
-#: js/editor.js:434
+#: src/Fields.php:375
 msgid "Wide image"
 msgstr "Immagine larga"
 
@@ -459,7 +499,7 @@ msgid "Wide image: alternative text"
 msgstr "Immagine larga: testo alternativo"
 
 #: src/Bindings.php:123
-#: js/editor.js:396
+#: src/Fields.php:297
 msgid "Past project"
 msgstr "Progetto storico"
 
@@ -753,6 +793,229 @@ msgctxt "admin menu"
 msgid "Clients"
 msgstr "Clienti"
 
+#: src/Fields.php:247
+#: js/blocks.js:153
+#: js/blocks.js:155
+msgid "Project"
+msgstr "Progetto"
+
+#: src/Fields.php:248
+msgid "Card"
+msgstr "Card"
+
+#: src/Fields.php:249
+msgctxt "editor panel"
+msgid "Project details"
+msgstr "Dettagli del progetto"
+
+#: src/Fields.php:250
+msgid "Client quote"
+msgstr "Citazione del cliente"
+
+#: src/Fields.php:251
+msgid "Links and buttons"
+msgstr "Link e pulsanti"
+
+#: src/Fields.php:252
+msgid "Related content"
+msgstr "Contenuti correlati"
+
+#: src/Fields.php:273
+msgid "URL"
+msgstr "URL"
+
+#: src/Fields.php:278
+msgid "Open in a new tab"
+msgstr "Apri in una nuova scheda"
+
+#: src/Fields.php:287
+msgid "Own product"
+msgstr "Prodotto proprio"
+
+#: src/Fields.php:288
+msgid "Custom solution for a client"
+msgstr "Soluzione personalizzata per un cliente"
+
+#: src/Fields.php:303
+msgid "Primary type"
+msgstr "Tipo principale"
+
+#: src/Fields.php:304
+msgid "The type shown on the page of the project."
+msgstr "Il tipo mostrato nella pagina del progetto."
+
+#: src/Fields.php:305
+msgid "The first one"
+msgstr "Il primo"
+
+#: src/Fields.php:310
+msgid "Release date"
+msgstr "Data di uscita"
+
+#: src/Fields.php:316
+msgid "Shown among the featured products (ordered by the \"Order\" attribute)."
+msgstr "Mostrato tra i prodotti in evidenza (in base all'attributo \"Ordine\")."
+
+#: src/Fields.php:323
+msgid "Short label on the card, e.g. \"VS Code extension\"."
+msgstr "Etichetta breve della card, per esempio \"Estensione VS Code\"."
+
+#: src/Fields.php:328
+msgid "Short text"
+msgstr "Testo breve"
+
+#: src/Fields.php:329
+msgid "One or two lines for the cards. Empty: the excerpt."
+msgstr "Una o due righe per le card. Vuoto: il riassunto."
+
+#: src/Fields.php:335
+msgid "Summary under the title of the page. Empty: the excerpt."
+msgstr "Il sommario sotto il titolo della pagina. Vuoto: il riassunto."
+
+#: src/Fields.php:341
+msgid "Wide card"
+msgstr "Card larga"
+
+#: src/Fields.php:346
+msgid "Image treatment"
+msgstr "Trattamento dell'immagine"
+
+#: src/Fields.php:348
+msgid "Fit (whole image)"
+msgstr "Adatta (immagine intera)"
+
+#: src/Fields.php:349
+msgid "Padding"
+msgstr "Margine interno"
+
+#: src/Fields.php:350
+msgid "Plain background"
+msgstr "Sfondo semplice"
+
+#: src/Fields.php:351
+msgid "Solid colour background"
+msgstr "Sfondo a tinta unita"
+
+#: src/Fields.php:352
+msgid "White background"
+msgstr "Sfondo bianco"
+
+#: src/Fields.php:353
+msgid "Align to top"
+msgstr "Allinea in alto"
+
+#: src/Fields.php:354
+msgid "Align to bottom"
+msgstr "Allinea in basso"
+
+#: src/Fields.php:355
+msgid "Placeholder"
+msgstr "Segnaposto"
+
+#: src/Fields.php:361
+msgid "Background colour"
+msgstr "Colore di sfondo"
+
+#: src/Fields.php:362
+msgid "Hexadecimal, e.g. #10223B."
+msgstr "Esadecimale, per esempio #10223B."
+
+#: src/Fields.php:369
+msgid "Image position"
+msgstr "Posizione dell'immagine"
+
+#: src/Fields.php:370
+msgid "CSS object-position, e.g. \"center 40%\"."
+msgstr "object-position CSS, per esempio \"center 40%\"."
+
+#: src/Fields.php:376
+msgid "Optional wide logo, for narrow screens and related projects."
+msgstr "Logo largo facoltativo, per gli schermi stretti e i progetti correlati."
+
+#: src/Fields.php:387
+msgid "Latest version"
+msgstr "Ultima versione"
+
+#: src/Fields.php:392
+msgid "Date of the latest version"
+msgstr "Data dell'ultima versione"
+
+#: src/Fields.php:403
+msgid "E.g. \"Graphical interface and command line\"."
+msgstr "Per esempio \"Interfaccia grafica e riga di comando\"."
+
+#: src/Fields.php:418
+#: src/Render.php:72
+#: src/Render.php:267
+#: js/blocks.js:219
+msgid "What we did"
+msgstr "Attività svolte"
+
+#: src/Fields.php:427
+msgid "Author"
+msgstr "Autore"
+
+#: src/Fields.php:428
+msgid "Role"
+msgstr "Ruolo"
+
+#: src/Fields.php:440
+msgid "Source code repository"
+msgstr "Repository del codice sorgente"
+
+#: src/Fields.php:441
+msgid "A repository makes the project open source."
+msgstr "Con un repository il progetto risulta open source."
+
+#: src/Fields.php:446
+msgid "Open source"
+msgstr "Open source"
+
+#: src/Fields.php:451
+msgid "Card destination"
+msgstr "Destinazione delle card"
+
+#: src/Fields.php:452
+msgid "Empty: the cards open this page. Filled in: the cards lead to this address, for example an article."
+msgstr "Vuoto: le card aprono questa pagina. Compilato: le card portano a questo indirizzo, per esempio un articolo."
+
+#: src/Fields.php:457
+msgid "Trial version"
+msgstr "Versione di prova"
+
+#: src/Fields.php:460
+msgid "Main button"
+msgstr "Pulsante principale"
+
+#: src/Fields.php:461
+msgid "Second button"
+msgstr "Secondo pulsante"
+
+#: src/Fields.php:465
+msgid "Official links"
+msgstr "Link ufficiali"
+
+#: src/Fields.php:466
+#: src/Render.php:78
+msgid "Type"
+msgstr "Tipo"
+
+#: src/Fields.php:467
+msgid "Optional, e.g. app-store, google-play, github."
+msgstr "Facoltativo, per esempio app-store, google-play, github."
+
+#: src/Fields.php:474
+msgid "Related projects"
+msgstr "Progetti correlati"
+
+#: src/Fields.php:475
+msgid "Empty: projects of the same kind sharing a type, then the other open source ones."
+msgstr "Vuoto: i progetti dello stesso tipo di voce con un tipo in comune, poi gli altri open source."
+
+#: src/Fields.php:481
+msgid "Related posts"
+msgstr "Articoli correlati"
+
 #: src/Index.php:94
 msgctxt "URL parameter of the index: products or solutions"
 msgid "tab"
@@ -864,7 +1127,7 @@ msgstr "Griglia di progetti"
 
 #: src/Patterns.php:117
 msgid "Projects in three columns: image, label, title and card text."
-msgstr "Progetti su tre colonne: immagine, etichetta, titolo e testo della scheda."
+msgstr "Progetti su tre colonne: immagine, etichetta, titolo e testo della card."
 
 #: src/Patterns.php:122
 msgid "Project header"
@@ -885,18 +1148,6 @@ msgstr "Versione, licenza, piattaforme, tecnologie e link ufficiali del progetto
 #: src/Patterns.php:145
 msgid "Portfolio"
 msgstr "Portfolio"
-
-#: src/Render.php:72
-#: src/Render.php:267
-#: js/blocks.js:219
-#: js/editor.js:446
-msgid "What we did"
-msgstr "Attività svolte"
-
-#: src/Render.php:78
-#: js/editor.js:243
-msgid "Type"
-msgstr "Tipo"
 
 #: src/Render.php:117
 msgid "Source code"
@@ -933,7 +1184,6 @@ msgid "A list field of a project"
 msgstr "Un campo elenco di un progetto"
 
 #: templates/details.php:22
-#: js/editor.js:438
 msgid "Project details"
 msgstr "Scheda del progetto"
 
@@ -1009,12 +1259,6 @@ msgstr "Mostra le immagini"
 msgid "The current project"
 msgstr "Il progetto corrente"
 
-#: js/blocks.js:153
-#: js/blocks.js:155
-#: js/editor.js:379
-msgid "Project"
-msgstr "Progetto"
-
 #: js/blocks.js:174
 msgid "Choose a project in the block settings."
 msgstr "Scegli un progetto nelle impostazioni del blocco."
@@ -1067,238 +1311,13 @@ msgstr "Campo"
 msgid "On one line"
 msgstr "Su una riga"
 
-#: js/editor.js:180
-msgid "YYYY, YYYY-MM or YYYY-MM-DD."
-msgstr "AAAA, AAAA-MM o AAAA-MM-GG."
+#: js/classic.js:216
+msgid "Nothing found."
+msgstr "Nessun risultato."
 
-#: js/editor.js:180
+#: js/editor.js:179
 msgid "Not a valid date: it will not be saved."
 msgstr "Data non valida: non verrà salvata."
-
-#: js/editor.js:194
-msgid "One per line."
-msgstr "Uno per riga."
-
-#: js/editor.js:220
-#: js/editor.js:242
-msgid "URL"
-msgstr "URL"
-
-#: js/editor.js:222
-msgid "Open in a new tab"
-msgstr "Apri in una nuova scheda"
-
-#: js/editor.js:236
-msgid "Official links"
-msgstr "Link ufficiali"
-
-#: js/editor.js:243
-msgid "Optional, e.g. app-store, google-play, github."
-msgstr "Facoltativo, per esempio app-store, google-play, github."
-
-#: js/editor.js:244
-msgid "Remove link"
-msgstr "Rimuovi il link"
-
-#: js/editor.js:247
-msgid "Add link"
-msgstr "Aggiungi un link"
-
-#: js/editor.js:319
-msgid "Replace image"
-msgstr "Sostituisci l'immagine"
-
-#: js/editor.js:319
-msgid "Choose image"
-msgstr "Scegli un'immagine"
-
-#: js/editor.js:322
-msgid "Remove image"
-msgstr "Rimuovi l'immagine"
-
-#: js/editor.js:338
-msgid "Primary type"
-msgstr "Tipo principale"
-
-#: js/editor.js:339
-msgid "The type shown on the page of the project."
-msgstr "Il tipo mostrato nella pagina del progetto."
-
-#: js/editor.js:341
-msgid "The first one"
-msgstr "Il primo"
-
-#: js/editor.js:354
-msgid "Fit (whole image)"
-msgstr "Adatta (immagine intera)"
-
-#: js/editor.js:355
-msgid "Padding"
-msgstr "Margine interno"
-
-#: js/editor.js:356
-msgid "Plain background"
-msgstr "Sfondo semplice"
-
-#: js/editor.js:357
-msgid "Solid colour background"
-msgstr "Sfondo a tinta unita"
-
-#: js/editor.js:358
-msgid "White background"
-msgstr "Sfondo bianco"
-
-#: js/editor.js:359
-msgid "Align to top"
-msgstr "Allinea in alto"
-
-#: js/editor.js:360
-msgid "Align to bottom"
-msgstr "Allinea in basso"
-
-#: js/editor.js:361
-msgid "Placeholder"
-msgstr "Segnaposto"
-
-#: js/editor.js:384
-msgid "Own product"
-msgstr "Prodotto proprio"
-
-#: js/editor.js:385
-msgid "Custom solution for a client"
-msgstr "Soluzione personalizzata per un cliente"
-
-#: js/editor.js:403
-msgid "Release date"
-msgstr "Data di uscita"
-
-#: js/editor.js:404
-msgid "Shown among the featured products (ordered by the \"Order\" attribute)."
-msgstr "Mostrato tra i prodotti in evidenza (in base all'attributo \"Ordine\")."
-
-#: js/editor.js:408
-msgid "Project card"
-msgstr "Scheda breve"
-
-#: js/editor.js:409
-msgid "Short label on the card, e.g. \"VS Code extension\"."
-msgstr "Etichetta breve della scheda, per esempio \"Estensione VS Code\"."
-
-#: js/editor.js:410
-msgid "Short text"
-msgstr "Testo breve"
-
-#: js/editor.js:410
-msgid "One or two lines for the cards. Empty: the excerpt."
-msgstr "Una o due righe per le schede. Vuoto: il riassunto."
-
-#: js/editor.js:411
-msgid "Summary under the title of the page. Empty: the excerpt."
-msgstr "Il sommario sotto il titolo della pagina. Vuoto: il riassunto."
-
-#: js/editor.js:414
-msgid "Wide card"
-msgstr "Scheda larga"
-
-#: js/editor.js:420
-msgid "Image treatment"
-msgstr "Trattamento dell'immagine"
-
-#: js/editor.js:432
-msgid "Background colour"
-msgstr "Colore di sfondo"
-
-#: js/editor.js:432
-msgid "Hexadecimal, e.g. #10223B."
-msgstr "Esadecimale, per esempio #10223B."
-
-#: js/editor.js:433
-msgid "Image position"
-msgstr "Posizione dell'immagine"
-
-#: js/editor.js:433
-msgid "CSS object-position, e.g. \"center 40%\"."
-msgstr "object-position CSS, per esempio \"center 40%\"."
-
-#: js/editor.js:434
-msgid "Optional wide logo, for narrow screens and related projects."
-msgstr "Logo largo facoltativo, per gli schermi stretti e i progetti correlati."
-
-#: js/editor.js:440
-msgid "Latest version"
-msgstr "Ultima versione"
-
-#: js/editor.js:441
-msgid "Date of the latest version"
-msgstr "Data dell'ultima versione"
-
-#: js/editor.js:443
-msgid "E.g. \"Graphical interface and command line\"."
-msgstr "Per esempio \"Interfaccia grafica e riga di comando\"."
-
-#: js/editor.js:451
-msgid "Client quote"
-msgstr "Citazione del cliente"
-
-#: js/editor.js:461
-msgid "Author"
-msgstr "Autore"
-
-#: js/editor.js:468
-msgid "Role"
-msgstr "Ruolo"
-
-#: js/editor.js:477
-msgid "Project links"
-msgstr "Link del progetto"
-
-#: js/editor.js:479
-msgid "Source code repository"
-msgstr "Repository del codice sorgente"
-
-#: js/editor.js:479
-msgid "A repository makes the project open source."
-msgstr "Con un repository il progetto risulta open source."
-
-#: js/editor.js:480
-msgid "Open source"
-msgstr "Open source"
-
-#: js/editor.js:481
-msgid "Card link"
-msgstr "Link della scheda"
-
-#: js/editor.js:481
-msgid "Where the cards point when it is not this page, e.g. an article."
-msgstr "Dove puntano le schede quando non è questa pagina, per esempio un articolo."
-
-#: js/editor.js:482
-msgid "Trial version"
-msgstr "Versione di prova"
-
-#: js/editor.js:483
-msgid "Main button"
-msgstr "Pulsante principale"
-
-#: js/editor.js:484
-msgid "Second button"
-msgstr "Secondo pulsante"
-
-#: js/editor.js:489
-msgid "Related content"
-msgstr "Contenuti correlati"
-
-#: js/editor.js:490
-msgid "Related projects"
-msgstr "Progetti correlati"
-
-#: js/editor.js:491
-msgid "Empty: projects of the same kind sharing a type, then the other open source ones."
-msgstr "Vuoto: i progetti dello stesso tipo di voce con un tipo in comune, poi gli altri open source."
-
-#: js/editor.js:492
-msgid "Related posts"
-msgstr "Articoli correlati"
 
 #: js/terms.js:19
 msgid "Client logo"

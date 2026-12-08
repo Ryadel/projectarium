@@ -3,7 +3,8 @@
 Portfolio data for WordPress themes: your own products and the work you do for clients, with the fields, taxonomies
 and REST API a theme needs to present them. The plugin stores the data; the theme decides how it looks.
 
-- Projects with types, technologies and clients; fields in the block editor and in the REST API.
+- Projects with types, technologies and clients; fields in the block editor, in the classic editor (Classic Editor
+  plugin) and in the REST API.
 - Fully customizable: block bindings for every field, a Query Loop of projects, blocks and patterns for site owners;
   templates a theme can override; a PHP API for themes that print everything themselves. See
   [docs/customization.md](docs/customization.md).

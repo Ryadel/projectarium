@@ -1,0 +1,136 @@
+/* Projectarium: meta boxes of the classic editor (Admin\Meta_Boxes, js/classic.js). */
+
+.projectarium-box .projectarium-field {
+	margin: 0 0 16px;
+}
+
+.projectarium-box .projectarium-field:last-child {
+	margin-bottom: 4px;
+}
+
+.projectarium-box .projectarium-field[hidden],
+.postbox.projectarium-off {
+	display: none !important;
+}
+
+.projectarium-box fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.projectarium-box .projectarium-label {
+	display: block;
+	margin: 0 0 4px;
+	padding: 0;
+	font-weight: 600;
+}
+
+.projectarium-box .projectarium-choice {
+	display: block;
+	margin: 4px 0;
+}
+
+.projectarium-box .description {
+	margin: 4px 0 0;
+}
+
+.projectarium-box select {
+	max-width: 100%;
+}
+
+#normal-sortables .projectarium-box input.widefat,
+#normal-sortables .projectarium-box textarea.widefat,
+#advanced-sortables .projectarium-box input.widefat,
+#advanced-sortables .projectarium-box textarea.widefat {
+	max-width: 40em;
+}
+
+.projectarium-box .projectarium-object,
+.projectarium-box .projectarium-row {
+	margin: 0 0 12px;
+	padding: 10px 12px 4px;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+}
+
+.projectarium-box .projectarium-object > legend {
+	padding: 0 4px;
+}
+
+.projectarium-box .projectarium-property {
+	margin: 0 0 10px;
+}
+
+.projectarium-box .projectarium-row .projectarium-row-remove {
+	margin: 0 0 8px;
+}
+
+.projectarium-box .projectarium-image-preview img {
+	max-width: 320px !important;
+	margin: 0 0 8px;
+	border: 1px solid #dcdcde;
+}
+
+.projectarium-box .projectarium-post-list {
+	margin: 0 0 8px;
+}
+
+.projectarium-box .projectarium-post-list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px;
+	margin: 0 0 4px;
+}
+
+.projectarium-box .projectarium-id {
+	color: #646970;
+}
+
+.projectarium-box .projectarium-post-search {
+	position: relative;
+	max-width: 40em;
+}
+
+.projectarium-box .projectarium-suggestions {
+	position: absolute;
+	z-index: 10;
+	left: 0;
+	right: 0;
+	max-height: 220px;
+	margin: 2px 0 0;
+	overflow: auto;
+	background: #fff;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.projectarium-box .projectarium-suggestions li {
+	margin: 0;
+}
+
+.projectarium-box .projectarium-suggestions button {
+	display: block;
+	width: 100%;
+	padding: 6px 10px;
+	text-align: left;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	color: #1d2327;
+}
+
+.projectarium-box .projectarium-suggestions button:hover,
+.projectarium-box .projectarium-suggestions button:focus {
+	background: #f0f6fc;
+	outline: none;
+	box-shadow: inset 0 0 0 1px #2271b1;
+}
+
+.projectarium-box .projectarium-none {
+	padding: 6px 10px;
+	color: #646970;
+}

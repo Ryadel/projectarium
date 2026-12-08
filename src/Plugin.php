@@ -44,6 +44,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			Admin\Settings_Page::register_hooks();
 			Admin\Editor::register_hooks();
+			Admin\Meta_Boxes::register_hooks();
 			Admin\Terms::register_hooks();
 			Admin\List_Table::register_hooks();
 		}

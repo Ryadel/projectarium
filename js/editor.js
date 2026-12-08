@@ -2,7 +2,8 @@
  * Projectarium: "Project" panels of the block editor (no build step, wp.* globals).
  *
  * The panels edit the registered meta of the project (window.projectariumEditorData.fields) through the editor store,
- * so they are saved with the post by the REST API. The pure logic is in `logic`, exported on
+ * so they are saved with the post by the REST API. Groups, controls and texts come from PHP (Fields::groups(),
+ * Fields::ui()), the same that build the meta boxes of the classic editor. The pure logic is in `logic`, exported on
  * window.projectariumEditorLogic for the tests.
  */
 ( function ( window ) {
@@ -93,6 +94,23 @@
 
 	window.projectariumEditorLogic = logic;
 
+
+	/** Whether a field is shown: it applies to the kind, and the token of its `show_if` is on. */
+	logic.isShown = function ( field, kind, get ) {
+		if ( ! logic.appliesTo( field, kind ) ) {
+			return false;
+		}
+		var showIf = field.ui && field.ui.show_if;
+		return ! showIf || logic.hasToken( get( showIf[ 0 ] ), showIf[ 1 ] );
+	};
+
+	/** Options of a radio or select control: value => label → [ { label, value } ]. */
+	logic.options = function ( options ) {
+		return Object.keys( options || {} ).map( function ( value ) {
+			return { label: options[ value ], value: value };
+		} );
+	};
+
 	var wp = window.wp;
 	var data = window.projectariumEditorData;
 	if ( ! wp || ! wp.plugins || ! data ) {
@@ -139,10 +157,15 @@
 
 	var common = { __nextHasNoMarginBottom: true, __next40pxDefaultSize: true };
 
-	function text( meta, name, label, help, extra ) {
+	function help( text ) {
+		return text ? el( 'p', { className: 'components-base-control__help' }, text ) : null;
+	}
+
+	function text( meta, name, ui, extra ) {
 		return el( c.TextControl, Object.assign( {}, common, {
-			label: label,
-			help: help,
+			label: ui.label,
+			help: ui.help,
+			placeholder: ui.placeholder,
 			value: meta.get( name ) || '',
 			onChange: function ( value ) {
 				meta.set( name, value );
@@ -150,34 +173,12 @@
 		}, extra || {} ) );
 	}
 
-	function area( meta, name, label, help ) {
-		return el( c.TextareaControl, {
-			__nextHasNoMarginBottom: true,
-			label: label,
-			help: help,
-			value: meta.get( name ) || '',
-			rows: 3,
-			onChange: function ( value ) {
-				meta.set( name, value );
-			},
-		} );
-	}
-
-	function toggle( meta, name, label, help ) {
-		return el( c.ToggleControl, {
-			__nextHasNoMarginBottom: true,
-			label: label,
-			help: help,
-			checked: !! meta.get( name ),
-			onChange: function ( value ) {
-				meta.set( name, value );
-			},
-		} );
-	}
-
-	function date( meta, name, label ) {
+	function date( meta, name, ui ) {
 		var value = meta.get( name ) || '';
-		return text( meta, name, label, logic.isPartialDate( value ) ? __( 'YYYY, YYYY-MM or YYYY-MM-DD.', 'projectarium' ) : __( 'Not a valid date: it will not be saved.', 'projectarium' ), { placeholder: 'YYYY-MM-DD' } );
+		return text( meta, name, ui, {
+			help: logic.isPartialDate( value ) ? __( 'YYYY, YYYY-MM or YYYY-MM-DD.', 'projectarium' ) : __( 'Not a valid date: it will not be saved.', 'projectarium' ),
+			placeholder: 'YYYY-MM-DD',
+		} );
 	}
 
 	/** Textarea editing a list, one entry per line; keeps the raw text while typing. */
@@ -190,8 +191,8 @@
 		var shown = null !== draft && logic.linesToList( draft ).join( '\n' ) === list.join( '\n' ) ? draft : logic.listToLines( list );
 		return el( c.TextareaControl, {
 			__nextHasNoMarginBottom: true,
-			label: props.label,
-			help: props.help || __( 'One per line.', 'projectarium' ),
+			label: props.ui.label,
+			help: props.ui.help || __( 'One per line.', 'projectarium' ),
 			value: shown,
 			rows: 3,
 			onChange: function ( value ) {
@@ -201,50 +202,68 @@
 		} );
 	}
 
-	/** Object field made of label + URL (+ new tab). */
-	function LinkFields( props ) {
+	/** One property of an object (or of an entry of a list): text, URL, textarea or checkbox. */
+	function property( kind, label, value, onChange, propertyHelp ) {
+		if ( 'boolean' === kind ) {
+			return el( c.CheckboxControl, { __nextHasNoMarginBottom: true, label: label, checked: !! value, onChange: onChange } );
+		}
+		if ( 'textarea' === kind ) {
+			return el( c.TextareaControl, { __nextHasNoMarginBottom: true, label: label, help: propertyHelp, value: value || '', onChange: onChange } );
+		}
+		return el( c.TextControl, Object.assign( {}, common, { label: label, help: propertyHelp, type: 'url' === kind ? 'url' : 'text', value: value || '', onChange: onChange } ) );
+	}
+
+	/** Object field: one control per property (a link: label, URL, new tab; the quote: text, author, role). */
+	function ObjectFields( props ) {
 		var meta = props.meta;
-		var value = Object.assign( { label: '', url: '' }, meta.get( props.name ) || {} );
-		var set = function ( key ) {
-			return function ( v ) {
+		var ui = props.ui;
+		var kinds = F[ props.name ].properties || {};
+		var value = Object.assign( {}, meta.get( props.name ) || {} );
+		var controls = Object.keys( kinds ).map( function ( key ) {
+			return el( Fragment, { key: key }, property( kinds[ key ], ( ui.properties || {} )[ key ] || key, value[ key ], function ( v ) {
 				var next = Object.assign( {}, value );
 				next[ key ] = v;
 				meta.set( props.name, next );
-			};
-		};
-		return el(
-			'fieldset',
-			{ className: 'projectarium-link' },
-			el( 'legend', null, props.label ),
-			el( c.TextControl, Object.assign( {}, common, { label: __( 'Label', 'projectarium' ), value: value.label, onChange: set( 'label' ) } ) ),
-			el( c.TextControl, Object.assign( {}, common, { label: __( 'URL', 'projectarium' ), type: 'url', value: value.url, onChange: set( 'url' ) } ) ),
-			props.newTab &&
-				el( c.CheckboxControl, { __nextHasNoMarginBottom: true, label: __( 'Open in a new tab', 'projectarium' ), checked: !! value.new_tab, onChange: set( 'new_tab' ) } )
-		);
+			}, ( ui.property_help || {} )[ key ] ) );
+		} );
+		if ( ! ui.label ) {
+			return el( Fragment, null, controls );
+		}
+		return el( 'fieldset', { className: 'projectarium-link' }, el( 'legend', null, ui.label ), controls );
 	}
 
-	/** List of links (label, URL, type). */
-	function LinkList( props ) {
+	/** List of objects (the official links: label, URL, type). */
+	function ObjectList( props ) {
 		var meta = props.meta;
-		var list = meta.get( 'links' ) || [];
+		var ui = props.ui;
+		var kinds = F[ props.name ].properties || {};
+		var list = meta.get( props.name ) || [];
 		var change = function ( index, value ) {
-			meta.set( 'links', logic.updateList( list, index, value ) );
+			meta.set( props.name, logic.updateList( list, index, value ) );
 		};
+		var empty = {};
+		Object.keys( kinds ).forEach( function ( key ) {
+			empty[ key ] = 'boolean' === kinds[ key ] ? false : '';
+		} );
 		return el(
 			'div',
 			{ className: 'projectarium-links' },
-			el( 'p', { className: 'components-base-control__label' }, __( 'Official links', 'projectarium' ) ),
-			list.map( function ( link, index ) {
+			el( 'p', { className: 'components-base-control__label' }, ui.label ),
+			list.map( function ( entry, index ) {
 				return el(
 					'fieldset',
 					{ key: index, className: 'projectarium-link' },
-					el( c.TextControl, Object.assign( {}, common, { label: __( 'Label', 'projectarium' ), value: link.label || '', onChange: function ( v ) { change( index, { label: v } ); } } ) ),
-					el( c.TextControl, Object.assign( {}, common, { label: __( 'URL', 'projectarium' ), type: 'url', value: link.url || '', onChange: function ( v ) { change( index, { url: v } ); } } ) ),
-					el( c.TextControl, Object.assign( {}, common, { label: __( 'Type', 'projectarium' ), help: __( 'Optional, e.g. app-store, google-play, github.', 'projectarium' ), value: link.type || '', onChange: function ( v ) { change( index, { type: v } ); } } ) ),
+					Object.keys( kinds ).map( function ( key ) {
+						return el( Fragment, { key: key }, property( kinds[ key ], ( ui.properties || {} )[ key ] || key, entry[ key ], function ( v ) {
+							var part = {};
+							part[ key ] = v;
+							change( index, part );
+						}, ( ui.property_help || {} )[ key ] ) );
+					} ),
 					el( c.Button, { variant: 'link', isDestructive: true, onClick: function () { change( index, null ); } }, __( 'Remove link', 'projectarium' ) )
 				);
 			} ),
-			el( c.Button, { variant: 'secondary', onClick: function () { change( list.length, { label: '', url: '', type: '' } ); } }, __( 'Add link', 'projectarium' ) )
+			el( c.Button, { variant: 'secondary', onClick: function () { change( list.length, empty ); } }, __( 'Add link', 'projectarium' ) )
 		);
 	}
 
@@ -252,16 +271,17 @@
 	function PostTokens( props ) {
 		var meta = props.meta;
 		var ids = meta.get( props.name ) || [];
+		var postType = props.ui.post_type || 'post';
 		var search = useState( '' );
 		var found = useSelect(
 			function ( select ) {
 				var core = select( 'core' );
-				var chosen = ids.length ? core.getEntityRecords( 'postType', props.postType, { include: ids, per_page: 100, context: 'view', _fields: 'id,title' } ) : [];
+				var chosen = ids.length ? core.getEntityRecords( 'postType', postType, { include: ids, per_page: 100, context: 'view', _fields: 'id,title' } ) : [];
 				var query = { per_page: 20, context: 'view', _fields: 'id,title', orderby: 'title', order: 'asc' };
 				if ( search[ 0 ] ) {
 					query.search = search[ 0 ];
 				}
-				return { chosen: chosen || [], suggestions: core.getEntityRecords( 'postType', props.postType, query ) || [] };
+				return { chosen: chosen || [], suggestions: core.getEntityRecords( 'postType', postType, query ) || [] };
 			},
 			[ ids.join( ',' ), search[ 0 ] ]
 		);
@@ -272,26 +292,31 @@
 		var currentId = useSelect( function ( select ) {
 			return select( 'core/editor' ).getCurrentPostId();
 		}, [] );
-		return el( c.FormTokenField, {
-			__nextHasNoMarginBottom: true,
-			__next40pxDefaultSize: true,
-			label: props.label,
-			value: ids.map( function ( id ) {
-				return byId[ id ] || '#' + id + ' (#' + id + ')';
+		return el(
+			Fragment,
+			null,
+			el( c.FormTokenField, {
+				__nextHasNoMarginBottom: true,
+				__next40pxDefaultSize: true,
+				label: props.ui.label,
+				value: ids.map( function ( id ) {
+					return byId[ id ] || '#' + id + ' (#' + id + ')';
+				} ),
+				suggestions: found.suggestions
+					.filter( function ( post ) {
+						return post.id !== currentId;
+					} )
+					.map( logic.tokenLabel ),
+				onInputChange: function ( value ) {
+					search[ 1 ]( value );
+				},
+				onChange: function ( tokens ) {
+					meta.set( props.name, logic.tokensToIds( tokens ) );
+				},
+				__experimentalShowHowTo: false,
 			} ),
-			suggestions: found.suggestions
-				.filter( function ( post ) {
-					return post.id !== currentId;
-				} )
-				.map( logic.tokenLabel ),
-			onInputChange: function ( value ) {
-				search[ 1 ]( value );
-			},
-			onChange: function ( tokens ) {
-				meta.set( props.name, logic.tokensToIds( tokens ) );
-			},
-			__experimentalShowHowTo: false,
-		} );
+			help( props.ui.help )
+		);
 	}
 
 	/** Image picker storing an attachment ID. */
@@ -307,7 +332,7 @@
 		return el(
 			'div',
 			{ className: 'projectarium-image' },
-			el( 'p', { className: 'components-base-control__label' }, props.label ),
+			el( 'p', { className: 'components-base-control__label' }, props.ui.label ),
 			image && image.source_url && el( 'img', { src: image.media_details && image.media_details.sizes && image.media_details.sizes.medium ? image.media_details.sizes.medium.source_url : image.source_url, alt: '', style: { maxWidth: '100%', height: 'auto', display: 'block', marginBottom: '8px' } } ),
 			el( MediaUploadCheck, null, el( MediaUpload, {
 				allowedTypes: [ 'image' ],
@@ -320,11 +345,11 @@
 				},
 			} ) ),
 			id ? el( c.Button, { variant: 'link', isDestructive: true, onClick: function () { meta.set( props.name, 0 ); } }, __( 'Remove image', 'projectarium' ) ) : null,
-			props.help && el( 'p', { className: 'components-base-control__help' }, props.help )
+			help( props.ui.help )
 		);
 	}
 
-	/** Primary type: one of the types assigned to the project. */
+	/** Primary type: one of the types assigned to the project (shown with two or more). */
 	function PrimaryType( props ) {
 		var meta = props.meta;
 		var terms = useSelect( function ( select ) {
@@ -335,162 +360,110 @@
 			return null;
 		}
 		return el( c.SelectControl, Object.assign( {}, common, {
-			label: __( 'Primary type', 'projectarium' ),
-			help: __( 'The type shown on the page of the project.', 'projectarium' ),
-			value: meta.get( 'primary_type' ) || 0,
-			options: [ { label: __( 'The first one', 'projectarium' ), value: 0 } ].concat(
+			label: props.ui.label,
+			help: props.ui.help,
+			value: meta.get( props.name ) || 0,
+			options: [ { label: props.ui.empty, value: 0 } ].concat(
 				terms.map( function ( term ) {
 					return { label: term.name, value: term.id };
 				} )
 			),
 			onChange: function ( value ) {
-				meta.set( 'primary_type', parseInt( value, 10 ) || 0 );
+				meta.set( props.name, parseInt( value, 10 ) || 0 );
 			},
 		} ) );
 	}
 
-	function tokenLabels() {
-		return {
-			fit: __( 'Fit (whole image)', 'projectarium' ),
-			pad: __( 'Padding', 'projectarium' ),
-			plain: __( 'Plain background', 'projectarium' ),
-			solid: __( 'Solid colour background', 'projectarium' ),
-			wb: __( 'White background', 'projectarium' ),
-			top: __( 'Align to top', 'projectarium' ),
-			low: __( 'Align to bottom', 'projectarium' ),
-			ph: __( 'Placeholder', 'projectarium' ),
+	/** The control of a field, from its `ui` (Fields::ui() in PHP). */
+	function control( meta, name ) {
+		var ui = F[ name ].ui || {};
+		var props = { key: name, meta: meta, name: name, ui: ui };
+		var current = undefined === meta.get( name ) || null === meta.get( name ) ? F[ name ].default : meta.get( name );
+		var set = function ( value ) {
+			meta.set( name, value );
 		};
+		switch ( ui.control ) {
+			case 'radio':
+				return el( c.RadioControl, { key: name, label: ui.label, help: ui.help, selected: current, options: logic.options( ui.options ), onChange: set } );
+			case 'select':
+				return el( c.SelectControl, Object.assign( {}, common, { key: name, label: ui.label, help: ui.help, value: current, options: logic.options( ui.options ), onChange: set } ) );
+			case 'primary_type':
+				return el( PrimaryType, props );
+			case 'date':
+				return el( Fragment, { key: name }, date( meta, name, ui ) );
+			case 'toggle':
+				return el( c.ToggleControl, { key: name, __nextHasNoMarginBottom: true, label: ui.label, help: ui.help, checked: !! meta.get( name ), onChange: set } );
+			case 'switch':
+				return el( c.ToggleControl, {
+					key: name,
+					__nextHasNoMarginBottom: true,
+					label: ui.label,
+					help: ui.help,
+					checked: ui.on === meta.get( name ),
+					onChange: function ( on ) {
+						meta.set( name, on ? ui.on : '' );
+					},
+				} );
+			case 'tokens':
+				var order = Object.keys( ui.options || {} );
+				var value = meta.get( name ) || '';
+				return el(
+					Fragment,
+					{ key: name },
+					el( 'p', { className: 'components-base-control__label' }, ui.label ),
+					order.map( function ( token ) {
+						return el( c.CheckboxControl, {
+							key: token,
+							__nextHasNoMarginBottom: true,
+							label: ui.options[ token ],
+							checked: logic.hasToken( value, token ),
+							onChange: function ( on ) {
+								meta.set( name, logic.toggleToken( value, token, on, order ) );
+							},
+						} );
+					} ),
+					help( ui.help )
+				);
+			case 'textarea':
+				return el( c.TextareaControl, { key: name, __nextHasNoMarginBottom: true, label: ui.label, help: ui.help, value: meta.get( name ) || '', rows: 3, onChange: set } );
+			case 'url':
+				return el( Fragment, { key: name }, text( meta, name, ui, { type: 'url' } ) );
+			case 'image':
+				return el( ImageField, props );
+			case 'lines':
+				return el( Lines, props );
+			case 'object':
+				return el( ObjectFields, props );
+			case 'links':
+				return el( ObjectList, props );
+			case 'posts':
+				return el( PostTokens, props );
+			default:
+				return el( Fragment, { key: name }, text( meta, name, ui ) );
+		}
 	}
 
 	function ProjectPanels() {
 		var meta = useMeta();
 		var kind = meta.get( 'kind' ) || 'product';
-		var media = meta.get( 'media' ) || '';
-		var labels = tokenLabels();
-		var show = function ( name ) {
-			return logic.appliesTo( F[ name ], kind );
-		};
-
 		return el(
 			Fragment,
 			null,
-			el(
-				Panel,
-				{ name: 'projectarium-kind', title: __( 'Project', 'projectarium' ), className: 'projectarium-panel' },
-				el( c.RadioControl, {
-					label: __( 'Kind', 'projectarium' ),
-					selected: kind,
-					options: [
-						{ label: __( 'Own product', 'projectarium' ), value: 'product' },
-						{ label: __( 'Custom solution for a client', 'projectarium' ), value: 'solution' },
-					],
-					onChange: function ( value ) {
-						meta.set( 'kind', value );
-					},
-				} ),
-				el( c.SelectControl, Object.assign( {}, common, {
-					label: __( 'Status', 'projectarium' ),
-					value: meta.get( 'status' ) || 'active',
-					options: [
-						{ label: __( 'Active', 'projectarium' ), value: 'active' },
-						{ label: __( 'Past project', 'projectarium' ), value: 'legacy' },
-					],
-					onChange: function ( value ) {
-						meta.set( 'status', value );
-					},
-				} ) ),
-				el( PrimaryType, { meta: meta } ),
-				date( meta, 'release_date', __( 'Release date', 'projectarium' ) ),
-				toggle( meta, 'featured', __( 'Featured', 'projectarium' ), __( 'Shown among the featured products (ordered by the "Order" attribute).', 'projectarium' ) )
-			),
-			el(
-				Panel,
-				{ name: 'projectarium-card', title: __( 'Project card', 'projectarium' ), className: 'projectarium-panel' },
-				text( meta, 'label', __( 'Label', 'projectarium' ), __( 'Short label on the card, e.g. "VS Code extension".', 'projectarium' ) ),
-				area( meta, 'short_text', __( 'Short text', 'projectarium' ), __( 'One or two lines for the cards. Empty: the excerpt.', 'projectarium' ) ),
-				area( meta, 'lead', __( 'Lead', 'projectarium' ), __( 'Summary under the title of the page. Empty: the excerpt.', 'projectarium' ) ),
-				el( c.ToggleControl, {
-					__nextHasNoMarginBottom: true,
-					label: __( 'Wide card', 'projectarium' ),
-					checked: 'wide' === meta.get( 'card_size' ),
-					onChange: function ( on ) {
-						meta.set( 'card_size', on ? 'wide' : '' );
-					},
-				} ),
-				el( 'p', { className: 'components-base-control__label' }, __( 'Image treatment', 'projectarium' ) ),
-				data.mediaTokens.map( function ( token ) {
-					return el( c.CheckboxControl, {
-						key: token,
-						__nextHasNoMarginBottom: true,
-						label: labels[ token ] || token,
-						checked: logic.hasToken( media, token ),
-						onChange: function ( on ) {
-							meta.set( 'media', logic.toggleToken( media, token, on, data.mediaTokens ) );
-						},
-					} );
-				} ),
-				logic.hasToken( media, 'solid' ) && text( meta, 'background', __( 'Background colour', 'projectarium' ), __( 'Hexadecimal, e.g. #10223B.', 'projectarium' ), { placeholder: '#RRGGBB' } ),
-				text( meta, 'position', __( 'Image position', 'projectarium' ), __( 'CSS object-position, e.g. "center 40%".', 'projectarium' ) ),
-				el( ImageField, { meta: meta, name: 'image_wide', label: __( 'Wide image', 'projectarium' ), help: __( 'Optional wide logo, for narrow screens and related projects.', 'projectarium' ) } )
-			),
-			el(
-				Panel,
-				{ name: 'projectarium-details', title: __( 'Project details', 'projectarium' ), className: 'projectarium-panel' },
-				el( Lines, { meta: meta, name: 'platforms', label: __( 'Platforms', 'projectarium' ) } ),
-				show( 'version' ) && text( meta, 'version', __( 'Latest version', 'projectarium' ) ),
-				show( 'version_date' ) && date( meta, 'version_date', __( 'Date of the latest version', 'projectarium' ) ),
-				show( 'version_url' ) && text( meta, 'version_url', __( 'Release notes URL', 'projectarium' ), '', { type: 'url' } ),
-				show( 'usage' ) && text( meta, 'usage', __( 'Usage', 'projectarium' ), __( 'E.g. "Graphical interface and command line".', 'projectarium' ) ),
-				show( 'license' ) && text( meta, 'license', __( 'License', 'projectarium' ) ),
-				show( 'languages' ) && text( meta, 'languages', __( 'Languages', 'projectarium' ) ),
-				show( 'deliverables' ) && el( Lines, { meta: meta, name: 'deliverables', label: __( 'What we did', 'projectarium' ) } )
-			),
-			show( 'quote' ) &&
-				el(
+			data.groups.map( function ( group ) {
+				var names = data.order.filter( function ( name ) {
+					return F[ name ].ui && group.id === F[ name ].ui.group && logic.isShown( F[ name ], kind, meta.get );
+				} );
+				if ( ! names.length ) {
+					return null;
+				}
+				return el(
 					Panel,
-					{ name: 'projectarium-quote', title: __( 'Client quote', 'projectarium' ), className: 'projectarium-panel' },
-					el( c.TextareaControl, {
-						__nextHasNoMarginBottom: true,
-						label: __( 'Quote', 'projectarium' ),
-						value: ( meta.get( 'quote' ) || {} ).text || '',
-						onChange: function ( value ) {
-							meta.set( 'quote', Object.assign( {}, meta.get( 'quote' ) || {}, { text: value } ) );
-						},
-					} ),
-					el( c.TextControl, Object.assign( {}, common, {
-						label: __( 'Author', 'projectarium' ),
-						value: ( meta.get( 'quote' ) || {} ).author || '',
-						onChange: function ( value ) {
-							meta.set( 'quote', Object.assign( {}, meta.get( 'quote' ) || {}, { author: value } ) );
-						},
-					} ) ),
-					el( c.TextControl, Object.assign( {}, common, {
-						label: __( 'Role', 'projectarium' ),
-						value: ( meta.get( 'quote' ) || {} ).role || '',
-						onChange: function ( value ) {
-							meta.set( 'quote', Object.assign( {}, meta.get( 'quote' ) || {}, { role: value } ) );
-						},
-					} ) )
-				),
-			el(
-				Panel,
-				{ name: 'projectarium-links', title: __( 'Project links', 'projectarium' ), className: 'projectarium-panel' },
-				text( meta, 'website_url', __( 'Website', 'projectarium' ), '', { type: 'url' } ),
-				text( meta, 'repository_url', __( 'Source code repository', 'projectarium' ), __( 'A repository makes the project open source.', 'projectarium' ), { type: 'url' } ),
-				toggle( meta, 'open_source', __( 'Open source', 'projectarium' ) ),
-				text( meta, 'external_url', __( 'Card link', 'projectarium' ), __( 'Where the cards point when it is not this page, e.g. an article.', 'projectarium' ), { type: 'url' } ),
-				show( 'trial' ) && el( LinkFields, { meta: meta, name: 'trial', label: __( 'Trial version', 'projectarium' ) } ),
-				el( LinkFields, { meta: meta, name: 'cta_primary', label: __( 'Main button', 'projectarium' ), newTab: true } ),
-				el( LinkFields, { meta: meta, name: 'cta_secondary', label: __( 'Second button', 'projectarium' ), newTab: true } ),
-				el( LinkList, { meta: meta } )
-			),
-			el(
-				Panel,
-				{ name: 'projectarium-related', title: __( 'Related content', 'projectarium' ), className: 'projectarium-panel' },
-				el( PostTokens, { meta: meta, name: 'related', postType: data.postType, label: __( 'Related projects', 'projectarium' ) } ),
-				el( 'p', { className: 'components-base-control__help' }, __( 'Empty: projects of the same kind sharing a type, then the other open source ones.', 'projectarium' ) ),
-				el( PostTokens, { meta: meta, name: 'related_posts', postType: 'post', label: __( 'Related posts', 'projectarium' ) } )
-			)
+					{ key: group.id, name: 'projectarium-' + group.id, title: group.title, className: 'projectarium-panel' },
+					names.map( function ( name ) {
+						return control( meta, name );
+					} )
+				);
+			} )
 		);
 	}
 

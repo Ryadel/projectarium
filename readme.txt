@@ -4,7 +4,7 @@ Tags: portfolio, projects, case studies, products, jetpack
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Projectarium stores your portfolio and leaves the presentation to your theme. It
 * Fields for what a portfolio page usually shows: label, lead, platforms, version and release date, license, languages, website and repository, download and trial links, call-to-action buttons, official links, related projects and articles. Solutions also have the client, what was done, and a quote.
 * Clients with logo, website, sector and description, reused across solutions. They have no public pages.
 * Status (active or legacy), featured projects and manual order.
-* Every field is available in the block editor and in the REST API.
+* Every field is available in the block editor, in the classic editor (Classic Editor plugin) and in the REST API.
 
 **Fully customizable**
 
@@ -99,8 +99,12 @@ By default, projects, terms and fields stay in the database: they are your conte
 
 == Changelog ==
 
-= 1.1.1 =
-* Italian translation: the list of what was done for a client is now "Attività svolte", in the details box, in the Project List block and in the editor.
+= 1.2.0 =
+* Classic editor support: with the Classic Editor plugin, the project fields are in meta boxes with the same groups and controls as the block editor panels, saved with the same checks. The block editor keeps its panels and does not show the boxes twice.
+* The project fields no longer show up as raw keys in the Custom Fields box.
+* "Card link" is now "Card destination", with a clearer help: empty, the cards open the project page; filled in, they lead to that address.
+* Editor groups renamed: Card, Project details, Links and buttons.
+* Italian translation: "card" instead of "scheda" for the project cards, and "Attività svolte" for what was done for a client.
 
 = 1.1.0 =
 * Fully customizable: the HTML of the details box and of the blocks comes from templates a theme can override, with a version check in the settings.

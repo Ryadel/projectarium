@@ -48,26 +48,40 @@ final class Editor {
 			true
 		);
 		wp_set_script_translations( self::SCRIPT, 'projectarium', dirname( PROJECTARIUM_FILE ) . '/languages' );
+		wp_add_inline_script( self::SCRIPT, 'window.projectariumEditorData = ' . wp_json_encode( self::data() ) . ';', 'before' );
+	}
+
+	/**
+	 * Data of the panels (window.projectariumEditorData): the groups and the fields with their controls (Fields::ui()).
+	 *
+	 * @return array
+	 */
+	public static function data() {
 		$fields = array();
-		foreach ( Fields::post_fields() as $name => $field ) {
+		foreach ( Fields::editor_fields() as $name => $field ) {
 			$fields[ $name ] = array(
-				'key'  => Fields::key( $name ),
-				'kind' => $field['kind'],
-				'type' => $field['type'],
+				'key'        => Fields::key( $name ),
+				'kind'       => $field['kind'],
+				'type'       => $field['type'],
+				'default'    => Fields::default_value( $field ),
+				'properties' => isset( $field['properties'] ) ? $field['properties'] : null,
+				'ui'         => $field['ui'],
 			);
 		}
-		wp_add_inline_script(
-			self::SCRIPT,
-			'window.projectariumEditorData = ' . wp_json_encode(
-				array(
-					'postType'     => Content::POST_TYPE,
-					'typeTaxonomy' => Content::TYPE,
-					'typeRestBase' => 'project-types',
-					'fields'       => $fields,
-					'mediaTokens'  => Fields::MEDIA_TOKENS,
-				)
-			) . ';',
-			'before'
+		$groups = array();
+		foreach ( Fields::groups() as $id => $title ) {
+			$groups[] = array(
+				'id'    => $id,
+				'title' => $title,
+			);
+		}
+		return array(
+			'postType'     => Content::POST_TYPE,
+			'typeTaxonomy' => Content::TYPE,
+			'typeRestBase' => 'project-types',
+			'groups'       => $groups,
+			'order'        => array_keys( $fields ),
+			'fields'       => $fields,
 		);
 	}
 }

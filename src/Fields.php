@@ -10,7 +10,8 @@ namespace Ryadel\Projectarium;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * One list of fields drives the registration (REST schema, sanitizing), the Polylang synchronization and the editor.
+ * One list of fields drives the registration (REST schema, sanitizing), the Polylang synchronization and both editors
+ * (ui(): the controls of the block editor panels and of the classic editor meta boxes).
  *
  * Every field is stored as `projectarium_<name>`. `lang` is `common` (same value in every translation, kept in sync)
  * or `language` (copied only when a translation is created). `kind` is `any`, `product` or `solution`: the editor
@@ -234,6 +235,339 @@ final class Fields {
 				'ids'  => 'post',
 			),
 		);
+	}
+
+	/**
+	 * The groups of the editor: a panel of the block editor and a meta box of the classic editor each, in this order.
+	 *
+	 * @return array<string,string> Group => title.
+	 */
+	public static function groups() {
+		return array(
+			'project' => __( 'Project', 'projectarium' ),
+			'card'    => __( 'Card', 'projectarium' ),
+			'details' => _x( 'Project details', 'editor panel', 'projectarium' ),
+			'quote'   => __( 'Client quote', 'projectarium' ),
+			'links'   => __( 'Links and buttons', 'projectarium' ),
+			'related' => __( 'Related content', 'projectarium' ),
+		);
+	}
+
+	/**
+	 * How the fields of a project are edited, in the order of the editor; read by both editors (js/editor.js for the
+	 * block editor, Admin\Meta_Boxes for the classic one), so a field appears in both from here. A field missing here
+	 * still appears, with the control of its type (see editor_fields()).
+	 *
+	 * `group` (see groups()), `control`, `label`, `help` and the options of the control. Controls: text, url, textarea,
+	 * date, color (text with a placeholder), toggle (boolean), switch (a string field on or off: `on` is its value when
+	 * on), radio and select (`options`: value => label), tokens (`options`: the image treatment tokens), primary_type,
+	 * image (attachment ID), lines (list of texts, one per line), object (`properties`: property => label,
+	 * `property_help`), links (list of objects), posts (list of IDs of `post_type`). `show_if`: array( field, token ),
+	 * shown only when that token is on.
+	 *
+	 * @return array<string,array>
+	 */
+	public static function ui() {
+		$link   = array(
+			'label' => __( 'Label', 'projectarium' ),
+			'url'   => __( 'URL', 'projectarium' ),
+		);
+		$button = array(
+			'group'      => 'links',
+			'control'    => 'object',
+			'properties' => $link + array( 'new_tab' => __( 'Open in a new tab', 'projectarium' ) ),
+		);
+		return array(
+			// ---- Project.
+			'kind'           => array(
+				'group'   => 'project',
+				'control' => 'radio',
+				'label'   => __( 'Kind', 'projectarium' ),
+				'options' => array(
+					'product'  => __( 'Own product', 'projectarium' ),
+					'solution' => __( 'Custom solution for a client', 'projectarium' ),
+				),
+			),
+			'status'         => array(
+				'group'   => 'project',
+				'control' => 'select',
+				'label'   => __( 'Status', 'projectarium' ),
+				'options' => array(
+					'active' => __( 'Active', 'projectarium' ),
+					'legacy' => __( 'Past project', 'projectarium' ),
+				),
+			),
+			'primary_type'   => array(
+				'group'   => 'project',
+				'control' => 'primary_type',
+				'label'   => __( 'Primary type', 'projectarium' ),
+				'help'    => __( 'The type shown on the page of the project.', 'projectarium' ),
+				'empty'   => __( 'The first one', 'projectarium' ),
+			),
+			'release_date'   => array(
+				'group'   => 'project',
+				'control' => 'date',
+				'label'   => __( 'Release date', 'projectarium' ),
+			),
+			'featured'       => array(
+				'group'   => 'project',
+				'control' => 'toggle',
+				'label'   => __( 'Featured', 'projectarium' ),
+				'help'    => __( 'Shown among the featured products (ordered by the "Order" attribute).', 'projectarium' ),
+			),
+			// ---- Card.
+			'label'          => array(
+				'group'   => 'card',
+				'control' => 'text',
+				'label'   => __( 'Label', 'projectarium' ),
+				'help'    => __( 'Short label on the card, e.g. "VS Code extension".', 'projectarium' ),
+			),
+			'short_text'     => array(
+				'group'   => 'card',
+				'control' => 'textarea',
+				'label'   => __( 'Short text', 'projectarium' ),
+				'help'    => __( 'One or two lines for the cards. Empty: the excerpt.', 'projectarium' ),
+			),
+			'lead'           => array(
+				'group'   => 'card',
+				'control' => 'textarea',
+				'label'   => __( 'Lead', 'projectarium' ),
+				'help'    => __( 'Summary under the title of the page. Empty: the excerpt.', 'projectarium' ),
+			),
+			'card_size'      => array(
+				'group'   => 'card',
+				'control' => 'switch',
+				'on'      => 'wide',
+				'label'   => __( 'Wide card', 'projectarium' ),
+			),
+			'media'          => array(
+				'group'   => 'card',
+				'control' => 'tokens',
+				'label'   => __( 'Image treatment', 'projectarium' ),
+				'options' => array(
+					'fit'   => __( 'Fit (whole image)', 'projectarium' ),
+					'pad'   => __( 'Padding', 'projectarium' ),
+					'plain' => __( 'Plain background', 'projectarium' ),
+					'solid' => __( 'Solid colour background', 'projectarium' ),
+					'wb'    => __( 'White background', 'projectarium' ),
+					'top'   => __( 'Align to top', 'projectarium' ),
+					'low'   => __( 'Align to bottom', 'projectarium' ),
+					'ph'    => __( 'Placeholder', 'projectarium' ),
+				),
+			),
+			'background'     => array(
+				'group'       => 'card',
+				'control'     => 'color',
+				'label'       => __( 'Background colour', 'projectarium' ),
+				'help'        => __( 'Hexadecimal, e.g. #10223B.', 'projectarium' ),
+				'placeholder' => '#RRGGBB',
+				'show_if'     => array( 'media', 'solid' ),
+			),
+			'position'       => array(
+				'group'   => 'card',
+				'control' => 'text',
+				'label'   => __( 'Image position', 'projectarium' ),
+				'help'    => __( 'CSS object-position, e.g. "center 40%".', 'projectarium' ),
+			),
+			'image_wide'     => array(
+				'group'   => 'card',
+				'control' => 'image',
+				'label'   => __( 'Wide image', 'projectarium' ),
+				'help'    => __( 'Optional wide logo, for narrow screens and related projects.', 'projectarium' ),
+			),
+			// ---- Project details.
+			'platforms'      => array(
+				'group'   => 'details',
+				'control' => 'lines',
+				'label'   => __( 'Platforms', 'projectarium' ),
+			),
+			'version'        => array(
+				'group'   => 'details',
+				'control' => 'text',
+				'label'   => __( 'Latest version', 'projectarium' ),
+			),
+			'version_date'   => array(
+				'group'   => 'details',
+				'control' => 'date',
+				'label'   => __( 'Date of the latest version', 'projectarium' ),
+			),
+			'version_url'    => array(
+				'group'   => 'details',
+				'control' => 'url',
+				'label'   => __( 'Release notes URL', 'projectarium' ),
+			),
+			'usage'          => array(
+				'group'   => 'details',
+				'control' => 'text',
+				'label'   => __( 'Usage', 'projectarium' ),
+				'help'    => __( 'E.g. "Graphical interface and command line".', 'projectarium' ),
+			),
+			'license'        => array(
+				'group'   => 'details',
+				'control' => 'text',
+				'label'   => __( 'License', 'projectarium' ),
+			),
+			'languages'      => array(
+				'group'   => 'details',
+				'control' => 'text',
+				'label'   => __( 'Languages', 'projectarium' ),
+			),
+			'deliverables'   => array(
+				'group'   => 'details',
+				'control' => 'lines',
+				'label'   => __( 'What we did', 'projectarium' ),
+			),
+			// ---- Client quote.
+			'quote'          => array(
+				'group'      => 'quote',
+				'control'    => 'object',
+				'label'      => '',
+				'properties' => array(
+					'text'   => __( 'Quote', 'projectarium' ),
+					'author' => __( 'Author', 'projectarium' ),
+					'role'   => __( 'Role', 'projectarium' ),
+				),
+			),
+			// ---- Links and buttons.
+			'website_url'    => array(
+				'group'   => 'links',
+				'control' => 'url',
+				'label'   => __( 'Website', 'projectarium' ),
+			),
+			'repository_url' => array(
+				'group'   => 'links',
+				'control' => 'url',
+				'label'   => __( 'Source code repository', 'projectarium' ),
+				'help'    => __( 'A repository makes the project open source.', 'projectarium' ),
+			),
+			'open_source'    => array(
+				'group'   => 'links',
+				'control' => 'toggle',
+				'label'   => __( 'Open source', 'projectarium' ),
+			),
+			'external_url'   => array(
+				'group'   => 'links',
+				'control' => 'url',
+				'label'   => __( 'Card destination', 'projectarium' ),
+				'help'    => __( 'Empty: the cards open this page. Filled in: the cards lead to this address, for example an article.', 'projectarium' ),
+			),
+			'trial'          => array(
+				'group'      => 'links',
+				'control'    => 'object',
+				'label'      => __( 'Trial version', 'projectarium' ),
+				'properties' => $link,
+			),
+			'cta_primary'    => $button + array( 'label' => __( 'Main button', 'projectarium' ) ),
+			'cta_secondary'  => $button + array( 'label' => __( 'Second button', 'projectarium' ) ),
+			'links'          => array(
+				'group'         => 'links',
+				'control'       => 'links',
+				'label'         => __( 'Official links', 'projectarium' ),
+				'properties'    => $link + array( 'type' => __( 'Type', 'projectarium' ) ),
+				'property_help' => array( 'type' => __( 'Optional, e.g. app-store, google-play, github.', 'projectarium' ) ),
+			),
+			// ---- Related content.
+			'related'        => array(
+				'group'     => 'related',
+				'control'   => 'posts',
+				'post_type' => Content::POST_TYPE,
+				'label'     => __( 'Related projects', 'projectarium' ),
+				'help'      => __( 'Empty: projects of the same kind sharing a type, then the other open source ones.', 'projectarium' ),
+			),
+			'related_posts'  => array(
+				'group'     => 'related',
+				'control'   => 'posts',
+				'post_type' => 'post',
+				'label'     => __( 'Related posts', 'projectarium' ),
+			),
+		);
+	}
+
+	/**
+	 * The fields of a project with how they are edited (`ui`), in the order of the editor: those of ui(), then any
+	 * other field with the control of its type in the "Project details" group.
+	 *
+	 * @return array<string,array>
+	 */
+	public static function editor_fields() {
+		$fields = self::post_fields();
+		$groups = self::groups();
+		$out    = array();
+		foreach ( self::ui() as $name => $ui ) {
+			if ( isset( $fields[ $name ] ) && isset( $groups[ $ui['group'] ] ) ) {
+				$out[ $name ] = $fields[ $name ] + array( 'ui' => $ui );
+			}
+		}
+		foreach ( $fields as $name => $field ) {
+			if ( ! isset( $out[ $name ] ) ) {
+				$out[ $name ] = $field + array( 'ui' => self::default_ui( $name, $field ) );
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Control of a field missing from ui(), from its type.
+	 *
+	 * @param string $name  Field name.
+	 * @param array  $field Field definition.
+	 * @return array
+	 */
+	private static function default_ui( $name, array $field ) {
+		$ui         = array(
+			'group' => 'details',
+			'label' => ucfirst( str_replace( '_', ' ', $name ) ),
+		);
+		$properties = array();
+		foreach ( (array) ( $field['properties'] ?? array() ) as $property => $kind ) {
+			$properties[ $property ] = ucfirst( str_replace( '_', ' ', $property ) );
+		}
+		switch ( $field['type'] ) {
+			case 'boolean':
+				$ui['control'] = 'toggle';
+				break;
+			case 'object':
+				$ui['control']    = 'object';
+				$ui['properties'] = $properties;
+				break;
+			case 'array':
+				if ( $properties ) {
+					$ui['control']    = 'links';
+					$ui['properties'] = $properties;
+				} elseif ( 'post' === ( $field['ids'] ?? '' ) ) {
+					$ui['control']   = 'posts';
+					$ui['post_type'] = 'post';
+				} else {
+					$ui['control'] = 'lines';
+				}
+				break;
+			default:
+				if ( isset( $field['enum'] ) ) {
+					$ui['control'] = 'select';
+					$ui['options'] = array_combine( $field['enum'], $field['enum'] );
+				} else {
+					$formats       = array(
+						'url'          => 'url',
+						'textarea'     => 'textarea',
+						'partial-date' => 'date',
+						'color'        => 'color',
+					);
+					$ui['control'] = $formats[ $field['format'] ?? '' ] ?? 'text';
+				}
+		}
+		return $ui;
+	}
+
+	/**
+	 * Whether a field applies to a kind of project.
+	 *
+	 * @param array  $field Field definition.
+	 * @param string $kind  product or solution ('' is product).
+	 * @return bool
+	 */
+	public static function applies_to( array $field, $kind ) {
+		$kind = '' !== (string) $kind ? (string) $kind : 'product';
+		return 'any' === $field['kind'] || $kind === $field['kind'];
 	}
 
 	/**
