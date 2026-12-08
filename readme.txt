@@ -47,7 +47,7 @@ Move your Jetpack portfolio projects to Projectarium in place: same IDs, same UR
 == Installation ==
 
 1. Install and activate Projectarium.
-2. Go to **Projects > Settings** to choose the portfolio index page and the URL bases.
+2. Go to **Projectarium > Settings** to choose the portfolio index page and the URL bases.
 3. If you used Jetpack Portfolio, run the migration from the same page or with WP-CLI.
 
 == Frequently Asked Questions ==
@@ -74,7 +74,7 @@ Each project comes back as an array with every field, already normalized and in 
 
 = How do I migrate from Jetpack Portfolio? =
 
-Back up your site first. Then use **Projects > Settings > Migration from Jetpack**, or WP-CLI:
+Back up your site first. Then use **Projectarium > Settings > Migration from Jetpack**, or WP-CLI:
 
 `wp projectarium migrate-jetpack --dry-run`
 `wp projectarium migrate-jetpack --disable-jetpack-portfolio`
@@ -87,20 +87,21 @@ With Polylang, it is shown only in its own language, like any other translated c
 
 = What happens to my data if I delete the plugin? =
 
-By default, projects, terms and fields stay in the database: they are your content. Only the settings of the plugin are deleted. To remove everything, turn on **Delete every project, project type, technology and client when the plugin is deleted** in **Projects > Settings** before deleting it.
+By default, projects, terms and fields stay in the database: they are your content. Only the settings of the plugin are deleted. To remove everything, turn on **Delete every project, project type, technology and client when the plugin is deleted** in **Projectarium > Settings** before deleting it.
 
 == Screenshots ==
 
 1. The Projects list, with kind, featured, status and year columns, and a filter by kind.
 2. The project fields in the block editor.
-3. Projects > Settings: index page, URL bases and the migration from Jetpack.
+3. Projectarium > Settings: index page, URL bases and the migration from Jetpack.
 4. The details box on a project page, with a theme that does not support Projectarium.
 5. The Projects block on the portfolio index page, with the same theme.
 
 == Changelog ==
 
 = 1.2.0 =
-* Classic editor support: with the Classic Editor plugin, the project fields are in meta boxes with the same groups and controls as the block editor panels, saved with the same checks. The block editor keeps its panels and does not show the boxes twice.
+* Classic editor support: with the Classic Editor plugin, the project fields are in meta boxes with the same groups and controls as the block editor panels, saved with the same checks. Only the fields changed in the form are saved, so a value saved meanwhile in another tab is kept. Addresses already saved as relative links (/guide/) no longer block the form. The block editor keeps its panels and does not show the boxes twice.
+* Easier to find in the admin: the menu is called Projectarium and has its logo; the project list, the classic editor, the types, technologies, clients and settings have a header with the version and links to the settings and the guide; the boxes and panels of the editors start with "Projectarium ·".
 * The project fields no longer show up as raw keys in the Custom Fields box.
 * "Card link" is now "Card destination", with a clearer help: empty, the cards open the project page; filled in, they lead to that address.
 * Editor groups renamed: Card, Project details, Links and buttons.

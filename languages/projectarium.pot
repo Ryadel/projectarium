@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T00:00:42+00:00\n"
+"POT-Creation-Date: 2026-12-08T03:25:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: projectarium\n"
@@ -37,6 +37,21 @@ msgstr ""
 #. Author URI of the plugin
 #: projectarium.php
 msgid "https://www.ryadel.com/"
+msgstr ""
+
+#: src/Admin/Branding.php:72
+#: src/Admin/Branding.php:129
+#: src/Admin/Settings_Page.php:56
+#: src/Admin/Settings_Page.php:70
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Branding.php:131
+msgid "Guide"
+msgstr ""
+
+#: src/Admin/Branding.php:132
+msgid "(opens in a new tab)"
 msgstr ""
 
 #: src/Admin/List_Table.php:42
@@ -97,59 +112,54 @@ msgstr ""
 msgid "All kinds"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:189
-#: js/editor.js:195
+#: src/Admin/Meta_Boxes.php:203
+#: js/editor.js:205
 msgid "One per line."
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:191
-#: js/editor.js:179
+#: src/Admin/Meta_Boxes.php:205
+#: js/editor.js:189
 msgid "YYYY, YYYY-MM or YYYY-MM-DD."
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:249
-#: js/editor.js:344
+#: src/Admin/Meta_Boxes.php:263
+#: js/editor.js:354
 msgid "Replace image"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:249
-#: js/editor.js:344
+#: src/Admin/Meta_Boxes.php:263
+#: js/editor.js:354
 msgid "Choose image"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:250
-#: js/editor.js:347
+#: src/Admin/Meta_Boxes.php:264
+#: js/editor.js:357
 msgid "Remove image"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:275
-#: js/editor.js:266
+#: src/Admin/Meta_Boxes.php:289
+#: js/editor.js:276
 msgid "Add link"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:288
-#: src/Admin/Meta_Boxes.php:359
+#: src/Admin/Meta_Boxes.php:302
+#: src/Admin/Meta_Boxes.php:391
 #: src/Admin/Terms.php:108
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:289
+#: src/Admin/Meta_Boxes.php:303
 msgid "Search to add…"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:344
-#: js/editor.js:263
+#: src/Admin/Meta_Boxes.php:360
+#: js/editor.js:273
 msgid "Remove link"
 msgstr ""
 
 #: src/Admin/Settings_Page.php:55
 #: src/Admin/Settings_Page.php:108
 msgid "Projectarium Settings"
-msgstr ""
-
-#: src/Admin/Settings_Page.php:56
-#: src/Admin/Settings_Page.php:70
-msgid "Settings"
 msgstr ""
 
 #: src/Admin/Settings_Page.php:86
@@ -556,7 +566,8 @@ msgid "No projects found in Trash."
 msgstr ""
 
 #: src/Content.php:78
-msgid "All Projects"
+msgctxt "admin menu"
+msgid "Projects"
 msgstr ""
 
 #: src/Content.php:79
@@ -609,11 +620,6 @@ msgstr ""
 
 #: src/Content.php:91
 msgid "Project Link"
-msgstr ""
-
-#: src/Content.php:92
-msgctxt "admin menu"
-msgid "Projects"
 msgstr ""
 
 #: src/Content.php:122
@@ -1307,11 +1313,11 @@ msgstr ""
 msgid "On one line"
 msgstr ""
 
-#: js/classic.js:216
+#: js/classic.js:222
 msgid "Nothing found."
 msgstr ""
 
-#: js/editor.js:179
+#: js/editor.js:189
 msgid "Not a valid date: it will not be saved."
 msgstr ""
 

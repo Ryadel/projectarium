@@ -15,7 +15,7 @@ use Ryadel\Projectarium\Templates;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Projects › Settings: index page, URL bases, uninstall, Jetpack Portfolio migration.
+ * Projectarium › Settings: index page, URL bases, uninstall, Jetpack Portfolio migration.
  */
 final class Settings_Page {
 
@@ -45,7 +45,7 @@ final class Settings_Page {
 	}
 
 	/**
-	 * Adds the screen under the Projects menu.
+	 * Adds the screen under the Projectarium menu.
 	 *
 	 * @return void
 	 */

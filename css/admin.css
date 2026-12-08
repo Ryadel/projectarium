@@ -1,4 +1,4 @@
-/* Projectarium: meta boxes of the classic editor (Admin\Meta_Boxes, js/classic.js). */
+/* Projectarium: admin screens (Admin\Branding: header strip, brand of the boxes and panels) and meta boxes of the classic editor (Admin\Meta_Boxes, js/classic.js). */
 
 .projectarium-box .projectarium-field {
 	margin: 0 0 16px;
@@ -133,4 +133,85 @@
 .projectarium-box .projectarium-none {
 	padding: 6px 10px;
 	color: #646970;
+}
+
+/* Header strip of the plugin screens (Admin\Branding::header). */
+.projectarium-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 0 -20px;
+	padding: 10px 20px;
+	background: #fff;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.projectarium-header img {
+	display: block;
+}
+
+.projectarium-header-name {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.projectarium-header-version {
+	padding: 1px 8px;
+	font-size: 11px;
+	color: #50575e;
+	background: #f0f0f1;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+}
+
+.projectarium-header-sep {
+	color: #a7aaad;
+}
+
+.projectarium-header-section {
+	color: #50575e;
+}
+
+.projectarium-header-links {
+	display: flex;
+	gap: 16px;
+	margin-left: auto;
+}
+
+.projectarium-header-links a {
+	text-decoration: none;
+}
+
+.projectarium-header-links a[aria-current="page"] {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+@media screen and (max-width: 782px) {
+	.projectarium-header {
+		margin-left: -10px;
+		padding: 10px;
+	}
+}
+
+/* Brand before the titles of the meta boxes and of the block editor panels. */
+.projectarium-brand {
+	color: #50575e;
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.components-panel__body .projectarium-brand {
+	color: #757575;
+}
+
+.projectarium-brand::before {
+	content: "";
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin-right: 6px;
+	vertical-align: -3px;
+	background: url(../images/projectarium.svg) no-repeat center / contain;
 }

@@ -43,6 +43,7 @@ final class Plugin {
 		Patterns::register_hooks();
 		if ( is_admin() ) {
 			Admin\Settings_Page::register_hooks();
+			Admin\Branding::register_hooks();
 			Admin\Editor::register_hooks();
 			Admin\Meta_Boxes::register_hooks();
 			Admin\Terms::register_hooks();

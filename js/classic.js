@@ -158,7 +158,8 @@
 		var search = box.querySelector( 'input[type="search"]' );
 		var suggestions = box.querySelector( '.projectarium-suggestions' );
 		var timer = 0;
-		var asked = 0;
+		var asked = 0; // Ticket of the latest search: an answer to an older one is dropped.
+		var shownFor = null; // Terms of the suggestions shown.
 
 		function chosen() {
 			var ids = [];
@@ -193,12 +194,17 @@
 			list.appendChild( li );
 		}
 
+		// Closes the suggestions and drops the pending search (scheduled or waiting for its answer).
 		function hide() {
+			clearTimeout( timer );
+			asked++;
+			shownFor = null;
 			suggestions.hidden = true;
 			suggestions.innerHTML = '';
 		}
 
-		function show( found ) {
+		function show( found, terms ) {
+			shownFor = terms;
 			suggestions.innerHTML = '';
 			found.forEach( function ( post ) {
 				var li = document.createElement( 'li' );
@@ -228,20 +234,31 @@
 			var ticket = ++asked;
 			var exclude = chosen().concat( [ parseInt( box.getAttribute( 'data-exclude' ), 10 ) || 0 ] ).filter( Boolean );
 			window.wp.apiFetch( { path: logic.searchPath( box.getAttribute( 'data-rest' ), terms, exclude ) } ).then( function ( found ) {
-				if ( ticket === asked ) {
-					show( Array.isArray( found ) ? found : [] );
+				if ( ticket === asked && terms === search.value.trim() ) {
+					show( Array.isArray( found ) ? found : [], terms );
 				}
-			} ).catch( hide );
+			} ).catch( function () {
+				if ( ticket === asked ) {
+					hide();
+				}
+			} );
 		}
 
 		search.addEventListener( 'input', function () {
 			clearTimeout( timer );
+			asked++; // The text changed: an answer still on its way is for other terms.
+			if ( ! search.value.trim() ) {
+				hide();
+				return;
+			}
 			timer = setTimeout( ask, 250 );
 		} );
 		search.addEventListener( 'keydown', function ( event ) {
 			if ( 'Enter' === event.key ) {
 				event.preventDefault(); // Never submit the post from the search box.
-				var first = suggestions.querySelector( 'button' );
+				// Only a suggestion for the terms in the box (not for older ones, not with the box empty).
+				var current = search.value.trim();
+				var first = ! suggestions.hidden && current && shownFor === current ? suggestions.querySelector( 'button' ) : null;
 				if ( first ) {
 					first.click();
 				}

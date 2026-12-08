@@ -126,11 +126,22 @@
 	var useDispatch = wp.data.useDispatch;
 	var DocumentPanel = ( wp.editor && wp.editor.PluginDocumentSettingPanel ) || ( wp.editPost && wp.editPost.PluginDocumentSettingPanel );
 
+	// Title of a panel: the logo (css/admin.css) and "Projectarium ·" before the group title, as in the classic editor.
+	// One element: the toggle of a panel is a flex container, separate children would lose the space between them.
+	function brandTitle( title ) {
+		return el(
+			'span',
+			{ className: 'projectarium-title' },
+			el( 'span', { className: 'projectarium-brand' }, 'Projectarium', el( 'span', { 'aria-hidden': 'true' }, ' ·' ) ),
+			' ' + title
+		);
+	}
+
 	// A document panel whose controls are spaced evenly: they have no bottom margin of their own (__nextHasNoMarginBottom).
 	function Panel( props ) {
 		return el(
 			DocumentPanel,
-			{ name: props.name, title: props.title, className: props.className },
+			{ name: props.name, title: brandTitle( props.title ), className: props.className },
 			el( 'div', { className: 'projectarium-fields', style: { display: 'flex', flexDirection: 'column', gap: '16px' } }, props.children )
 		);
 	}

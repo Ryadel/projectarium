@@ -91,7 +91,7 @@ Each template receives `$args`, described in its header: the normalized project 
 the plugin's templates do. Inside a template, `projectarium_get_template( $name, $args )` returns the HTML of another
 one, for example a card.
 
-Each template has a `Version:` header. **Projects > Settings** lists the copies in the active theme and flags those
+Each template has a `Version:` header. **Projectarium > Settings** lists the copies in the active theme and flags those
 older than the plugin's, so you know when to compare them.
 
 Two filters work without copying files:

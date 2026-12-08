@@ -26,6 +26,9 @@ final class Meta_Boxes {
 	/** Nonce action and field. */
 	const NONCE = 'projectarium_meta_boxes';
 
+	/** Fingerprints of the values shown when the form was opened (only the changed fields are saved). */
+	const OPENED = 'projectarium_opened';
+
 	/** Name of the posted fields: projectarium[<field>]. */
 	const INPUT = 'projectarium';
 
@@ -61,7 +64,7 @@ final class Meta_Boxes {
 			}
 			add_meta_box(
 				'projectarium-' . $group,
-				$title,
+				Branding::box_title( $title ),
 				array( __CLASS__, 'render' ),
 				Content::POST_TYPE,
 				'project' === $group ? 'side' : 'normal',
@@ -108,10 +111,21 @@ final class Meta_Boxes {
 			$attrs .= isset( $ui['show_if'] ) ? ' data-show-if="' . esc_attr( implode( ':', $ui['show_if'] ) ) . '"' : '';
 			$attrs .= $shown ? '' : ' hidden';
 			echo '<div class="projectarium-field projectarium-control-' . esc_attr( $ui['control'] ) . '"' . $attrs . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			echo '<input type="hidden" name="' . esc_attr( self::OPENED . '[' . $name . ']' ) . '" value="' . esc_attr( self::fingerprint( $value ) ) . '">';
 			self::control( $post, $name, $field, $value );
 			echo '</div>';
 		}
 		echo '</div>';
+	}
+
+	/**
+	 * Fingerprint of a value, to tell the fields changed in the form from the untouched ones.
+	 *
+	 * @param mixed $value Value, in the form of Fields::get().
+	 * @return string
+	 */
+	public static function fingerprint( $value ) {
+		return md5( (string) wp_json_encode( $value ) );
 	}
 
 	/**
@@ -282,7 +296,7 @@ final class Meta_Boxes {
 				echo '<ul class="projectarium-post-list">';
 				echo '<li hidden><input type="hidden" name="' . esc_attr( $input ) . '[]" value=""></li>';
 				foreach ( $ids as $post_id ) {
-					self::post_item( $input, $post_id, (string) get_the_title( $post_id ) );
+					self::post_item( $input, $post_id, self::readable_title( $post_id, $type ? $type->name : 'post' ) );
 				}
 				echo '</ul>';
 				echo '<div class="projectarium-post-search" data-rest="' . esc_attr( $rest ) . '" data-input="' . esc_attr( $input ) . '" data-exclude="' . esc_attr( $post->ID ) . '" data-remove="' . esc_attr__( 'Remove', 'projectarium' ) . '">';
@@ -291,10 +305,12 @@ final class Meta_Boxes {
 				echo '</div>';
 				break;
 			default: // text, url, date, color.
-				$type        = 'url' === $ui['control'] ? 'url' : 'text';
+				// A text input for the addresses too: the browser would block the whole form on a relative URL
+				// already stored (e.g. /guide/), even in a hidden field. The server cleans the value.
+				$mode        = 'url' === $ui['control'] ? ' inputmode="url" spellcheck="false"' : '';
 				$placeholder = 'date' === $ui['control'] ? 'YYYY-MM-DD' : ( $ui['placeholder'] ?? '' );
 				self::label( $id, $ui['label'] );
-				echo '<input type="' . esc_attr( $type ) . '" class="widefat" id="' . esc_attr( $id ) . '" name="' . esc_attr( $input ) . '" value="' . esc_attr( (string) $value ) . '"' . ( '' !== $placeholder ? ' placeholder="' . esc_attr( $placeholder ) . '"' : '' ) . $desc . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+				echo '<input type="text"' . $mode . ' class="widefat" id="' . esc_attr( $id ) . '" name="' . esc_attr( $input ) . '" value="' . esc_attr( (string) $value ) . '"' . ( '' !== $placeholder ? ' placeholder="' . esc_attr( $placeholder ) . '"' : '' ) . $desc . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		}
 		self::help( $help, $id );
 	}
@@ -320,7 +336,7 @@ final class Meta_Boxes {
 			echo '<textarea class="widefat" rows="3" id="' . esc_attr( $id ) . '" name="' . esc_attr( $input ) . '">' . esc_textarea( (string) $value ) . '</textarea>';
 		} else {
 			self::label( $id, $label );
-			echo '<input type="' . ( 'url' === $kind ? 'url' : 'text' ) . '" class="widefat" id="' . esc_attr( $id ) . '" name="' . esc_attr( $input ) . '" value="' . esc_attr( (string) $value ) . '">';
+			echo '<input type="text"' . ( 'url' === $kind ? ' inputmode="url" spellcheck="false"' : '' ) . ' class="widefat" id="' . esc_attr( $id ) . '" name="' . esc_attr( $input ) . '" value="' . esc_attr( (string) $value ) . '">';
 		}
 		self::help( $help );
 		echo '</div>';
@@ -343,6 +359,22 @@ final class Meta_Boxes {
 		}
 		echo '<button type="button" class="button-link button-link-delete projectarium-row-remove">' . esc_html__( 'Remove link', 'projectarium' ) . '</button>';
 		echo '</fieldset>';
+	}
+
+	/**
+	 * Title of a chosen post, only when the user may read it and it is of the expected type: else '' (the item shows
+	 * its ID and stays in the list).
+	 *
+	 * @param int    $post_id   Post ID.
+	 * @param string $post_type Expected post type.
+	 * @return string
+	 */
+	public static function readable_title( $post_id, $post_type ) {
+		$post = get_post( $post_id );
+		if ( ! $post || $post_type !== $post->post_type || ! current_user_can( 'read_post', $post->ID ) ) {
+			return '';
+		}
+		return (string) get_the_title( $post );
 	}
 
 	/**
@@ -379,12 +411,16 @@ final class Meta_Boxes {
 		}
 		// Each value is cleaned below by Fields::sanitize() and by the sanitize callback of the registered meta.
 		$posted = isset( $_POST[ self::INPUT ] ) && is_array( $_POST[ self::INPUT ] ) ? wp_unslash( $_POST[ self::INPUT ] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$opened = isset( $_POST[ self::OPENED ] ) && is_array( $_POST[ self::OPENED ] ) ? array_map( 'sanitize_key', wp_unslash( $_POST[ self::OPENED ] ) ) : array();
 		foreach ( Fields::editor_fields() as $name => $field ) {
 			if ( ! array_key_exists( $name, $posted ) ) {
 				continue;
 			}
 			$key   = Fields::key( $name );
 			$value = Fields::sanitize( self::from_input( $posted[ $name ], $field ), $field );
+			if ( isset( $opened[ $name ] ) && self::fingerprint( $value ) === $opened[ $name ] ) {
+				continue; // Untouched in the form: a value saved meanwhile (another tab, the REST API) is kept.
+			}
 			if ( ! metadata_exists( 'post', $post_id, $key ) && Fields::default_value( $field ) === $value ) {
 				continue; // Nothing to store: the missing value already reads as the default.
 			}
@@ -442,7 +478,6 @@ final class Meta_Boxes {
 			return;
 		}
 		wp_enqueue_media();
-		wp_enqueue_style( self::HANDLE, Plugin::url( 'css/admin.css' ), array(), Plugin::asset_version( 'css/admin.css' ) );
 		wp_enqueue_script( self::HANDLE, Plugin::url( 'js/classic.js' ), array( 'wp-api-fetch', 'wp-i18n' ), Plugin::asset_version( 'js/classic.js' ), true );
 		wp_set_script_translations( self::HANDLE, 'projectarium', dirname( PROJECTARIUM_FILE ) . '/languages' );
 	}
