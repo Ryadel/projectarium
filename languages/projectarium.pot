@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Projectarium 1.2.0\n"
+"Project-Id-Version: Projectarium 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Ryadel/projectarium/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T03:25:36+00:00\n"
+"POT-Creation-Date: 2026-12-10T02:00:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: projectarium\n"
@@ -39,18 +39,18 @@ msgstr ""
 msgid "https://www.ryadel.com/"
 msgstr ""
 
-#: src/Admin/Branding.php:72
-#: src/Admin/Branding.php:129
+#: src/Admin/Branding.php:73
+#: src/Admin/Branding.php:130
 #: src/Admin/Settings_Page.php:56
 #: src/Admin/Settings_Page.php:70
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Branding.php:131
+#: src/Admin/Branding.php:132
 msgid "Guide"
 msgstr ""
 
-#: src/Admin/Branding.php:132
+#: src/Admin/Branding.php:133
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -66,7 +66,7 @@ msgstr ""
 
 #: src/Admin/List_Table.php:58
 #: src/Bindings.php:58
-#: src/Fields.php:285
+#: src/Fields.php:277
 #: js/bindings.js:221
 #: js/blocks.js:53
 msgid "Kind"
@@ -74,13 +74,13 @@ msgstr ""
 
 #: src/Admin/List_Table.php:59
 #: src/Admin/List_Table.php:83
-#: src/Fields.php:315
+#: src/Fields.php:307
 msgid "Featured"
 msgstr ""
 
 #: src/Admin/List_Table.php:60
 #: src/Bindings.php:59
-#: src/Fields.php:294
+#: src/Fields.php:286
 #: js/bindings.js:232
 #: js/blocks.js:64
 msgid "Status"
@@ -98,7 +98,7 @@ msgstr ""
 
 #: src/Admin/List_Table.php:87
 #: src/Bindings.php:123
-#: src/Fields.php:296
+#: src/Fields.php:288
 #: js/bindings.js:235
 #: js/blocks.js:67
 msgid "Active"
@@ -112,49 +112,56 @@ msgstr ""
 msgid "All kinds"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:203
-#: js/editor.js:205
+#: src/Admin/Meta_Boxes.php:220
+#: js/editor.js:240
 msgid "One per line."
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:205
-#: js/editor.js:189
+#: src/Admin/Meta_Boxes.php:222
+#: js/editor.js:224
 msgid "YYYY, YYYY-MM or YYYY-MM-DD."
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:263
-#: js/editor.js:354
+#: src/Admin/Meta_Boxes.php:281
+#: js/editor.js:435
 msgid "Replace image"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:263
-#: js/editor.js:354
+#: src/Admin/Meta_Boxes.php:281
+#: js/editor.js:435
 msgid "Choose image"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:264
-#: js/editor.js:357
+#: src/Admin/Meta_Boxes.php:282
+#: js/editor.js:438
 msgid "Remove image"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:289
-#: js/editor.js:276
-msgid "Add link"
+#: src/Admin/Meta_Boxes.php:307
+#: js/editor.js:356
+msgid "Add link button"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:302
-#: src/Admin/Meta_Boxes.php:391
+#: src/Admin/Meta_Boxes.php:320
+#: src/Admin/Meta_Boxes.php:381
+#: src/Admin/Meta_Boxes.php:412
 #: src/Admin/Terms.php:108
+#: js/editor.js:311
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:303
+#: src/Admin/Meta_Boxes.php:321
 msgid "Search to add…"
 msgstr ""
 
-#: src/Admin/Meta_Boxes.php:360
-#: js/editor.js:273
-msgid "Remove link"
+#: src/Admin/Meta_Boxes.php:379
+#: js/editor.js:309
+msgid "Move up"
+msgstr ""
+
+#: src/Admin/Meta_Boxes.php:380
+#: js/editor.js:310
+msgid "Move down"
 msgstr ""
 
 #: src/Admin/Settings_Page.php:55
@@ -339,7 +346,8 @@ msgid "Shown in the clients strip of the index."
 msgstr ""
 
 #: src/Admin/Terms.php:81
-#: src/Fields.php:435
+#: src/Fields.php:427
+#: src/Migration/Link_Buttons.php:275
 #: src/Render.php:112
 msgid "Website"
 msgstr ""
@@ -362,13 +370,13 @@ msgid "Card text"
 msgstr ""
 
 #: src/Bindings.php:56
-#: src/Fields.php:334
+#: src/Fields.php:326
 msgid "Lead"
 msgstr ""
 
 #: src/Bindings.php:57
-#: src/Fields.php:272
-#: src/Fields.php:322
+#: src/Fields.php:269
+#: src/Fields.php:314
 msgid "Label"
 msgstr ""
 
@@ -381,17 +389,17 @@ msgstr ""
 #: src/Patterns.php:109
 #: src/Render.php:68
 #: src/Render.php:86
-#: src/Render.php:264
+#: src/Render.php:299
 #: js/blocks.js:216
 msgid "Technologies"
 msgstr ""
 
 #: src/Bindings.php:62
-#: src/Fields.php:382
+#: src/Fields.php:374
 #: src/Patterns.php:107
 #: src/Render.php:64
 #: src/Render.php:82
-#: src/Render.php:263
+#: src/Render.php:298
 #: js/blocks.js:215
 msgid "Platforms"
 msgstr ""
@@ -406,25 +414,25 @@ msgid "Version date"
 msgstr ""
 
 #: src/Bindings.php:67
-#: src/Fields.php:397
+#: src/Fields.php:389
 msgid "Release notes URL"
 msgstr ""
 
 #: src/Bindings.php:68
-#: src/Fields.php:402
+#: src/Fields.php:394
 #: src/Render.php:90
 msgid "Usage"
 msgstr ""
 
 #: src/Bindings.php:69
-#: src/Fields.php:408
+#: src/Fields.php:400
 #: src/Patterns.php:105
 #: src/Render.php:94
 msgid "License"
 msgstr ""
 
 #: src/Bindings.php:70
-#: src/Fields.php:413
+#: src/Fields.php:405
 #: src/Render.php:107
 msgid "Languages"
 msgstr ""
@@ -455,19 +463,19 @@ msgid "Client sector"
 msgstr ""
 
 #: src/Bindings.php:77
-msgid "Main button: text"
+msgid "First link button: text"
 msgstr ""
 
 #: src/Bindings.php:78
-msgid "Main button: link"
+msgid "First link button: link"
 msgstr ""
 
 #: src/Bindings.php:79
-msgid "Second button: text"
+msgid "Second link button: text"
 msgstr ""
 
 #: src/Bindings.php:80
-msgid "Second button: link"
+msgid "Second link button: link"
 msgstr ""
 
 #: src/Bindings.php:81
@@ -479,7 +487,7 @@ msgid "Trial: link"
 msgstr ""
 
 #: src/Bindings.php:83
-#: src/Fields.php:426
+#: src/Fields.php:418
 msgid "Quote"
 msgstr ""
 
@@ -492,7 +500,7 @@ msgid "Quote: role"
 msgstr ""
 
 #: src/Bindings.php:86
-#: src/Fields.php:375
+#: src/Fields.php:367
 msgid "Wide image"
 msgstr ""
 
@@ -505,7 +513,7 @@ msgid "Wide image: alternative text"
 msgstr ""
 
 #: src/Bindings.php:123
-#: src/Fields.php:297
+#: src/Fields.php:289
 msgid "Past project"
 msgstr ""
 
@@ -795,226 +803,230 @@ msgctxt "admin menu"
 msgid "Clients"
 msgstr ""
 
-#: src/Fields.php:247
+#: src/Fields.php:243
 #: js/blocks.js:153
 #: js/blocks.js:155
 msgid "Project"
 msgstr ""
 
-#: src/Fields.php:248
+#: src/Fields.php:244
 msgid "Card"
 msgstr ""
 
-#: src/Fields.php:249
+#: src/Fields.php:245
 msgctxt "editor panel"
 msgid "Project details"
 msgstr ""
 
-#: src/Fields.php:250
+#: src/Fields.php:246
 msgid "Client quote"
 msgstr ""
 
-#: src/Fields.php:251
+#: src/Fields.php:247
 msgid "Links and buttons"
 msgstr ""
 
-#: src/Fields.php:252
+#: src/Fields.php:248
 msgid "Related content"
 msgstr ""
 
-#: src/Fields.php:273
+#: src/Fields.php:270
 msgid "URL"
 msgstr ""
 
-#: src/Fields.php:278
-msgid "Open in a new tab"
-msgstr ""
-
-#: src/Fields.php:287
+#: src/Fields.php:279
 msgid "Own product"
 msgstr ""
 
-#: src/Fields.php:288
+#: src/Fields.php:280
 msgid "Custom solution for a client"
 msgstr ""
 
-#: src/Fields.php:303
+#: src/Fields.php:295
 msgid "Primary type"
 msgstr ""
 
-#: src/Fields.php:304
+#: src/Fields.php:296
 msgid "The type shown on the page of the project."
 msgstr ""
 
-#: src/Fields.php:305
+#: src/Fields.php:297
 msgid "The first one"
 msgstr ""
 
-#: src/Fields.php:310
+#: src/Fields.php:302
 msgid "Release date"
 msgstr ""
 
-#: src/Fields.php:316
+#: src/Fields.php:308
 msgid "Shown among the featured products (ordered by the \"Order\" attribute)."
 msgstr ""
 
-#: src/Fields.php:323
+#: src/Fields.php:315
 msgid "Short label on the card, e.g. \"VS Code extension\"."
 msgstr ""
 
-#: src/Fields.php:328
+#: src/Fields.php:320
 msgid "Short text"
 msgstr ""
 
-#: src/Fields.php:329
+#: src/Fields.php:321
 msgid "One or two lines for the cards. Empty: the excerpt."
 msgstr ""
 
-#: src/Fields.php:335
+#: src/Fields.php:327
 msgid "Summary under the title of the page. Empty: the excerpt."
 msgstr ""
 
-#: src/Fields.php:341
+#: src/Fields.php:333
 msgid "Wide card"
 msgstr ""
 
-#: src/Fields.php:346
+#: src/Fields.php:338
 msgid "Image treatment"
 msgstr ""
 
-#: src/Fields.php:348
+#: src/Fields.php:340
 msgid "Fit (whole image)"
 msgstr ""
 
-#: src/Fields.php:349
+#: src/Fields.php:341
 msgid "Padding"
 msgstr ""
 
-#: src/Fields.php:350
+#: src/Fields.php:342
 msgid "Plain background"
 msgstr ""
 
-#: src/Fields.php:351
+#: src/Fields.php:343
 msgid "Solid colour background"
 msgstr ""
 
-#: src/Fields.php:352
+#: src/Fields.php:344
 msgid "White background"
 msgstr ""
 
-#: src/Fields.php:353
+#: src/Fields.php:345
 msgid "Align to top"
 msgstr ""
 
-#: src/Fields.php:354
+#: src/Fields.php:346
 msgid "Align to bottom"
 msgstr ""
 
-#: src/Fields.php:355
+#: src/Fields.php:347
 msgid "Placeholder"
 msgstr ""
 
-#: src/Fields.php:361
+#: src/Fields.php:353
 msgid "Background colour"
 msgstr ""
 
-#: src/Fields.php:362
+#: src/Fields.php:354
 msgid "Hexadecimal, e.g. #10223B."
 msgstr ""
 
-#: src/Fields.php:369
+#: src/Fields.php:361
 msgid "Image position"
 msgstr ""
 
-#: src/Fields.php:370
+#: src/Fields.php:362
 msgid "CSS object-position, e.g. \"center 40%\"."
 msgstr ""
 
-#: src/Fields.php:376
+#: src/Fields.php:368
 msgid "Optional wide logo, for narrow screens and related projects."
 msgstr ""
 
-#: src/Fields.php:387
+#: src/Fields.php:379
 msgid "Latest version"
 msgstr ""
 
-#: src/Fields.php:392
+#: src/Fields.php:384
 msgid "Date of the latest version"
 msgstr ""
 
-#: src/Fields.php:403
+#: src/Fields.php:395
 msgid "E.g. \"Graphical interface and command line\"."
 msgstr ""
 
-#: src/Fields.php:418
+#: src/Fields.php:410
 #: src/Render.php:72
-#: src/Render.php:267
+#: src/Render.php:302
 #: js/blocks.js:219
 msgid "What we did"
 msgstr ""
 
-#: src/Fields.php:427
+#: src/Fields.php:419
 msgid "Author"
 msgstr ""
 
-#: src/Fields.php:428
+#: src/Fields.php:420
 msgid "Role"
 msgstr ""
 
-#: src/Fields.php:440
+#: src/Fields.php:432
 msgid "Source code repository"
 msgstr ""
 
-#: src/Fields.php:441
+#: src/Fields.php:433
 msgid "A repository makes the project open source."
 msgstr ""
 
-#: src/Fields.php:446
+#: src/Fields.php:438
 msgid "Open source"
 msgstr ""
 
-#: src/Fields.php:451
+#: src/Fields.php:443
+msgid "Show the \"Fork me on GitHub\" ribbon"
+msgstr ""
+
+#: src/Fields.php:444
+msgid "In the top right corner of the project page. Needs a source code repository on github.com."
+msgstr ""
+
+#: src/Fields.php:450
 msgid "Card destination"
 msgstr ""
 
-#: src/Fields.php:452
+#: src/Fields.php:451
 msgid "Empty: the cards open this page. Filled in: the cards lead to this address, for example an article."
 msgstr ""
 
-#: src/Fields.php:457
+#: src/Fields.php:456
 msgid "Trial version"
 msgstr ""
 
-#: src/Fields.php:460
-msgid "Main button"
+#: src/Fields.php:462
+msgid "Link buttons"
 msgstr ""
 
-#: src/Fields.php:461
-msgid "Second button"
+#: src/Fields.php:463
+msgid "In order: the first one is the main button. With none, the theme may show its own."
 msgstr ""
 
 #: src/Fields.php:465
-msgid "Official links"
-msgstr ""
-
-#: src/Fields.php:466
 #: src/Render.php:78
 msgid "Type"
 msgstr ""
 
-#: src/Fields.php:467
+#: src/Fields.php:466
+msgid "Open in a new tab"
+msgstr ""
+
+#: src/Fields.php:468
 msgid "Optional, e.g. app-store, google-play, github."
 msgstr ""
 
-#: src/Fields.php:474
+#: src/Fields.php:475
 msgid "Related projects"
 msgstr ""
 
-#: src/Fields.php:475
+#: src/Fields.php:476
 msgid "Empty: projects of the same kind sharing a type, then the other open source ones."
 msgstr ""
 
-#: src/Fields.php:481
+#: src/Fields.php:482
 msgid "Related posts"
 msgstr ""
 
@@ -1117,50 +1129,57 @@ msgstr ""
 msgid "The Yoast SEO settings could not be restored."
 msgstr ""
 
+#. translators: %s: project name.
+#: src/Migration/Link_Buttons.php:272
+#, php-format
+msgid "%s website"
+msgstr ""
+
+#: src/Migration/Link_Buttons.php:274
+#: src/Render.php:117
+msgid "Source code"
+msgstr ""
+
 #: src/Patterns.php:92
 #: templates/projects.php:20
 #: js/bindings.js:191
 msgid "No projects yet."
 msgstr ""
 
-#: src/Patterns.php:116
+#: src/Patterns.php:115
 msgid "Grid of projects"
 msgstr ""
 
-#: src/Patterns.php:117
+#: src/Patterns.php:116
 msgid "Projects in three columns: image, label, title and card text."
 msgstr ""
 
-#: src/Patterns.php:122
+#: src/Patterns.php:121
 msgid "Project header"
 msgstr ""
 
-#: src/Patterns.php:123
+#: src/Patterns.php:122
 msgid "Label, title, lead and buttons of the project."
 msgstr ""
 
-#: src/Patterns.php:128
+#: src/Patterns.php:127
 msgid "Project facts"
 msgstr ""
 
-#: src/Patterns.php:129
-msgid "Version, license, platforms, technologies and official links of the project."
+#: src/Patterns.php:128
+msgid "Version, license, platforms and technologies of the project."
 msgstr ""
 
-#: src/Patterns.php:145
+#: src/Patterns.php:144
 msgid "Portfolio"
 msgstr ""
 
-#: src/Render.php:117
-msgid "Source code"
-msgstr ""
-
-#: src/Render.php:265
+#: src/Render.php:300
 #: js/blocks.js:217
 msgid "Project types"
 msgstr ""
 
-#: src/Render.php:266
+#: src/Render.php:301
 #: js/blocks.js:218
 msgid "Clients"
 msgstr ""
@@ -1178,15 +1197,23 @@ msgid "One project in a list"
 msgstr ""
 
 #: src/Templates.php:29
-msgid "Buttons and links of a project"
+msgid "Link buttons of a project"
 msgstr ""
 
 #: src/Templates.php:30
 msgid "A list field of a project"
 msgstr ""
 
+#: src/Templates.php:31
+msgid "\"Fork me on GitHub\" ribbon of a project"
+msgstr ""
+
 #: templates/details.php:22
 msgid "Project details"
+msgstr ""
+
+#: templates/github-ribbon.php:23
+msgid "Fork me on GitHub"
 msgstr ""
 
 #: js/bindings.js:153
@@ -1278,7 +1305,7 @@ msgid "Project Links"
 msgstr ""
 
 #: js/blocks.js:187
-msgid "This project has no buttons or links yet."
+msgid "This project has no link buttons yet."
 msgstr ""
 
 #: js/blocks.js:189
@@ -1286,15 +1313,15 @@ msgid "Show"
 msgstr ""
 
 #: js/blocks.js:192
-msgid "Buttons and links"
+msgid "Link buttons and trial"
 msgstr ""
 
 #: js/blocks.js:193
-msgid "Buttons only"
+msgid "Link buttons only"
 msgstr ""
 
 #: js/blocks.js:194
-msgid "Official links only"
+msgid "Trial only"
 msgstr ""
 
 #: js/blocks.js:208
@@ -1313,12 +1340,32 @@ msgstr ""
 msgid "On one line"
 msgstr ""
 
-#: js/classic.js:222
+#: js/classic.js:254
 msgid "Nothing found."
 msgstr ""
 
-#: js/editor.js:189
+#: js/editor.js:223
 msgid "Not a valid date: it will not be saved."
+msgstr ""
+
+#: js/editor.js:304
+msgid "(no text)"
+msgstr ""
+
+#: js/editor.js:305
+msgid "No address yet"
+msgstr ""
+
+#: js/editor.js:307
+msgid "Main"
+msgstr ""
+
+#: js/editor.js:589
+msgid "None: the theme may show its own"
+msgstr ""
+
+#: js/editor.js:613
+msgid "Edit the project fields"
 msgstr ""
 
 #: js/terms.js:19
@@ -1361,7 +1408,7 @@ msgstr ""
 
 #: blocks/project-links/block.json
 msgctxt "block description"
-msgid "The buttons and links of a portfolio project: download, trial, official links."
+msgid "The link buttons of a portfolio project, then its trial version."
 msgstr ""
 
 #: blocks/project-links/block.json

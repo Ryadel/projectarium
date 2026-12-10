@@ -1,10 +1,11 @@
 /**
- * Projectarium: "Project" panels of the block editor (no build step, wp.* globals).
+ * Projectarium: the fields of a project in the block editor (no build step, wp.* globals).
  *
- * The panels edit the registered meta of the project (window.projectariumEditorData.fields) through the editor store,
- * so they are saved with the post by the REST API. Groups, controls and texts come from PHP (Fields::groups(),
- * Fields::ui()), the same that build the meta boxes of the classic editor. The pure logic is in `logic`, exported on
- * window.projectariumEditorLogic for the tests.
+ * A sidebar of its own, "Projectarium" (icon in the toolbar, also in the Options menu), one collapsible section per
+ * group; in the document settings, one summary panel that opens it. The controls edit the registered meta of the
+ * project (window.projectariumEditorData.fields) through the editor store, so they are saved with the post by the REST
+ * API. Groups, controls and texts come from PHP (Fields::groups(), Fields::ui()), the same that build the meta boxes
+ * of the classic editor. The pure logic is in `logic`, exported on window.projectariumEditorLogic for the tests.
  */
 ( function ( window ) {
 	'use strict';
@@ -90,9 +91,41 @@
 			}
 			return copy;
 		},
+
+		/** A list with the entry at `index` moved by `step` (-1 up, 1 down); unchanged at the ends. */
+		moveInList: function ( list, index, step ) {
+			var copy = Array.isArray( list ) ? list.slice() : [];
+			var to = index + step;
+			if ( index < 0 || index >= copy.length || to < 0 || to >= copy.length ) {
+				return copy;
+			}
+			var entry = copy.splice( index, 1 )[ 0 ];
+			copy.splice( to, 0, entry );
+			return copy;
+		},
+
+		/** Whether an address is on github.com (same test as Fields::is_github_url() in PHP). */
+		isGithubUrl: function ( url ) {
+			return /^https?:\/\/(www\.)?github\.com\/[^\/?#\s]+/i.test( String( url || '' ).trim() );
+		},
+
+		/** Short form of an address for a summary: its host without www, else the address as written (#anchor, /path). */
+		shortUrl: function ( url ) {
+			var match = /^[a-z][a-z0-9+.-]*:\/\/(?:www\.)?([^\/?#:]+)/i.exec( String( url || '' ).trim() );
+			return match ? match[ 1 ].toLowerCase() : String( url || '' ).trim();
+		},
 	};
 
 	window.projectariumEditorLogic = logic;
+
+	/** Whether a field can be turned on: its `requires` condition holds (array( field, 'github' )). */
+	logic.isEnabled = function ( field, get ) {
+		var requires = field && field.ui && field.ui.requires;
+		if ( ! requires ) {
+			return true;
+		}
+		return 'github' === requires[ 1 ] ? logic.isGithubUrl( get( requires[ 0 ] ) ) : !! get( requires[ 0 ] );
+	};
 
 
 	/** Whether a field is shown: it applies to the kind, and the token of its `show_if` is on. */
@@ -124,25 +157,24 @@
 	var c = wp.components;
 	var useSelect = wp.data.useSelect;
 	var useDispatch = wp.data.useDispatch;
-	var DocumentPanel = ( wp.editor && wp.editor.PluginDocumentSettingPanel ) || ( wp.editPost && wp.editPost.PluginDocumentSettingPanel );
+	var editor = wp.editor || {};
+	var DocumentPanel = editor.PluginDocumentSettingPanel;
+	var PluginSidebar = editor.PluginSidebar;
+	var PluginSidebarMoreMenuItem = editor.PluginSidebarMoreMenuItem;
+	var SIDEBAR = 'projectarium-project/projectarium';
 
-	// Title of a panel: the logo (css/admin.css) and "Projectarium ·" before the group title, as in the classic editor.
-	// One element: the toggle of a panel is a flex container, separate children would lose the space between them.
-	function brandTitle( title ) {
-		return el(
-			'span',
-			{ className: 'projectarium-title' },
-			el( 'span', { className: 'projectarium-brand' }, 'Projectarium', el( 'span', { 'aria-hidden': 'true' }, ' ·' ) ),
-			' ' + title
-		);
+	// The logo of Projectarium (css/admin.css): the icon of the sidebar, in the toolbar and in its header.
+	function icon() {
+		return el( 'span', { className: 'projectarium-icon', 'aria-hidden': 'true' } );
 	}
 
-	// A document panel whose controls are spaced evenly: they have no bottom margin of their own (__nextHasNoMarginBottom).
-	function Panel( props ) {
+	// A section of the sidebar: its controls spaced evenly (they have no bottom margin of their own,
+	// __nextHasNoMarginBottom).
+	function Section( props ) {
 		return el(
-			DocumentPanel,
-			{ name: props.name, title: brandTitle( props.title ), className: props.className },
-			el( 'div', { className: 'projectarium-fields', style: { display: 'flex', flexDirection: 'column', gap: '16px' } }, props.children )
+			c.PanelBody,
+			{ title: props.title, initialOpen: props.initialOpen, className: 'projectarium-section' },
+			el( 'div', { className: 'projectarium-fields' }, props.children )
 		);
 	}
 	var MediaUpload = ( wp.blockEditor && wp.blockEditor.MediaUpload ) || ( wp.editor && wp.editor.MediaUpload );
@@ -184,11 +216,13 @@
 		}, extra || {} ) );
 	}
 
+	// The accepted forms are the placeholder; the help appears only for a date that will not be saved.
 	function date( meta, name, ui ) {
 		var value = meta.get( name ) || '';
 		return text( meta, name, ui, {
-			help: logic.isPartialDate( value ) ? __( 'YYYY, YYYY-MM or YYYY-MM-DD.', 'projectarium' ) : __( 'Not a valid date: it will not be saved.', 'projectarium' ),
-			placeholder: 'YYYY-MM-DD',
+			help: logic.isPartialDate( value ) ? ui.help : __( 'Not a valid date: it will not be saved.', 'projectarium' ),
+			placeholder: __( 'YYYY, YYYY-MM or YYYY-MM-DD.', 'projectarium' ).replace( /\.$/, '' ),
+			className: logic.isPartialDate( value ) ? '' : 'projectarium-invalid',
 		} );
 	}
 
@@ -240,10 +274,47 @@
 		if ( ! ui.label ) {
 			return el( Fragment, null, controls );
 		}
-		return el( 'fieldset', { className: 'projectarium-link' }, el( 'legend', null, ui.label ), controls );
+		return el( 'fieldset', { className: 'projectarium-object' }, el( 'legend', { className: 'components-base-control__label' }, ui.label ), el( 'div', { className: 'projectarium-fields' }, controls ) );
 	}
 
-	/** List of objects (the official links: label, URL, type). */
+	/**
+	 * One entry of a list of objects, as a card: a head with its number, text and address (it opens and closes the
+	 * properties) and the actions as icons. An entry without text or address starts open.
+	 */
+	function ListEntry( props ) {
+		var entry = props.entry;
+		var index = props.index;
+		var count = props.count;
+		var state = useState( ! entry.label || ! entry.url );
+		var open = state[ 0 ];
+		var toggleId = props.name + '-entry-' + index;
+		return el(
+			'div',
+			{ className: 'projectarium-entry' + ( open ? ' is-open' : '' ) },
+			el(
+				'div',
+				{ className: 'projectarium-entry-head' },
+				el(
+					'button',
+					{ type: 'button', className: 'projectarium-entry-toggle', 'aria-expanded': open, 'aria-controls': toggleId, onClick: function () { state[ 1 ]( ! open ); } },
+					el( 'span', { className: 'projectarium-entry-index' }, String( index + 1 ) ),
+					el(
+						'span',
+						{ className: 'projectarium-entry-text' },
+						el( 'span', { className: 'projectarium-entry-label' }, entry.label || __( '(no text)', 'projectarium' ) ),
+						el( 'span', { className: 'projectarium-entry-url' }, logic.shortUrl( entry.url ) || __( 'No address yet', 'projectarium' ) )
+					),
+					0 === index && count > 1 ? el( 'span', { className: 'projectarium-entry-main' }, __( 'Main', 'projectarium' ) ) : null
+				),
+				el( c.Button, { icon: 'arrow-up-alt2', size: 'small', label: __( 'Move up', 'projectarium' ), disabled: 0 === index, accessibleWhenDisabled: true, onClick: props.onUp } ),
+				el( c.Button, { icon: 'arrow-down-alt2', size: 'small', label: __( 'Move down', 'projectarium' ), disabled: index === count - 1, accessibleWhenDisabled: true, onClick: props.onDown } ),
+				el( c.Button, { icon: 'trash', size: 'small', label: __( 'Remove', 'projectarium' ), isDestructive: true, onClick: props.onRemove } )
+			),
+			open ? el( 'div', { id: toggleId, className: 'projectarium-entry-body projectarium-fields' }, props.children ) : null
+		);
+	}
+
+	/** List of objects, in order (the link buttons: label, URL, type, new tab), each movable up and down. */
 	function ObjectList( props ) {
 		var meta = props.meta;
 		var ui = props.ui;
@@ -258,23 +329,32 @@
 		} );
 		return el(
 			'div',
-			{ className: 'projectarium-links' },
+			{ className: 'projectarium-list' },
 			el( 'p', { className: 'components-base-control__label' }, ui.label ),
 			list.map( function ( entry, index ) {
 				return el(
-					'fieldset',
-					{ key: index, className: 'projectarium-link' },
+					ListEntry,
+					{
+						key: index,
+						name: props.name,
+						entry: entry,
+						index: index,
+						count: list.length,
+						onUp: function () { meta.set( props.name, logic.moveInList( list, index, -1 ) ); },
+						onDown: function () { meta.set( props.name, logic.moveInList( list, index, 1 ) ); },
+						onRemove: function () { change( index, null ); },
+					},
 					Object.keys( kinds ).map( function ( key ) {
 						return el( Fragment, { key: key }, property( kinds[ key ], ( ui.properties || {} )[ key ] || key, entry[ key ], function ( v ) {
 							var part = {};
 							part[ key ] = v;
 							change( index, part );
 						}, ( ui.property_help || {} )[ key ] ) );
-					} ),
-					el( c.Button, { variant: 'link', isDestructive: true, onClick: function () { change( index, null ); } }, __( 'Remove link', 'projectarium' ) )
+					} )
 				);
 			} ),
-			el( c.Button, { variant: 'secondary', onClick: function () { change( list.length, empty ); } }, __( 'Add link', 'projectarium' ) )
+			el( c.Button, { variant: 'secondary', icon: 'plus-alt2', className: 'projectarium-add', onClick: function () { change( list.length, empty ); } }, __( 'Add link button', 'projectarium' ) ),
+			help( ui.help )
 		);
 	}
 
@@ -403,7 +483,8 @@
 			case 'date':
 				return el( Fragment, { key: name }, date( meta, name, ui ) );
 			case 'toggle':
-				return el( c.ToggleControl, { key: name, __nextHasNoMarginBottom: true, label: ui.label, help: ui.help, checked: !! meta.get( name ), onChange: set } );
+				var enabled = logic.isEnabled( F[ name ], meta.get );
+				return el( c.ToggleControl, { key: name, __nextHasNoMarginBottom: true, label: ui.label, help: ui.help, checked: enabled && !! meta.get( name ), disabled: ! enabled, onChange: set } );
 			case 'switch':
 				return el( c.ToggleControl, {
 					key: name,
@@ -419,8 +500,8 @@
 				var order = Object.keys( ui.options || {} );
 				var value = meta.get( name ) || '';
 				return el(
-					Fragment,
-					{ key: name },
+					'div',
+					{ key: name, className: 'projectarium-tokens' },
 					el( 'p', { className: 'components-base-control__label' }, ui.label ),
 					order.map( function ( token ) {
 						return el( c.CheckboxControl, {
@@ -454,9 +535,11 @@
 		}
 	}
 
-	function ProjectPanels() {
+	/** The sections of the sidebar: one per group with fields for this kind of project; the first one open. */
+	function Sections() {
 		var meta = useMeta();
 		var kind = meta.get( 'kind' ) || 'product';
+		var first = true;
 		return el(
 			Fragment,
 			null,
@@ -467,9 +550,11 @@
 				if ( ! names.length ) {
 					return null;
 				}
+				var open = first;
+				first = false;
 				return el(
-					Panel,
-					{ key: group.id, name: 'projectarium-' + group.id, title: group.title, className: 'projectarium-panel' },
+					Section,
+					{ key: group.id, title: group.title, initialOpen: open },
 					names.map( function ( name ) {
 						return control( meta, name );
 					} )
@@ -478,12 +563,78 @@
 		);
 	}
 
+	/** Label of the value of a field with options (kind, status), or ''. */
+	function optionLabel( meta, name ) {
+		var field = F[ name ];
+		var value = field ? meta.get( name ) || field.default : '';
+		return field && field.ui && field.ui.options && field.ui.options[ value ] ? field.ui.options[ value ] : '';
+	}
+
+	/** Summary in the document settings: kind, status, link buttons, and the way to the sidebar. */
+	function Summary() {
+		var meta = useMeta();
+		var openSidebar = useDispatch( 'core/interface' ).enableComplementaryArea;
+		var buttons = ( meta.get( 'links' ) || [] ).filter( function ( entry ) {
+			return entry && entry.url;
+		} );
+		var rows = [
+			[ F.kind ? F.kind.ui.label : '', optionLabel( meta, 'kind' ) ],
+			[ F.status && logic.appliesTo( F.status, meta.get( 'kind' ) ) ? F.status.ui.label : '', optionLabel( meta, 'status' ) ],
+			[
+				F.links ? F.links.ui.label : '',
+				buttons.length
+					? buttons.map( function ( entry ) {
+						return entry.label || logic.shortUrl( entry.url );
+					} ).join( ', ' )
+					: __( 'None: the theme may show its own', 'projectarium' ),
+			],
+		].filter( function ( row ) {
+			return row[ 0 ] && row[ 1 ];
+		} );
+		return el(
+			DocumentPanel,
+			{ name: 'projectarium-summary', title: el( 'span', { className: 'projectarium-brand' }, 'Projectarium' ), className: 'projectarium-panel' },
+			el(
+				'dl',
+				{ className: 'projectarium-summary' },
+				rows.map( function ( row ) {
+					return el( Fragment, { key: row[ 0 ] }, el( 'dt', null, row[ 0 ] ), el( 'dd', null, row[ 1 ] ) );
+				} )
+			),
+			el(
+				c.Button,
+				{
+					variant: 'secondary',
+					className: 'projectarium-open',
+					onClick: function () {
+						openSidebar( 'core', SIDEBAR );
+					},
+				},
+				__( 'Edit the project fields', 'projectarium' )
+			)
+		);
+	}
+
+	function Project() {
+		return el(
+			Fragment,
+			null,
+			el( PluginSidebarMoreMenuItem, { target: 'projectarium', icon: icon() }, 'Projectarium' ),
+			el(
+				PluginSidebar,
+				{ name: 'projectarium', title: 'Projectarium', icon: icon(), className: 'projectarium-sidebar' },
+				el( Sections )
+			),
+			el( Summary )
+		);
+	}
+
 	wp.plugins.registerPlugin( 'projectarium-project', {
 		render: function () {
 			var postType = useSelect( function ( select ) {
 				return select( 'core/editor' ).getCurrentPostType();
 			}, [] );
-			return postType === data.postType ? el( ProjectPanels ) : null;
+			return postType === data.postType ? el( Project ) : null;
 		},
 	} );
 } )( window );

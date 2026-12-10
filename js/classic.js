@@ -20,6 +20,11 @@
 			return String( title ).replace( /<[^>]*>/g, '' ).replace( /&#8217;/g, '’' ).replace( /&amp;/g, '&' ).trim();
 		},
 
+		/** Whether an address is on github.com (same test as Fields::is_github_url() in PHP). */
+		isGithubUrl: function ( url ) {
+			return /^https?:\/\/(www\.)?github\.com\/[^\/?#\s]+/i.test( String( url || '' ).trim() );
+		},
+
 		/** REST path of a search: the route, the search terms, the IDs to leave out. */
 		searchPath: function ( route, search, exclude ) {
 			var path = route + '?context=view&per_page=20&_fields=id,title&search=' + encodeURIComponent( search );
@@ -47,7 +52,15 @@
 		return !! ( box && box.checked );
 	}
 
-	/** Shows the fields of the kind, the boxes with at least one field shown. */
+	/** Whether the condition of a `requires` ("field:github") holds, from the value in the form. */
+	function requiresOn( spec ) {
+		var parts = String( spec || '' ).split( ':' );
+		var input = root.querySelector( '[name="projectarium[' + parts[ 0 ] + ']"]' );
+		var value = input ? input.value : '';
+		return 'github' === parts[ 1 ] ? logic.isGithubUrl( value ) : '' !== value;
+	}
+
+	/** Shows the fields of the kind, the boxes with at least one field shown; enables the toggles whose `requires` holds. */
 	function refresh() {
 		var current = kind();
 		root.querySelectorAll( '.projectarium-field' ).forEach( function ( field ) {
@@ -59,6 +72,15 @@
 				shown = false;
 			}
 			field.hidden = ! shown;
+			if ( field.hasAttribute( 'data-requires' ) ) {
+				var enabled = requiresOn( field.getAttribute( 'data-requires' ) );
+				field.querySelectorAll( 'input[type="checkbox"]' ).forEach( function ( box ) {
+					box.disabled = ! enabled;
+					if ( ! enabled ) {
+						box.checked = false;
+					}
+				} );
+			}
 		} );
 		root.querySelectorAll( '.projectarium-box' ).forEach( function ( box ) {
 			var postbox = box.closest( '.postbox' );
@@ -145,8 +167,18 @@
 			}
 		} );
 		holder.addEventListener( 'click', function ( event ) {
+			var row = event.target.closest( '.projectarium-row' );
+			if ( ! row ) {
+				return;
+			}
 			if ( event.target.classList.contains( 'projectarium-row-remove' ) ) {
-				event.target.closest( '.projectarium-row' ).remove();
+				row.remove();
+			} else if ( event.target.classList.contains( 'projectarium-row-up' ) && row.previousElementSibling ) {
+				holder.insertBefore( row, row.previousElementSibling );
+				event.target.focus();
+			} else if ( event.target.classList.contains( 'projectarium-row-down' ) && row.nextElementSibling ) {
+				holder.insertBefore( row.nextElementSibling, row );
+				event.target.focus();
 			}
 		} );
 	}
@@ -287,6 +319,12 @@
 	root.querySelectorAll( '.projectarium-control-links' ).forEach( rows );
 	root.querySelectorAll( '.projectarium-control-posts' ).forEach( posts );
 
+	// The toggles whose `requires` reads an address follow it while it is typed.
+	root.addEventListener( 'input', function ( event ) {
+		if ( 'INPUT' === event.target.tagName && 'text' === event.target.type && 0 === ( event.target.name || '' ).indexOf( 'projectarium[' ) ) {
+			refresh();
+		}
+	} );
 	root.addEventListener( 'change', function ( event ) {
 		var name = event.target.name || '';
 		if ( 0 === name.indexOf( 'projectarium[' ) ) {

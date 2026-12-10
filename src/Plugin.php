@@ -41,6 +41,7 @@ final class Plugin {
 		Bindings::register_hooks();
 		Query_Loop::register_hooks();
 		Patterns::register_hooks();
+		Migration\Link_Buttons::register_hooks();
 		if ( is_admin() ) {
 			Admin\Settings_Page::register_hooks();
 			Admin\Branding::register_hooks();

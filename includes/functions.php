@@ -139,10 +139,22 @@ function projectarium_theme_supports() {
  * HTML of a Projectarium template: the copy in `projectarium/<name>.php` of the theme, else the plugin's.
  * Useful inside an overridden template, for example to print a card from the "projects" template.
  *
- * @param string $name Template name: details, projects, card, links or list.
+ * @param string $name Template name: details, projects, card, links, list or github-ribbon.
  * @param array  $args Arguments of the template (see the header of each file in the plugin's `templates/`).
  * @return string Escaped HTML, '' for an unknown name.
  */
 function projectarium_get_template( $name, $args = array() ) {
 	return \Ryadel\Projectarium\Templates::render( $name, (array) $args );
+}
+
+/**
+ * HTML of the "Fork me on GitHub" ribbon of a project (template "github-ribbon"), for themes with portfolio support:
+ * a 149×149 corner image with the class `github-fork-img`, to place in the top right corner of the project page.
+ *
+ * @param int|WP_Post|null $post Project; default the current post.
+ * @return string Escaped HTML, '' when the project has no ribbon (off, or no repository on github.com).
+ */
+function projectarium_github_ribbon( $post = null ) {
+	$item = projectarium_get_project( $post );
+	return $item ? \Ryadel\Projectarium\Render::github_ribbon( $item ) : '';
 }

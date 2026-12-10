@@ -41,9 +41,10 @@ function projectarium_uninstall_site() {
 		}
 		// phpcs:enable
 		delete_option( 'projectarium_jetpack_migration' );
+		delete_option( 'projectarium_link_buttons_migration' );
 	}
 	// The record of a Jetpack migration stays with the content: reinstalling the plugin can still revert it.
-	foreach ( array( 'projectarium_settings', 'projectarium_flush_rewrite', 'projectarium_polylang_defaults' ) as $option ) {
+	foreach ( array( 'projectarium_settings', 'projectarium_flush_rewrite', 'projectarium_polylang_defaults', 'projectarium_link_buttons_lock' ) as $option ) {
 		delete_option( $option );
 	}
 }

@@ -189,23 +189,19 @@ final class Fields {
 				'kind'       => 'product',
 				'properties' => $link,
 			),
-			'cta_primary'    => array(
-				'type'       => 'object',
-				'lang'       => 'language',
-				'kind'       => 'any',
-				'properties' => $link + array( 'new_tab' => 'boolean' ),
-			),
-			'cta_secondary'  => array(
-				'type'       => 'object',
-				'lang'       => 'language',
-				'kind'       => 'any',
-				'properties' => $link + array( 'new_tab' => 'boolean' ),
-			),
 			'links'          => array(
 				'type'       => 'array',
 				'lang'       => 'language',
 				'kind'       => 'any',
-				'properties' => $link + array( 'type' => 'text' ),
+				'properties' => $link + array(
+					'type'    => 'text',
+					'new_tab' => 'boolean',
+				),
+			),
+			'github_ribbon'  => array(
+				'type' => 'boolean',
+				'lang' => 'common',
+				'kind' => 'any',
 			),
 			'deliverables'   => array(
 				'type' => 'array',
@@ -262,20 +258,16 @@ final class Fields {
 	 * date, color (text with a placeholder), toggle (boolean), switch (a string field on or off: `on` is its value when
 	 * on), radio and select (`options`: value => label), tokens (`options`: the image treatment tokens), primary_type,
 	 * image (attachment ID), lines (list of texts, one per line), object (`properties`: property => label,
-	 * `property_help`), links (list of objects), posts (list of IDs of `post_type`). `show_if`: array( field, token ),
-	 * shown only when that token is on.
+	 * `property_help`), links (list of objects, in order, each movable up and down), posts (list of IDs of
+	 * `post_type`). `show_if`: array( field, token ), shown only when that token is on. `requires`: array( field,
+	 * 'github' ), enabled only when that field holds a github.com address (see is_github_url()).
 	 *
 	 * @return array<string,array>
 	 */
 	public static function ui() {
-		$link   = array(
+		$link = array(
 			'label' => __( 'Label', 'projectarium' ),
 			'url'   => __( 'URL', 'projectarium' ),
-		);
-		$button = array(
-			'group'      => 'links',
-			'control'    => 'object',
-			'properties' => $link + array( 'new_tab' => __( 'Open in a new tab', 'projectarium' ) ),
 		);
 		return array(
 			// ---- Project.
@@ -445,6 +437,13 @@ final class Fields {
 				'control' => 'toggle',
 				'label'   => __( 'Open source', 'projectarium' ),
 			),
+			'github_ribbon'  => array(
+				'group'    => 'links',
+				'control'  => 'toggle',
+				'label'    => __( 'Show the "Fork me on GitHub" ribbon', 'projectarium' ),
+				'help'     => __( 'In the top right corner of the project page. Needs a source code repository on github.com.', 'projectarium' ),
+				'requires' => array( 'repository_url', 'github' ),
+			),
 			'external_url'   => array(
 				'group'   => 'links',
 				'control' => 'url',
@@ -457,13 +456,15 @@ final class Fields {
 				'label'      => __( 'Trial version', 'projectarium' ),
 				'properties' => $link,
 			),
-			'cta_primary'    => $button + array( 'label' => __( 'Main button', 'projectarium' ) ),
-			'cta_secondary'  => $button + array( 'label' => __( 'Second button', 'projectarium' ) ),
 			'links'          => array(
 				'group'         => 'links',
 				'control'       => 'links',
-				'label'         => __( 'Official links', 'projectarium' ),
-				'properties'    => $link + array( 'type' => __( 'Type', 'projectarium' ) ),
+				'label'         => __( 'Link buttons', 'projectarium' ),
+				'help'          => __( 'In order: the first one is the main button. With none, the theme may show its own.', 'projectarium' ),
+				'properties'    => $link + array(
+					'type'    => __( 'Type', 'projectarium' ),
+					'new_tab' => __( 'Open in a new tab', 'projectarium' ),
+				),
 				'property_help' => array( 'type' => __( 'Optional, e.g. app-store, google-play, github.', 'projectarium' ) ),
 			),
 			// ---- Related content.
@@ -556,6 +557,17 @@ final class Fields {
 				}
 		}
 		return $ui;
+	}
+
+	/**
+	 * Whether an address is on github.com (a repository, an organization or a user): what the "Fork me on GitHub"
+	 * ribbon needs. Same test as logic.isGithubUrl() in js/editor.js and js/classic.js.
+	 *
+	 * @param string $url Address.
+	 * @return bool
+	 */
+	public static function is_github_url( $url ) {
+		return (bool) preg_match( '#^https?://(www\.)?github\.com/[^/?\#\s]+#i', trim( (string) $url ) );
 	}
 
 	/**

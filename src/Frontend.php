@@ -11,7 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * What the plugin does on the front end when the theme does not present the portfolio: the details box after the
- * text of a project, and the 301 from the archive of the post type to the index page. With
+ * text of a project, its "Fork me on GitHub" ribbon at the top of the page, and the 301 from the archive of the post
+ * type to the index page. With
  * `add_theme_support( 'projectarium' )` none of this runs: the theme owns the templates.
  */
 final class Frontend {
@@ -25,6 +26,7 @@ final class Frontend {
 		Items::register_hooks();
 		add_action( 'template_redirect', array( __CLASS__, 'redirect_archive' ) );
 		add_filter( 'the_content', array( __CLASS__, 'append_details' ), 20 );
+		add_action( 'wp_body_open', array( __CLASS__, 'github_ribbon' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 	}
 
@@ -106,6 +108,30 @@ final class Frontend {
 			return $content;
 		}
 		return $content . Render::details( $item );
+	}
+
+	/**
+	 * Prints the "Fork me on GitHub" ribbon of a single project at the top of the page, when it is on and the theme
+	 * does not present the portfolio.
+	 *
+	 * @return void
+	 */
+	public static function github_ribbon() {
+		if ( current_theme_supports( 'projectarium' ) || ! is_singular( Content::POST_TYPE ) ) {
+			return;
+		}
+		$item = projectarium_get_project( get_queried_object_id() );
+		/**
+		 * Filters whether the "Fork me on GitHub" ribbon is printed at the top of a project page (themes without
+		 * portfolio support).
+		 *
+		 * @param bool  $show True when the project has its ribbon on and a repository on github.com.
+		 * @param array $item Normalized item.
+		 */
+		if ( ! $item || ! apply_filters( 'projectarium_github_ribbon', '' !== $item['github_ribbon'], $item ) ) {
+			return;
+		}
+		echo Render::github_ribbon( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the template.
 	}
 
 	/**

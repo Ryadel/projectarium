@@ -132,9 +132,9 @@ final class Blocks {
 	}
 
 	/**
-	 * Renders `projectarium/project-links`: buttons and links of the project (template "links").
+	 * Renders `projectarium/project-links`: the link buttons and the trial version of the project (template "links").
 	 *
-	 * @param array     $attributes Block attributes { projectId, show: all|actions|links }.
+	 * @param array     $attributes Block attributes { projectId, show: all|buttons|trial, or actions|links before 1.3.0 }.
 	 * @param string    $content    Inner content (none).
 	 * @param \WP_Block $block      Block instance.
 	 * @return string
@@ -144,8 +144,7 @@ final class Blocks {
 		if ( ! $item ) {
 			return '';
 		}
-		$show = isset( $attributes['show'] ) && in_array( $attributes['show'], array( 'actions', 'links' ), true ) ? $attributes['show'] : 'all';
-		return self::wrap( Render::links( $item, $show ) );
+		return self::wrap( Render::links( $item, Render::links_show( $attributes['show'] ?? 'all' ) ) );
 	}
 
 	/**

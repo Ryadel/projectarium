@@ -215,3 +215,193 @@
 	vertical-align: -3px;
 	background: url(../images/projectarium.svg) no-repeat center / contain;
 }
+
+/* Block editor (js/editor.js): the Projectarium sidebar, its sections and the summary panel of the document. */
+.projectarium-icon {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	background: url(../images/projectarium.svg) no-repeat center / contain;
+}
+
+.projectarium-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* The labels built here (image treatment, wide image, trial version, link buttons) look like those of the controls. */
+.projectarium-section p.components-base-control__label,
+.projectarium-section legend.components-base-control__label {
+	margin-bottom: 8px;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.projectarium-section p.components-base-control__label {
+	margin-top: 0;
+}
+
+.projectarium-section .components-base-control__help {
+	margin-top: 8px;
+	margin-bottom: 0;
+}
+
+.projectarium-invalid input {
+	border-color: #cc1818 !important;
+}
+
+.projectarium-invalid .components-base-control__help {
+	color: #cc1818;
+}
+
+/* Object fields (trial version, client quote): a framed group. */
+.projectarium-object {
+	min-width: 0;
+	margin: 0;
+	padding: 12px;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+}
+
+.projectarium-object > legend {
+	padding: 0 4px;
+	margin-left: -4px;
+}
+
+/* Image treatment: the options on two columns. */
+.projectarium-tokens {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px 12px;
+}
+
+.projectarium-tokens > .components-base-control__label,
+.projectarium-tokens > .components-base-control__help {
+	grid-column: 1 / -1;
+}
+
+.projectarium-tokens > .components-base-control__label {
+	margin-bottom: 0;
+}
+
+/* Link buttons: one card per entry, the head opens it; actions as icons. */
+.projectarium-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.projectarium-list > .components-base-control__label {
+	margin: 0;
+}
+
+.projectarium-entry {
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.projectarium-entry.is-open {
+	border-color: #949494;
+}
+
+.projectarium-entry-head {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	padding: 4px 4px 4px 0;
+}
+
+.projectarium-entry-toggle {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	padding: 4px 8px;
+	text-align: left;
+	color: inherit;
+	background: none;
+	border: 0;
+	border-radius: 2px;
+	cursor: pointer;
+}
+
+.projectarium-entry-toggle:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: -2px;
+}
+
+.projectarium-entry-index {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	font-size: 11px;
+	line-height: 20px;
+	text-align: center;
+	color: #1e1e1e;
+	background: #f0f0f0;
+	border-radius: 50%;
+}
+
+.projectarium-entry-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.projectarium-entry-label,
+.projectarium-entry-url {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.projectarium-entry-label {
+	font-weight: 500;
+}
+
+.projectarium-entry-url {
+	font-size: 12px;
+	color: #757575;
+}
+
+.projectarium-entry-main {
+	flex: none;
+	margin-left: auto;
+	padding: 0 6px;
+	font-size: 11px;
+	line-height: 18px;
+	color: var(--wp-admin-theme-color, #3858e9);
+	border: 1px solid currentColor;
+	border-radius: 9px;
+}
+
+.projectarium-entry-body {
+	padding: 4px 12px 12px;
+	border-top: 1px solid #f0f0f0;
+}
+
+.projectarium-add {
+	align-self: flex-start;
+}
+
+/* Summary panel of the document settings. */
+.projectarium-summary {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 6px 12px;
+	margin: 0 0 16px;
+}
+
+.projectarium-summary dt {
+	color: #757575;
+}
+
+.projectarium-summary dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}

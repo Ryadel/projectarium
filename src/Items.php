@@ -298,16 +298,19 @@ final class Items {
 		$quote      = (array) $f( 'quote' );
 		$trial      = (array) $f( 'trial' );
 
-		$cta = array();
-		foreach ( array( 'cta_primary', 'cta_secondary' ) as $name ) {
-			$link = (array) $f( $name );
-			if ( '' !== $link['url'] ) {
-				$cta[] = array(
-					'label'   => $link['label'],
-					'url'     => $link['url'],
-					'new_tab' => (bool) $link['new_tab'],
-				);
+		// The link buttons, in order (the first is the main one); a button without a label shows the host of its URL.
+		$buttons = array();
+		foreach ( (array) $f( 'links' ) as $link ) {
+			if ( '' === $link['url'] ) {
+				continue;
 			}
+			$host      = (string) wp_parse_url( $link['url'], PHP_URL_HOST );
+			$buttons[] = array(
+				'label'   => '' !== $link['label'] ? $link['label'] : ( '' !== $host ? $host : $link['url'] ),
+				'url'     => $link['url'],
+				'new_tab' => (bool) $link['new_tab'],
+				'type'    => $link['type'],
+			);
 		}
 
 		$item = array(
@@ -358,8 +361,12 @@ final class Items {
 			'repository_url' => $repository,
 			'website_url'    => (string) $f( 'website_url' ),
 			'trial'          => '' !== $trial['url'] ? $trial : null,
-			'cta'            => $cta,
-			'links'          => (array) $f( 'links' ),
+			'buttons'        => $buttons,
+			// Before 1.3.0: up to two buttons (`cta`) and the official links (`links`). Both kept for the themes that
+			// read them: `cta` holds every link button, `links` is empty.
+			'cta'            => $buttons,
+			'links'          => array(),
+			'github_ribbon'  => $f( 'github_ribbon' ) && Fields::is_github_url( $repository ) ? $repository : '',
 			'deliverables'   => (array) $f( 'deliverables' ),
 			'quote'          => '' !== $quote['text'] ? $quote : null,
 			'related'        => self::translate_ids( (array) $f( 'related' ), $lang, Content::POST_TYPE ),

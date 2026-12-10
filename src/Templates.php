@@ -23,11 +23,12 @@ final class Templates {
 	 */
 	public static function names() {
 		return array(
-			'details'  => __( 'Details box of a project', 'projectarium' ),
-			'projects' => __( 'List of projects', 'projectarium' ),
-			'card'     => __( 'One project in a list', 'projectarium' ),
-			'links'    => __( 'Buttons and links of a project', 'projectarium' ),
-			'list'     => __( 'A list field of a project', 'projectarium' ),
+			'details'       => __( 'Details box of a project', 'projectarium' ),
+			'projects'      => __( 'List of projects', 'projectarium' ),
+			'card'          => __( 'One project in a list', 'projectarium' ),
+			'links'         => __( 'Link buttons of a project', 'projectarium' ),
+			'list'          => __( 'A list field of a project', 'projectarium' ),
+			'github-ribbon' => __( '"Fork me on GitHub" ribbon of a project', 'projectarium' ),
 		);
 	}
 
@@ -71,7 +72,7 @@ final class Templates {
 		 * Filters the file of a template.
 		 *
 		 * @param string $path File: the copy in the theme, else the plugin's.
-		 * @param string $name Template name: details, projects, card, links or list.
+		 * @param string $name Template name: details, projects, card, links, list or github-ribbon.
 		 * @param array  $args Arguments passed to the template.
 		 */
 		return (string) apply_filters( 'projectarium_template', $path, $name, $args );
@@ -96,7 +97,7 @@ final class Templates {
 		 * Filters the HTML of a template.
 		 *
 		 * @param string $html HTML.
-		 * @param string $name Template name: details, projects, card, links or list.
+		 * @param string $name Template name: details, projects, card, links, list or github-ribbon.
 		 * @param array  $args Arguments passed to the template.
 		 */
 		return (string) apply_filters( 'projectarium_template_html', $html, (string) $name, $args );

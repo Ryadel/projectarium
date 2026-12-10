@@ -4,14 +4,14 @@
  *
  * Copy this file to `projectarium/details.php` in your theme to change it.
  *
- * Version: 1.1.0
+ * Version: 1.3.0
  *
  * @package Projectarium
  *
  * @var array $args {
  *     @type array      $item  Normalized project (see projectarium_get_project()).
  *     @type array[]    $rows  Rows with a value { label, value, url?, list? } (filter projectarium_detail_rows).
- *     @type array[]    $links Buttons and links { label, url, new_tab, kind: cta|trial|link }.
+ *     @type array[]    $links Buttons { label, url, new_tab, kind: button|trial }, link buttons first.
  *     @type array|null $quote Client quote { text, cite }.
  * }
  */

@@ -96,7 +96,7 @@ final class Patterns {
 			. self::bound_paragraph( 'tag', array( 'fontSize' => 'small' ), 'has-small-font-size' )
 			. '<!-- wp:post-title {"level":1} /-->'
 			. self::bound_paragraph( 'lead', array( 'fontSize' => 'large' ), 'has-large-font-size' )
-			. '<!-- wp:projectarium/project-links {"show":"actions"} /-->'
+			. '<!-- wp:projectarium/project-links /-->'
 			. "</div>\n<!-- /wp:group -->";
 
 		$facts = "<!-- wp:group {\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group\">"
@@ -108,7 +108,6 @@ final class Patterns {
 			. '<!-- wp:projectarium/project-list {"field":"platforms","layout":"inline"} /-->'
 			. self::heading( __( 'Technologies', 'projectarium' ) )
 			. '<!-- wp:projectarium/project-list {"field":"technologies","layout":"inline"} /-->'
-			. '<!-- wp:projectarium/project-links {"show":"links"} /-->'
 			. "</div>\n<!-- /wp:group -->";
 
 		return array(
@@ -126,7 +125,7 @@ final class Patterns {
 			),
 			'projectarium/project-facts'  => array(
 				'title'       => __( 'Project facts', 'projectarium' ),
-				'description' => __( 'Version, license, platforms, technologies and official links of the project.', 'projectarium' ),
+				'description' => __( 'Version, license, platforms and technologies of the project.', 'projectarium' ),
 				'content'     => $facts,
 				'postTypes'   => array( Content::POST_TYPE, 'wp_template' ),
 			),

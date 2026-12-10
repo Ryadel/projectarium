@@ -2,9 +2,9 @@
 Contributors: neilgaiman
 Tags: portfolio, projects, case studies, products, jetpack
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Projectarium stores your portfolio and leaves the presentation to your theme. It
 **Projects**
 
 * A Projects content type with types, technologies and clients.
-* Fields for what a portfolio page usually shows: label, lead, platforms, version and release date, license, languages, website and repository, download and trial links, call-to-action buttons, official links, related projects and articles. Solutions also have the client, what was done, and a quote.
+* Fields for what a portfolio page usually shows: label, lead, platforms, version and release date, license, languages, website and repository, trial version, link buttons in the order you choose (download, store pages, documentation…), an optional "Fork me on GitHub" ribbon, related projects and articles. Solutions also have the client, what was done, and a quote.
 * Clients with logo, website, sector and description, reused across solutions. They have no public pages.
 * Status (active or legacy), featured projects and manual order.
 * Every field is available in the block editor, in the classic editor (Classic Editor plugin) and in the REST API.
@@ -26,7 +26,7 @@ Projectarium stores your portfolio and leaves the presentation to your theme. It
 
 Projectarium never decides how your portfolio looks. Pick the way that suits you, or mix them:
 
-* **Blocks, no code.** Build project pages and lists with any block. Paragraphs, headings, buttons and images can show a project field (block bindings), and you can edit simple fields right in the block. The **Projects (Query Loop)** block filters by kind, status and featured projects. **Project Links** and **Project List** show buttons and list fields. Three patterns get you started.
+* **Blocks, no code.** Build project pages and lists with any block. Paragraphs, headings, buttons and images can show a project field (block bindings), and you can edit simple fields right in the block. The **Projects (Query Loop)** block filters by kind, status and featured projects. **Project Links** and **Project List** show the link buttons and list fields. Three patterns get you started.
 * **Templates.** The HTML of the details box and of the blocks comes from small templates. Copy one to a `projectarium` folder in your theme and change it. The settings page tells you when a copy is older than the plugin's.
 * **PHP API.** A theme declares `add_theme_support( 'projectarium' )` and reads ready-made data, such as `projectarium_get_projects()` and `projectarium_get_project()`. The plugin then prints nothing on the front end.
 
@@ -92,12 +92,21 @@ By default, projects, terms and fields stay in the database: they are your conte
 == Screenshots ==
 
 1. The Projects list, with kind, featured, status and year columns, and a filter by kind.
-2. The project fields in the block editor.
+2. The project fields in the block editor: the Projectarium sidebar.
 3. Projectarium > Settings: index page, URL bases and the migration from Jetpack.
 4. The details box on a project page, with a theme that does not support Projectarium.
 5. The Projects block on the portfolio index page, with the same theme.
 
 == Changelog ==
+
+= 1.3.0 =
+* Link buttons: the main button, the second button and the official links are now one list of buttons, as many as you need, in the order you choose (move up, move down). The first one is the main button. Each has a label, an address, an optional type and "Open in a new tab".
+* The projects made before are converted by themselves after the update: their buttons first, then their official links (in a new tab when they lead to another site). A project with official links and no buttons of its own gets the buttons a theme usually showed before them (source code, website), so its page does not change. `wp projectarium migrate-link-buttons` shows what changes (`--dry-run`) and can put the lists back (`--revert`).
+* "Fork me on GitHub" ribbon: a project with a repository on github.com can show the classic ribbon in the top right corner of its page. Themes with portfolio support print it with `projectarium_github_ribbon()`; it has its own template.
+* Project Links block: shows all buttons, the link buttons only or the trial version only. Blocks saved with the old choices keep working. The project facts pattern no longer repeats the buttons of the project header.
+* For themes: the normalized project has `buttons` and `github_ribbon`; `cta` now holds every link button and `links` is empty.
+* Block editor: the project fields have a sidebar of their own, Projectarium (its icon in the toolbar, also in the Options menu), with one collapsible section per group; the document settings keep a short summary (kind, status, link buttons) with a button that opens it. Link buttons are compact cards with their number, text and address, opened with a click, and icons to move or remove them; the image treatment options are on two columns; the date fields explain the accepted forms only when a date is not valid.
+* Tested up to WordPress 7.2.
 
 = 1.2.0 =
 * Classic editor support: with the Classic Editor plugin, the project fields are in meta boxes with the same groups and controls as the block editor panels, saved with the same checks. Only the fields changed in the form are saved, so a value saved meanwhile in another tab is kept. Addresses already saved as relative links (/guide/) no longer block the form. The block editor keeps its panels and does not show the boxes twice.

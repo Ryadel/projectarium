@@ -109,6 +109,7 @@ final class Meta_Boxes {
 			$shown  = Fields::applies_to( $field, $kind ) && self::show_if_on( $post->ID, $ui );
 			$attrs  = ' data-field="' . esc_attr( $name ) . '" data-kind="' . esc_attr( $field['kind'] ) . '"';
 			$attrs .= isset( $ui['show_if'] ) ? ' data-show-if="' . esc_attr( implode( ':', $ui['show_if'] ) ) . '"' : '';
+			$attrs .= isset( $ui['requires'] ) ? ' data-requires="' . esc_attr( implode( ':', $ui['requires'] ) ) . '"' : '';
 			$attrs .= $shown ? '' : ' hidden';
 			echo '<div class="projectarium-field projectarium-control-' . esc_attr( $ui['control'] ) . '"' . $attrs . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 			echo '<input type="hidden" name="' . esc_attr( self::OPENED . '[' . $name . ']' ) . '" value="' . esc_attr( self::fingerprint( $value ) ) . '">';
@@ -126,6 +127,22 @@ final class Meta_Boxes {
 	 */
 	public static function fingerprint( $value ) {
 		return md5( (string) wp_json_encode( $value ) );
+	}
+
+	/**
+	 * Whether the condition of the `requires` of a control holds (array( field, 'github' ): that field holds a
+	 * github.com address).
+	 *
+	 * @param int   $post_id Project ID.
+	 * @param array $ui      Control.
+	 * @return bool
+	 */
+	private static function requires_on( $post_id, array $ui ) {
+		if ( empty( $ui['requires'] ) ) {
+			return true;
+		}
+		$value = Fields::get( $post_id, $ui['requires'][0] );
+		return 'github' === $ui['requires'][1] ? Fields::is_github_url( (string) $value ) : ! empty( $value );
 	}
 
 	/**
@@ -233,8 +250,9 @@ final class Meta_Boxes {
 				echo '</select>';
 				break;
 			case 'toggle':
+				$enabled = self::requires_on( $post->ID, $ui );
 				echo '<input type="hidden" name="' . esc_attr( $input ) . '" value="0">';
-				echo '<label class="projectarium-choice"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $input ) . '" value="1"' . checked( (bool) $value, true, false ) . $desc . '> ' . esc_html( $ui['label'] ) . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+				echo '<label class="projectarium-choice"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $input ) . '" value="1"' . checked( $enabled && (bool) $value, true, false ) . disabled( $enabled, false, false ) . $desc . '> ' . esc_html( $ui['label'] ) . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 				break;
 			case 'switch':
 				echo '<input type="hidden" name="' . esc_attr( $input ) . '" value="">';
@@ -286,7 +304,7 @@ final class Meta_Boxes {
 				echo '<script type="text/html" class="projectarium-row-template">';
 				self::row( $id, $name, $field, '__INDEX__', array() );
 				echo '</script>';
-				echo '<button type="button" class="button projectarium-row-add">' . esc_html__( 'Add link', 'projectarium' ) . '</button>';
+				echo '<button type="button" class="button projectarium-row-add">' . esc_html__( 'Add link button', 'projectarium' ) . '</button>';
 				break;
 			case 'posts':
 				$ids  = array_map( 'absint', (array) $value );
@@ -357,8 +375,11 @@ final class Meta_Boxes {
 		foreach ( $field['properties'] as $property => $kind ) {
 			self::property( $id . '-' . $index . '-' . $property, self::input( $name, array( $index, $property ) ), $kind, $field['ui']['properties'][ $property ] ?? $property, $entry[ $property ] ?? '', $field['ui']['property_help'][ $property ] ?? '' );
 		}
-		echo '<button type="button" class="button-link button-link-delete projectarium-row-remove">' . esc_html__( 'Remove link', 'projectarium' ) . '</button>';
-		echo '</fieldset>';
+		echo '<p class="projectarium-row-actions">';
+		echo '<button type="button" class="button-link projectarium-row-up">' . esc_html__( 'Move up', 'projectarium' ) . '</button> ';
+		echo '<button type="button" class="button-link projectarium-row-down">' . esc_html__( 'Move down', 'projectarium' ) . '</button> ';
+		echo '<button type="button" class="button-link button-link-delete projectarium-row-remove">' . esc_html__( 'Remove', 'projectarium' ) . '</button>';
+		echo '</p></fieldset>';
 	}
 
 	/**

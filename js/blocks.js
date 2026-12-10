@@ -184,14 +184,14 @@
 	} );
 
 	wp.blocks.registerBlockType( 'projectarium/project-links', {
-		edit: projectBlock( 'projectarium/project-links', __( 'Project Links', 'projectarium' ), __( 'This project has no buttons or links yet.', 'projectarium' ), function ( a, set ) {
+		edit: projectBlock( 'projectarium/project-links', __( 'Project Links', 'projectarium' ), __( 'This project has no link buttons yet.', 'projectarium' ), function ( a, set ) {
 			return el( c.SelectControl, {
 				label: __( 'Show', 'projectarium' ),
-				value: a.show,
+				value: { actions: 'all', links: 'buttons' }[ a.show ] || a.show,
 				options: [
-					{ label: __( 'Buttons and links', 'projectarium' ), value: 'all' },
-					{ label: __( 'Buttons only', 'projectarium' ), value: 'actions' },
-					{ label: __( 'Official links only', 'projectarium' ), value: 'links' },
+					{ label: __( 'Link buttons and trial', 'projectarium' ), value: 'all' },
+					{ label: __( 'Link buttons only', 'projectarium' ), value: 'buttons' },
+					{ label: __( 'Trial only', 'projectarium' ), value: 'trial' },
 				],
 				onChange: function ( value ) {
 					set( { show: value } );

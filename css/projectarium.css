@@ -104,3 +104,49 @@
 .projectarium-details__quote {
 	margin: 1rem 0 0;
 }
+
+/* "Fork me on GitHub" ribbon (template github-ribbon), printed at the top of the page: top right corner. Only the red
+   band takes clicks. */
+.projectarium-github-ribbon {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 9999;
+	margin: 0;
+	line-height: 0;
+	pointer-events: none;
+}
+
+.projectarium-github-ribbon a {
+	display: block;
+	pointer-events: auto;
+	clip-path: polygon(10% 0, 41.6% 0, 100% 58.4%, 100% 89.9%);
+}
+
+.projectarium-github-ribbon img {
+	display: block;
+	width: 149px;
+	height: 149px;
+	max-width: none;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.admin-bar .projectarium-github-ribbon {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	.admin-bar .projectarium-github-ribbon {
+		top: 46px;
+	}
+}
+
+@media (max-width: 600px) {
+	.projectarium-github-ribbon img {
+		width: 100px;
+		height: 100px;
+	}
+}

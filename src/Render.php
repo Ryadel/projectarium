@@ -143,14 +143,11 @@ final class Render {
 	 */
 	public static function details_args( array $item ) {
 		$links = array();
-		foreach ( $item['cta'] as $link ) {
-			$links[] = self::link( $link, 'cta' );
+		foreach ( $item['buttons'] as $link ) {
+			$links[] = self::link( $link, 'button' );
 		}
 		if ( $item['trial'] ) {
 			$links[] = self::link( array_merge( $item['trial'], array( 'new_tab' => false ) ), 'trial' );
-		}
-		foreach ( $item['links'] as $link ) {
-			$links[] = self::link( $link, 'link' );
 		}
 		$quote = null;
 		if ( $item['quote'] ) {
@@ -171,7 +168,7 @@ final class Render {
 	 * A button or link of a project, with the host as label when it has none.
 	 *
 	 * @param array  $link { label, url, new_tab? }.
-	 * @param string $kind cta, trial or link.
+	 * @param string $kind button (a link button) or trial.
 	 * @return array { label, url, new_tab, kind }.
 	 */
 	public static function link( array $link, $kind ) {
@@ -227,16 +224,33 @@ final class Render {
 	}
 
 	/**
-	 * Buttons and links of a project (template "links").
+	 * What a Project Links block shows, from its `show` attribute; the values before 1.3.0 are mapped: `actions`
+	 * (buttons and trial) is `all`, `links` (official links, now link buttons) is `buttons`.
+	 *
+	 * @param mixed $show Attribute value.
+	 * @return string all, buttons or trial.
+	 */
+	public static function links_show( $show ) {
+		$legacy = array(
+			'actions' => 'all',
+			'links'   => 'buttons',
+		);
+		$show   = is_string( $show ) && isset( $legacy[ $show ] ) ? $legacy[ $show ] : $show;
+		return in_array( $show, array( 'buttons', 'trial' ), true ) ? $show : 'all';
+	}
+
+	/**
+	 * Buttons of a project (template "links"): the link buttons, then the trial version.
 	 *
 	 * @param array  $item Normalized item.
-	 * @param string $show all, actions (buttons and trial) or links (official links).
+	 * @param string $show all, buttons (link buttons only) or trial (trial version only); see links_show().
 	 * @return string HTML, '' when there is nothing to show.
 	 */
 	public static function links( array $item, $show = 'all' ) {
+		$show  = self::links_show( $show );
 		$links = array();
 		foreach ( self::details_args( $item )['links'] as $link ) {
-			if ( 'all' === $show || ( 'links' === $show ) === ( 'link' === $link['kind'] ) ) {
+			if ( 'all' === $show || ( 'buttons' === $show ) === ( 'button' === $link['kind'] ) ) {
 				$links[] = $link;
 			}
 		}
@@ -249,6 +263,27 @@ final class Render {
 				'item'  => $item,
 				'links' => $links,
 				'show'  => $show,
+			)
+		);
+	}
+
+	/**
+	 * The "Fork me on GitHub" ribbon of a project (template "github-ribbon"), when its ribbon is on and its repository
+	 * is on github.com.
+	 *
+	 * @param array $item Normalized item.
+	 * @return string HTML, '' when the project has no ribbon.
+	 */
+	public static function github_ribbon( array $item ) {
+		if ( '' === $item['github_ribbon'] ) {
+			return '';
+		}
+		return Templates::render(
+			'github-ribbon',
+			array(
+				'item'  => $item,
+				'url'   => $item['github_ribbon'],
+				'image' => Plugin::url( 'images/fork-me-on-github.svg' ),
 			)
 		);
 	}

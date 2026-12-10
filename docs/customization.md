@@ -19,8 +19,8 @@ inside a Query Loop of projects, each item shows its own.
 
 The fields are `text` (card text), `lead`, `tag` (label), `kind`, `status`, `type`, `technologies`, `platforms`, `year`,
 `first_release`, `version`, `version_date`, `version_url`, `usage`, `license`, `languages`, `url` (project link),
-`website_url`, `repository_url`, `client`, `client_url`, `client_sector`, `cta_label`, `cta_url`, `cta2_label`,
-`cta2_url`, `trial_label`, `trial_url`, `quote_text`, `quote_author`, `quote_role`, `image_wide_id`, `image_wide_url` and
+`website_url`, `repository_url`, `client`, `client_url`, `client_sector`, `cta_label`, `cta_url` (first link button),
+`cta2_label`, `cta2_url` (second link button), `trial_label`, `trial_url`, `quote_text`, `quote_author`, `quote_role`, `image_wide_id`, `image_wide_url` and
 `image_wide_alt`. Values are in the language of the project.
 
 Simple text fields (lead, card text, label, version, license, URLs…) can be edited right in the block while you edit
@@ -44,8 +44,9 @@ custom solutions), status (active or past) and featured projects only. They also
 
 Some fields are lists, so they do not fit a single paragraph or button:
 
-- **Project Links**: the buttons (download, call to action, trial) and the official links of a project, with the
-  classes of the Buttons block, so they look like the theme's buttons. Show all, buttons only or links only.
+- **Project Links**: the link buttons of a project, in their order, then its trial version, with the classes of the
+  Buttons block, so they look like the theme's buttons: the first is filled, the others are outlined. Show all, the
+  link buttons only or the trial version only.
 - **Project List**: platforms, technologies, project types, clients or what was done, as a list or on one line.
 
 Both use the project of the page or of the Query Loop item, or a project you choose. They print nothing when the
@@ -54,7 +55,7 @@ field is empty. Technologies, types and clients are taxonomies, so the standard 
 ### Patterns
 
 The **Portfolio** category of the pattern inserter has a grid of projects, a project header (label, title, lead,
-buttons) and project facts (version, license, platforms, technologies, links). They are a starting point: change,
+buttons) and project facts (version, license, platforms, technologies). They are a starting point: change,
 move or remove any block.
 
 ### The details box
@@ -67,6 +68,14 @@ block). The `projectarium_details_box` filter decides in the other cases:
 add_filter( 'projectarium_details_box', '__return_false' );
 ```
 
+### The "Fork me on GitHub" ribbon
+
+A project whose repository is on github.com can show the classic ribbon: turn on **Show the "Fork me on GitHub"
+ribbon** in the Links and buttons group. Themes without portfolio support get it at the top of the page, in the top
+right corner (filter `projectarium_github_ribbon` to leave it out). Themes with portfolio support print it where they
+want with `projectarium_github_ribbon()`, and style the class `github-fork-img`, the one of the classic ribbon
+snippets.
+
 ## Templates
 
 The details box and the plugin blocks print their HTML through small templates in the plugin's `templates/` folder:
@@ -78,6 +87,7 @@ The details box and the plugin blocks print their HTML through small templates i
 | `card.php` | one project in that list |
 | `links.php` | the Project Links block |
 | `list.php` | the Project List block |
+| `github-ribbon.php` | the "Fork me on GitHub" ribbon of a project |
 
 To change one, copy it to a `projectarium` folder in your theme (child theme first, then parent theme) and edit the
 copy:

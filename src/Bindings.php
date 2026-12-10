@@ -74,10 +74,10 @@ final class Bindings {
 			'client'         => array( __( 'Client', 'projectarium' ), 'string', '' ),
 			'client_url'     => array( __( 'Client website', 'projectarium' ), 'string', '' ),
 			'client_sector'  => array( __( 'Client sector', 'projectarium' ), 'string', '' ),
-			'cta_label'      => array( __( 'Main button: text', 'projectarium' ), 'string', '' ),
-			'cta_url'        => array( __( 'Main button: link', 'projectarium' ), 'string', '' ),
-			'cta2_label'     => array( __( 'Second button: text', 'projectarium' ), 'string', '' ),
-			'cta2_url'       => array( __( 'Second button: link', 'projectarium' ), 'string', '' ),
+			'cta_label'      => array( __( 'First link button: text', 'projectarium' ), 'string', '' ),
+			'cta_url'        => array( __( 'First link button: link', 'projectarium' ), 'string', '' ),
+			'cta2_label'     => array( __( 'Second link button: text', 'projectarium' ), 'string', '' ),
+			'cta2_url'       => array( __( 'Second link button: link', 'projectarium' ), 'string', '' ),
 			'trial_label'    => array( __( 'Trial: text', 'projectarium' ), 'string', '' ),
 			'trial_url'      => array( __( 'Trial: link', 'projectarium' ), 'string', '' ),
 			'quote_text'     => array( __( 'Quote', 'projectarium' ), 'string', '' ),
@@ -108,7 +108,7 @@ final class Bindings {
 		$names = static function ( array $terms ) {
 			return implode( ', ', wp_list_pluck( $terms, 'name' ) );
 		};
-		$cta   = array_values( $item['cta'] );
+		$cta   = array_values( $item['buttons'] );
 		$quote = $item['quote'] ? $item['quote'] : array(
 			'text'   => '',
 			'author' => '',
@@ -138,9 +138,9 @@ final class Bindings {
 			'client'         => $names( $item['clients'] ),
 			'client_url'     => $item['client'] ? $item['client']['url'] : '',
 			'client_sector'  => $item['client'] ? $item['client']['sector'] : '',
-			'cta_label'      => isset( $cta[0] ) ? Render::link( $cta[0], 'cta' )['label'] : '',
+			'cta_label'      => isset( $cta[0] ) ? $cta[0]['label'] : '',
 			'cta_url'        => isset( $cta[0] ) ? $cta[0]['url'] : '',
-			'cta2_label'     => isset( $cta[1] ) ? Render::link( $cta[1], 'cta' )['label'] : '',
+			'cta2_label'     => isset( $cta[1] ) ? $cta[1]['label'] : '',
 			'cta2_url'       => isset( $cta[1] ) ? $cta[1]['url'] : '',
 			'trial_label'    => $item['trial'] ? Render::link( $item['trial'], 'trial' )['label'] : '',
 			'trial_url'      => $item['trial'] ? $item['trial']['url'] : '',

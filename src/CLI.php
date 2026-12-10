@@ -8,6 +8,7 @@
 namespace Ryadel\Projectarium;
 
 use Ryadel\Projectarium\Migration\Jetpack;
+use Ryadel\Projectarium\Migration\Link_Buttons;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -86,6 +87,43 @@ final class CLI {
 	}
 
 	/**
+	 * Merges the buttons of the projects made before 1.3.0 (main button, second button) and their official links into
+	 * the link buttons, or puts the lists back. It runs by itself once after the update: use it to check, to revert, or
+	 * to run it again after a revert.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Only report what would change.
+	 *
+	 * [--revert]
+	 * : Put back the lists the projects had before the migration.
+	 *
+	 * [--yes]
+	 * : Do not ask for confirmation.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp projectarium migrate-link-buttons --dry-run
+	 *     wp projectarium migrate-link-buttons
+	 *     wp projectarium migrate-link-buttons --revert
+	 *
+	 * @subcommand migrate-link-buttons
+	 *
+	 * @param array $args       Positional arguments.
+	 * @param array $assoc_args Options.
+	 * @return void
+	 */
+	public function migrate_link_buttons( $args, $assoc_args ) {
+		$dry_run = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		$revert  = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'revert', false );
+		if ( ! $dry_run ) {
+			\WP_CLI::confirm( $revert ? 'Put back the lists of the projects?' : 'Merge the buttons and official links into the link buttons? A database backup is recommended.', $assoc_args );
+		}
+		$this->report( $revert ? Link_Buttons::revert( $dry_run ) : Link_Buttons::migrate( $dry_run ) );
+	}
+
+	/**
 	 * Shows the portfolio settings and the state of the Jetpack migration.
 	 *
 	 * ## EXAMPLES
@@ -103,6 +141,8 @@ final class CLI {
 		\WP_CLI::line( sprintf( 'URL bases: %s, %s, %s', $settings['base'], $settings['type_base'], $settings['tag_base'] ) );
 		\WP_CLI::line( sprintf( 'Jetpack Portfolio entries: %d', $status['total'] ) );
 		\WP_CLI::line( sprintf( 'Jetpack migration: %s', $status['migrated'] ? gmdate( 'Y-m-d H:i', (int) $status['migrated']['time'] ) . ' UTC, ' . count( $status['migrated']['posts'] ) . ' entries' : 'not done' ) );
+		$links = Link_Buttons::status();
+		\WP_CLI::line( sprintf( 'Link buttons migration: %d project(s) done, %d pending, %d changed%s', count( $links['done'] ), count( $links['pending'] ), $links['record'] ? count( $links['record']['posts'] ) : 0, $links['record'] && ! empty( $links['record']['reverted'] ) ? ', reverted ' . gmdate( 'Y-m-d H:i', (int) $links['record']['reverted'] ) . ' UTC' : '' ) );
 	}
 
 	/**

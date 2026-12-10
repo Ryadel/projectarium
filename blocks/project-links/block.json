@@ -5,12 +5,12 @@
 	"title": "Project Links",
 	"category": "widgets",
 	"icon": "button",
-	"description": "The buttons and links of a portfolio project: download, trial, official links.",
+	"description": "The link buttons of a portfolio project, then its trial version.",
 	"keywords": [ "portfolio", "project", "buttons" ],
 	"textdomain": "projectarium",
 	"attributes": {
 		"projectId": { "type": "integer", "default": 0 },
-		"show": { "type": "string", "enum": [ "all", "actions", "links" ], "default": "all" }
+		"show": { "type": "string", "enum": [ "all", "buttons", "trial", "actions", "links" ], "default": "all" }
 	},
 	"usesContext": [ "postId", "postType" ],
 	"supports": { "html": false, "align": true, "spacing": { "margin": true } },
