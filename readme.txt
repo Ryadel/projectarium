@@ -4,7 +4,7 @@ Tags: portfolio, projects, case studies, products, jetpack
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,14 @@ By default, projects, terms and fields stay in the database: they are your conte
 5. The Projects block on the portfolio index page, with the same theme.
 
 == Changelog ==
+
+= 1.3.1 =
+* Link buttons conversion: every write is read back. A project is changed only once the record of the conversion holds its lists, and marked as converted only once its new list is written. A project that could not be written stays to do: the command reports it, and the conversion runs again by itself ten minutes later. A conversion cut short also resumes on a later request.
+* Only projects already in the new form are left out of a conversion: the ones created with 1.3 or later (also after a revert) and the ones whose list of link buttons was changed. Saving a project without touching its list no longer marks it as converted.
+* `wp projectarium migrate-link-buttons --revert` puts back only the lists that are still as the conversion wrote them, comparing the lists themselves (after a 1.3.0 conversion, the list written is worked out again from the list before and the old buttons): a list changed after it stays as it is. A list that could not be put back keeps its project marked and in the record, so the revert can be run again; a list emptied on purpose after the conversion is not taken for one already put back.
+* One conversion or revert at a time, the automatic one and `wp projectarium migrate-link-buttons` alike: while another one runs, the command changes nothing and says so. Each project is written in one database transaction that first checks the turn: a run that stays still for more than ten minutes can lose its turn, and then writes nothing more; a run stopped halfway through a project leaves that project as it was. A project whose write lost the database connection (WordPress reconnects, but the write is gone) is written again, up to three times; then it is reported as not done, and stays to do or in the record of the revert.
+* Once a revert has started, even one cut short, the conversion no longer runs by itself: only `wp projectarium migrate-link-buttons` converts again. An automatic run that was waiting while a revert finished changes nothing.
+* Project Links blocks made before 1.3 (the 1.2 "Project page" pattern has two: buttons in the heading, official links among the details) no longer show the same buttons twice: the first one shows the link buttons, the other one the trial version only, or nothing.
 
 = 1.3.0 =
 * Link buttons: the main button, the second button and the official links are now one list of buttons, as many as you need, in the order you choose (move up, move down). The first one is the main button. Each has a label, an address, an optional type and "Open in a new tab".

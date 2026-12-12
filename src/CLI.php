@@ -156,7 +156,7 @@ final class CLI {
 			\WP_CLI::line( $message );
 		}
 		if ( ! $result['ok'] ) {
-			\WP_CLI::error( 'Nothing was changed.' );
+			\WP_CLI::error( isset( $result['error'] ) ? $result['error'] : 'Nothing was changed.' );
 		}
 		\WP_CLI::success( $result['dry_run'] ? 'Dry run complete.' : 'Done.' );
 	}

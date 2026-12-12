@@ -224,18 +224,40 @@ final class Render {
 	}
 
 	/**
-	 * What a Project Links block shows, from its `show` attribute; the values before 1.3.0 are mapped: `actions`
-	 * (buttons and trial) is `all`, `links` (official links, now link buttons) is `buttons`.
+	 * Which legacy Project Links block (`actions` or `links`) shows the link buttons of a project, by project ID: the
+	 * first one rendered in the request.
 	 *
-	 * @param mixed $show Attribute value.
-	 * @return string all, buttons or trial.
+	 * @var array<int,string>
 	 */
-	public static function links_show( $show ) {
+	private static $legacy_owner = array();
+
+	/**
+	 * What a Project Links block shows, from its `show` attribute; the values before 1.3.0 are mapped: `actions`
+	 * (buttons and trial) is `all`, `links` (official links, now link buttons) is `buttons`. A page made with 1.2 often
+	 * has both (the 1.2 "Project page" pattern: `actions` in the heading, `links` among the details), and both would
+	 * now show the same buttons: with the project ID, the first legacy block rendered for that project shows them, a
+	 * legacy block of the other kind shows what is left (`actions`: the trial version; `links`: nothing).
+	 *
+	 * @param mixed $show    Attribute value.
+	 * @param int   $project Project ID, for the legacy values (0: no check).
+	 * @return string all, buttons, trial or none.
+	 */
+	public static function links_show( $show, $project = 0 ) {
 		$legacy = array(
 			'actions' => 'all',
 			'links'   => 'buttons',
 		);
-		$show   = is_string( $show ) && isset( $legacy[ $show ] ) ? $legacy[ $show ] : $show;
+		if ( is_string( $show ) && isset( $legacy[ $show ] ) ) {
+			$project = (int) $project;
+			if ( $project ) {
+				if ( ! isset( self::$legacy_owner[ $project ] ) ) {
+					self::$legacy_owner[ $project ] = $show;
+				} elseif ( self::$legacy_owner[ $project ] !== $show ) {
+					return 'actions' === $show ? 'trial' : 'none';
+				}
+			}
+			return $legacy[ $show ];
+		}
 		return in_array( $show, array( 'buttons', 'trial' ), true ) ? $show : 'all';
 	}
 
@@ -243,10 +265,13 @@ final class Render {
 	 * Buttons of a project (template "links"): the link buttons, then the trial version.
 	 *
 	 * @param array  $item Normalized item.
-	 * @param string $show all, buttons (link buttons only) or trial (trial version only); see links_show().
+	 * @param string $show all, buttons (link buttons only), trial (trial version only) or none; see links_show().
 	 * @return string HTML, '' when there is nothing to show.
 	 */
 	public static function links( array $item, $show = 'all' ) {
+		if ( 'none' === $show ) {
+			return '';
+		}
 		$show  = self::links_show( $show );
 		$links = array();
 		foreach ( self::details_args( $item )['links'] as $link ) {

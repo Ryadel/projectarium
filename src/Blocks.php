@@ -144,7 +144,7 @@ final class Blocks {
 		if ( ! $item ) {
 			return '';
 		}
-		return self::wrap( Render::links( $item, Render::links_show( $attributes['show'] ?? 'all' ) ) );
+		return self::wrap( Render::links( $item, Render::links_show( $attributes['show'] ?? 'all', $item['id'] ) ) );
 	}
 
 	/**

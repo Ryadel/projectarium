@@ -3,7 +3,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Projectarium 1.3.0\n"
+"Project-Id-Version: Projectarium 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Ryadel/projectarium/issues\n"
 "Last-Translator: Ryadel\n"
 "Language-Team: Italiano\n"
@@ -12,8 +12,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T02:00:45+00:00\n"
-"PO-Revision-Date: 2026-12-10T02:00:45+00:00
+"POT-Creation-Date: 2026-12-11T22:29:08+00:00\n"
+"PO-Revision-Date: 2026-12-11T22:29:08+00:00
 "
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: projectarium\n"
@@ -351,7 +351,7 @@ msgstr "Mostrato nella fascia dei clienti dell'indice."
 
 #: src/Admin/Terms.php:81
 #: src/Fields.php:427
-#: src/Migration/Link_Buttons.php:275
+#: src/Migration/Link_Buttons.php:652
 #: src/Render.php:112
 msgid "Website"
 msgstr "Sito web"
@@ -393,7 +393,7 @@ msgstr "Tipo di progetto"
 #: src/Patterns.php:109
 #: src/Render.php:68
 #: src/Render.php:86
-#: src/Render.php:299
+#: src/Render.php:324
 #: js/blocks.js:216
 msgid "Technologies"
 msgstr "Tecnologie"
@@ -403,7 +403,7 @@ msgstr "Tecnologie"
 #: src/Patterns.php:107
 #: src/Render.php:64
 #: src/Render.php:82
-#: src/Render.php:298
+#: src/Render.php:323
 #: js/blocks.js:215
 msgid "Platforms"
 msgstr "Piattaforme"
@@ -956,7 +956,7 @@ msgstr "Per esempio \"Interfaccia grafica e riga di comando\"."
 
 #: src/Fields.php:410
 #: src/Render.php:72
-#: src/Render.php:302
+#: src/Render.php:327
 #: js/blocks.js:219
 msgid "What we did"
 msgstr "Attività svolte"
@@ -1134,12 +1134,12 @@ msgid "The Yoast SEO settings could not be restored."
 msgstr "Non è stato possibile ripristinare le impostazioni di Yoast SEO."
 
 #. translators: %s: project name.
-#: src/Migration/Link_Buttons.php:272
+#: src/Migration/Link_Buttons.php:649
 #, php-format
 msgid "%s website"
 msgstr "Sito di %s"
 
-#: src/Migration/Link_Buttons.php:274
+#: src/Migration/Link_Buttons.php:651
 #: src/Render.php:117
 msgid "Source code"
 msgstr "Codice sorgente"
@@ -1178,12 +1178,12 @@ msgstr "Versione, licenza, piattaforme e tecnologie del progetto."
 msgid "Portfolio"
 msgstr "Portfolio"
 
-#: src/Render.php:300
+#: src/Render.php:325
 #: js/blocks.js:217
 msgid "Project types"
 msgstr "Tipi di progetto"
 
-#: src/Render.php:301
+#: src/Render.php:326
 #: js/blocks.js:218
 msgid "Clients"
 msgstr "Clienti"
