@@ -10,7 +10,8 @@ namespace Ryadel\Projectarium;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Two dynamic blocks for themes without portfolio support: a list of projects and the details box of a project.
+ * Dynamic blocks: for themes without portfolio support a list of projects and the details, link buttons and list
+ * fields of a project; for every theme the logo wall (Logo_Wall).
  */
 final class Blocks {
 
@@ -35,7 +36,7 @@ final class Blocks {
 		wp_register_script(
 			self::SCRIPT,
 			Plugin::url( 'js/blocks.js' ),
-			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n', 'wp-data', 'wp-core-data' ),
+			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n', 'wp-data', 'wp-core-data', 'wp-api-fetch' ),
 			Plugin::asset_version( 'js/blocks.js' ),
 			true
 		);
@@ -46,6 +47,7 @@ final class Blocks {
 		register_block_type( $dir . 'project-details', array( 'render_callback' => array( __CLASS__, 'render_details' ) ) );
 		register_block_type( $dir . 'project-links', array( 'render_callback' => array( __CLASS__, 'render_links' ) ) );
 		register_block_type( $dir . 'project-list', array( 'render_callback' => array( __CLASS__, 'render_list' ) ) );
+		register_block_type( $dir . 'logo-wall', array( 'render_callback' => array( Logo_Wall::class, 'render_block' ) ) );
 	}
 
 	/**

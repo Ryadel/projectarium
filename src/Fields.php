@@ -123,6 +123,18 @@ final class Fields {
 				'kind' => 'any',
 				'ids'  => 'post',
 			),
+			'logo'           => array(
+				'type' => 'integer',
+				'lang' => 'common',
+				'kind' => 'any',
+				'ids'  => 'post',
+			),
+			'logo_wall'      => array(
+				'type'    => 'boolean',
+				'lang'    => 'common',
+				'kind'    => 'any',
+				'default' => true,
+			),
 			'platforms'      => array(
 				'type' => 'array',
 				'lang' => 'common',
@@ -367,6 +379,18 @@ final class Fields {
 				'label'   => __( 'Wide image', 'projectarium' ),
 				'help'    => __( 'Optional wide logo, for narrow screens and related projects.', 'projectarium' ),
 			),
+			'logo'           => array(
+				'group'   => 'card',
+				'control' => 'image',
+				'label'   => __( 'Logo', 'projectarium' ),
+				'help'    => __( 'The logo of the project, ideally on a transparent background: shown in the logo walls.', 'projectarium' ),
+			),
+			'logo_wall'      => array(
+				'group'   => 'card',
+				'control' => 'toggle',
+				'label'   => __( 'Show in logo walls', 'projectarium' ),
+				'help'    => __( 'Off: the project never appears in a logo wall, for example for a confidential client.', 'projectarium' ),
+			),
 			// ---- Project details.
 			'platforms'      => array(
 				'group'   => 'details',
@@ -473,7 +497,7 @@ final class Fields {
 				'control'   => 'posts',
 				'post_type' => Content::POST_TYPE,
 				'label'     => __( 'Related projects', 'projectarium' ),
-				'help'      => __( 'Empty: projects of the same kind sharing a type, then the other open source ones.', 'projectarium' ),
+				'help'      => __( 'Shown first, in this order. The places left go to the projects of the same kind with most in common.', 'projectarium' ),
 			),
 			'related_posts'  => array(
 				'group'     => 'related',
@@ -600,19 +624,24 @@ final class Fields {
 				),
 			),
 			Content::CLIENT => array(
-				'logo'   => array(
+				'logo'      => array(
 					'type' => 'integer',
 					'lang' => 'common',
 					'ids'  => 'post',
 				),
-				'url'    => array(
+				'url'       => array(
 					'type'   => 'string',
 					'format' => 'url',
 					'lang'   => 'common',
 				),
-				'sector' => array(
+				'sector'    => array(
 					'type' => 'string',
 					'lang' => 'language',
+				),
+				'logo_wall' => array(
+					'type'    => 'boolean',
+					'lang'    => 'common',
+					'default' => true,
 				),
 			),
 		);

@@ -3,7 +3,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Projectarium 1.3.1\n"
+"Project-Id-Version: Projectarium 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Ryadel/projectarium/issues\n"
 "Last-Translator: Ryadel\n"
 "Language-Team: Italiano\n"
@@ -12,8 +12,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T22:29:08+00:00\n"
-"PO-Revision-Date: 2026-12-11T22:29:08+00:00
+"POT-Creation-Date: 2026-12-14T06:53:48+00:00\n"
+"PO-Revision-Date: 2026-12-14T06:53:48+00:00
 "
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: projectarium\n"
@@ -70,7 +70,7 @@ msgstr "Soluzione personalizzata"
 
 #: src/Admin/List_Table.php:58
 #: src/Bindings.php:58
-#: src/Fields.php:277
+#: src/Fields.php:289
 #: js/bindings.js:221
 #: js/blocks.js:53
 msgid "Kind"
@@ -78,15 +78,16 @@ msgstr "Tipo di voce"
 
 #: src/Admin/List_Table.php:59
 #: src/Admin/List_Table.php:83
-#: src/Fields.php:307
+#: src/Fields.php:319
 msgid "Featured"
 msgstr "In evidenza"
 
 #: src/Admin/List_Table.php:60
 #: src/Bindings.php:59
-#: src/Fields.php:286
+#: src/Fields.php:298
 #: js/bindings.js:232
 #: js/blocks.js:64
+#: js/blocks.js:383
 msgid "Status"
 msgstr "Stato"
 
@@ -102,9 +103,10 @@ msgstr "Storico"
 
 #: src/Admin/List_Table.php:87
 #: src/Bindings.php:123
-#: src/Fields.php:288
+#: src/Fields.php:300
 #: js/bindings.js:235
 #: js/blocks.js:67
+#: js/blocks.js:387
 msgid "Active"
 msgstr "Attivo"
 
@@ -149,7 +151,7 @@ msgstr "Aggiungi un pulsante link"
 #: src/Admin/Meta_Boxes.php:320
 #: src/Admin/Meta_Boxes.php:381
 #: src/Admin/Meta_Boxes.php:412
-#: src/Admin/Terms.php:108
+#: src/Admin/Terms.php:112
 #: js/editor.js:311
 msgid "Remove"
 msgstr "Rimuovi"
@@ -291,6 +293,7 @@ msgstr "Le voci diventano progetti sul posto: stessi ID, stessi URL, stesse trad
 #: src/Admin/Settings_Page.php:277
 #: js/bindings.js:226
 #: js/blocks.js:58
+#: js/blocks.js:372
 msgid "Custom solutions"
 msgstr "Soluzioni personalizzate"
 
@@ -332,7 +335,8 @@ msgid "Shown on the page of a project of this type, e.g. \"Desktop application\"
 msgstr "Mostrata nella pagina di un progetto di questo tipo, per esempio \"Applicazione desktop\" per \"Desktop\". Vuota: il nome."
 
 #: src/Admin/Terms.php:70
-#: src/Admin/Terms.php:228
+#: src/Admin/Terms.php:237
+#: js/blocks.js:396
 msgid "Order"
 msgstr "Ordine"
 
@@ -341,31 +345,42 @@ msgid "Position among the types in the filters of the index (lowest first)."
 msgstr "Posizione tra i tipi nei filtri dell'indice (prima il più basso)."
 
 #: src/Admin/Terms.php:77
-#: src/Admin/Terms.php:198
+#: src/Admin/Terms.php:207
+#: src/Fields.php:385
 msgid "Logo"
 msgstr "Logo"
 
 #: src/Admin/Terms.php:78
-msgid "Shown in the clients strip of the index."
-msgstr "Mostrato nella fascia dei clienti dell'indice."
+msgid "Ideally on a transparent background: shown in the logo walls and in the clients strip of the index."
+msgstr "Meglio su sfondo trasparente: mostrato nei muri di loghi e nella fascia dei clienti dell'indice."
 
 #: src/Admin/Terms.php:81
-#: src/Fields.php:427
-#: src/Migration/Link_Buttons.php:652
+#: src/Admin/Terms.php:118
+#: src/Fields.php:391
+msgid "Show in logo walls"
+msgstr "Mostra nei muri di loghi"
+
+#: src/Admin/Terms.php:82
+msgid "Off: the client never appears in a logo wall, for example when the work is confidential."
+msgstr "Spento: il cliente non compare mai in un muro di loghi, per esempio quando il lavoro è riservato."
+
+#: src/Admin/Terms.php:85
+#: src/Fields.php:451
+#: src/Migration/Link_Buttons.php:853
 #: src/Render.php:112
 msgid "Website"
 msgstr "Sito web"
 
-#: src/Admin/Terms.php:85
+#: src/Admin/Terms.php:89
 #: src/Render.php:55
 msgid "Sector"
 msgstr "Settore"
 
-#: src/Admin/Terms.php:86
+#: src/Admin/Terms.php:90
 msgid "E.g. \"Publishing\", \"Healthcare\"."
 msgstr "Per esempio \"Editoria\", \"Sanità\"."
 
-#: src/Admin/Terms.php:107
+#: src/Admin/Terms.php:111
 msgid "Choose logo"
 msgstr "Scegli il logo"
 
@@ -374,13 +389,13 @@ msgid "Card text"
 msgstr "Testo della card"
 
 #: src/Bindings.php:56
-#: src/Fields.php:326
+#: src/Fields.php:338
 msgid "Lead"
 msgstr "Sommario"
 
 #: src/Bindings.php:57
-#: src/Fields.php:269
-#: src/Fields.php:314
+#: src/Fields.php:281
+#: src/Fields.php:326
 msgid "Label"
 msgstr "Etichetta"
 
@@ -394,17 +409,17 @@ msgstr "Tipo di progetto"
 #: src/Render.php:68
 #: src/Render.php:86
 #: src/Render.php:324
-#: js/blocks.js:216
+#: js/blocks.js:508
 msgid "Technologies"
 msgstr "Tecnologie"
 
 #: src/Bindings.php:62
-#: src/Fields.php:374
+#: src/Fields.php:398
 #: src/Patterns.php:107
 #: src/Render.php:64
 #: src/Render.php:82
 #: src/Render.php:323
-#: js/blocks.js:215
+#: js/blocks.js:507
 msgid "Platforms"
 msgstr "Piattaforme"
 
@@ -418,25 +433,25 @@ msgid "Version date"
 msgstr "Data della versione"
 
 #: src/Bindings.php:67
-#: src/Fields.php:389
+#: src/Fields.php:413
 msgid "Release notes URL"
 msgstr "URL delle note di rilascio"
 
 #: src/Bindings.php:68
-#: src/Fields.php:394
+#: src/Fields.php:418
 #: src/Render.php:90
 msgid "Usage"
 msgstr "Uso"
 
 #: src/Bindings.php:69
-#: src/Fields.php:400
+#: src/Fields.php:424
 #: src/Patterns.php:105
 #: src/Render.php:94
 msgid "License"
 msgstr "Licenza"
 
 #: src/Bindings.php:70
-#: src/Fields.php:405
+#: src/Fields.php:429
 #: src/Render.php:107
 msgid "Languages"
 msgstr "Lingue"
@@ -491,7 +506,7 @@ msgid "Trial: link"
 msgstr "Prova: link"
 
 #: src/Bindings.php:83
-#: src/Fields.php:418
+#: src/Fields.php:442
 msgid "Quote"
 msgstr "Citazione"
 
@@ -504,7 +519,7 @@ msgid "Quote: role"
 msgstr "Citazione: ruolo"
 
 #: src/Bindings.php:86
-#: src/Fields.php:367
+#: src/Fields.php:379
 msgid "Wide image"
 msgstr "Immagine larga"
 
@@ -517,7 +532,7 @@ msgid "Wide image: alternative text"
 msgstr "Immagine larga: testo alternativo"
 
 #: src/Bindings.php:123
-#: src/Fields.php:289
+#: src/Fields.php:301
 msgid "Past project"
 msgstr "Progetto storico"
 
@@ -807,230 +822,239 @@ msgctxt "admin menu"
 msgid "Clients"
 msgstr "Clienti"
 
-#: src/Fields.php:243
+#: src/Fields.php:255
 #: js/blocks.js:153
 #: js/blocks.js:155
 msgid "Project"
 msgstr "Progetto"
 
-#: src/Fields.php:244
+#: src/Fields.php:256
 msgid "Card"
 msgstr "Card"
 
-#: src/Fields.php:245
+#: src/Fields.php:257
 msgctxt "editor panel"
 msgid "Project details"
 msgstr "Dettagli del progetto"
 
-#: src/Fields.php:246
+#: src/Fields.php:258
 msgid "Client quote"
 msgstr "Citazione del cliente"
 
-#: src/Fields.php:247
+#: src/Fields.php:259
 msgid "Links and buttons"
 msgstr "Link e pulsanti"
 
-#: src/Fields.php:248
+#: src/Fields.php:260
 msgid "Related content"
 msgstr "Contenuti correlati"
 
-#: src/Fields.php:270
+#: src/Fields.php:282
 msgid "URL"
 msgstr "URL"
 
-#: src/Fields.php:279
+#: src/Fields.php:291
 msgid "Own product"
 msgstr "Prodotto proprio"
 
-#: src/Fields.php:280
+#: src/Fields.php:292
 msgid "Custom solution for a client"
 msgstr "Soluzione personalizzata per un cliente"
 
-#: src/Fields.php:295
+#: src/Fields.php:307
 msgid "Primary type"
 msgstr "Tipo principale"
 
-#: src/Fields.php:296
+#: src/Fields.php:308
 msgid "The type shown on the page of the project."
 msgstr "Il tipo mostrato nella pagina del progetto."
 
-#: src/Fields.php:297
+#: src/Fields.php:309
 msgid "The first one"
 msgstr "Il primo"
 
-#: src/Fields.php:302
+#: src/Fields.php:314
 msgid "Release date"
 msgstr "Data di uscita"
 
-#: src/Fields.php:308
+#: src/Fields.php:320
 msgid "Shown among the featured products (ordered by the \"Order\" attribute)."
 msgstr "Mostrato tra i prodotti in evidenza (in base all'attributo \"Ordine\")."
 
-#: src/Fields.php:315
+#: src/Fields.php:327
 msgid "Short label on the card, e.g. \"VS Code extension\"."
 msgstr "Etichetta breve della card, per esempio \"Estensione VS Code\"."
 
-#: src/Fields.php:320
+#: src/Fields.php:332
 msgid "Short text"
 msgstr "Testo breve"
 
-#: src/Fields.php:321
+#: src/Fields.php:333
 msgid "One or two lines for the cards. Empty: the excerpt."
 msgstr "Una o due righe per le card. Vuoto: il riassunto."
 
-#: src/Fields.php:327
+#: src/Fields.php:339
 msgid "Summary under the title of the page. Empty: the excerpt."
 msgstr "Il sommario sotto il titolo della pagina. Vuoto: il riassunto."
 
-#: src/Fields.php:333
+#: src/Fields.php:345
 msgid "Wide card"
 msgstr "Card larga"
 
-#: src/Fields.php:338
+#: src/Fields.php:350
 msgid "Image treatment"
 msgstr "Trattamento dell'immagine"
 
-#: src/Fields.php:340
+#: src/Fields.php:352
 msgid "Fit (whole image)"
 msgstr "Adatta (immagine intera)"
 
-#: src/Fields.php:341
+#: src/Fields.php:353
 msgid "Padding"
 msgstr "Margine interno"
 
-#: src/Fields.php:342
+#: src/Fields.php:354
 msgid "Plain background"
 msgstr "Sfondo semplice"
 
-#: src/Fields.php:343
+#: src/Fields.php:355
 msgid "Solid colour background"
 msgstr "Sfondo a tinta unita"
 
-#: src/Fields.php:344
+#: src/Fields.php:356
 msgid "White background"
 msgstr "Sfondo bianco"
 
-#: src/Fields.php:345
+#: src/Fields.php:357
 msgid "Align to top"
 msgstr "Allinea in alto"
 
-#: src/Fields.php:346
+#: src/Fields.php:358
 msgid "Align to bottom"
 msgstr "Allinea in basso"
 
-#: src/Fields.php:347
+#: src/Fields.php:359
 msgid "Placeholder"
 msgstr "Segnaposto"
 
-#: src/Fields.php:353
+#: src/Fields.php:365
 msgid "Background colour"
 msgstr "Colore di sfondo"
 
-#: src/Fields.php:354
+#: src/Fields.php:366
 msgid "Hexadecimal, e.g. #10223B."
 msgstr "Esadecimale, per esempio #10223B."
 
-#: src/Fields.php:361
+#: src/Fields.php:373
 msgid "Image position"
 msgstr "Posizione dell'immagine"
 
-#: src/Fields.php:362
+#: src/Fields.php:374
 msgid "CSS object-position, e.g. \"center 40%\"."
 msgstr "object-position CSS, per esempio \"center 40%\"."
 
-#: src/Fields.php:368
+#: src/Fields.php:380
 msgid "Optional wide logo, for narrow screens and related projects."
 msgstr "Logo largo facoltativo, per gli schermi stretti e i progetti correlati."
 
-#: src/Fields.php:379
+#: src/Fields.php:386
+msgid "The logo of the project, ideally on a transparent background: shown in the logo walls."
+msgstr "Il logo del progetto, meglio su sfondo trasparente: mostrato nei muri di loghi."
+
+#: src/Fields.php:392
+msgid "Off: the project never appears in a logo wall, for example for a confidential client."
+msgstr "Spento: il progetto non compare mai in un muro di loghi, per esempio per un cliente riservato."
+
+#: src/Fields.php:403
 msgid "Latest version"
 msgstr "Ultima versione"
 
-#: src/Fields.php:384
+#: src/Fields.php:408
 msgid "Date of the latest version"
 msgstr "Data dell'ultima versione"
 
-#: src/Fields.php:395
+#: src/Fields.php:419
 msgid "E.g. \"Graphical interface and command line\"."
 msgstr "Per esempio \"Interfaccia grafica e riga di comando\"."
 
-#: src/Fields.php:410
+#: src/Fields.php:434
 #: src/Render.php:72
 #: src/Render.php:327
-#: js/blocks.js:219
+#: js/blocks.js:511
 msgid "What we did"
 msgstr "Attività svolte"
 
-#: src/Fields.php:419
+#: src/Fields.php:443
 msgid "Author"
 msgstr "Autore"
 
-#: src/Fields.php:420
+#: src/Fields.php:444
 msgid "Role"
 msgstr "Ruolo"
 
-#: src/Fields.php:432
+#: src/Fields.php:456
 msgid "Source code repository"
 msgstr "Repository del codice sorgente"
 
-#: src/Fields.php:433
+#: src/Fields.php:457
 msgid "A repository makes the project open source."
 msgstr "Con un repository il progetto risulta open source."
 
-#: src/Fields.php:438
+#: src/Fields.php:462
 msgid "Open source"
 msgstr "Open source"
 
-#: src/Fields.php:443
+#: src/Fields.php:467
 msgid "Show the \"Fork me on GitHub\" ribbon"
 msgstr "Mostra la fascetta \"Fork me on GitHub\""
 
-#: src/Fields.php:444
+#: src/Fields.php:468
 msgid "In the top right corner of the project page. Needs a source code repository on github.com."
 msgstr "Nell'angolo in alto a destra della pagina del progetto. Serve un repository del codice sorgente su github.com."
 
-#: src/Fields.php:450
+#: src/Fields.php:474
 msgid "Card destination"
 msgstr "Destinazione delle card"
 
-#: src/Fields.php:451
+#: src/Fields.php:475
 msgid "Empty: the cards open this page. Filled in: the cards lead to this address, for example an article."
 msgstr "Vuoto: le card aprono questa pagina. Compilato: le card portano a questo indirizzo, per esempio un articolo."
 
-#: src/Fields.php:456
+#: src/Fields.php:480
 msgid "Trial version"
 msgstr "Versione di prova"
 
-#: src/Fields.php:462
+#: src/Fields.php:486
 msgid "Link buttons"
 msgstr "Pulsanti link"
 
-#: src/Fields.php:463
+#: src/Fields.php:487
 msgid "In order: the first one is the main button. With none, the theme may show its own."
 msgstr "In ordine: il primo è il pulsante principale. Senza pulsanti, il tema può mostrare i suoi."
 
-#: src/Fields.php:465
+#: src/Fields.php:489
 #: src/Render.php:78
 msgid "Type"
 msgstr "Tipo"
 
-#: src/Fields.php:466
+#: src/Fields.php:490
+#: js/blocks.js:481
 msgid "Open in a new tab"
 msgstr "Apri in una nuova scheda"
 
-#: src/Fields.php:468
+#: src/Fields.php:492
 msgid "Optional, e.g. app-store, google-play, github."
 msgstr "Facoltativo, per esempio app-store, google-play, github."
 
-#: src/Fields.php:475
+#: src/Fields.php:499
 msgid "Related projects"
 msgstr "Progetti correlati"
 
-#: src/Fields.php:476
-msgid "Empty: projects of the same kind sharing a type, then the other open source ones."
-msgstr "Vuoto: i progetti dello stesso tipo di voce con un tipo in comune, poi gli altri open source."
+#: src/Fields.php:500
+msgid "Shown first, in this order. The places left go to the projects of the same kind with most in common."
+msgstr "Mostrati per primi, in quest'ordine. I posti rimasti vanno ai progetti dello stesso tipo di voce con più cose in comune."
 
-#: src/Fields.php:482
+#: src/Fields.php:506
 msgid "Related posts"
 msgstr "Articoli correlati"
 
@@ -1134,12 +1158,12 @@ msgid "The Yoast SEO settings could not be restored."
 msgstr "Non è stato possibile ripristinare le impostazioni di Yoast SEO."
 
 #. translators: %s: project name.
-#: src/Migration/Link_Buttons.php:649
+#: src/Migration/Link_Buttons.php:850
 #, php-format
 msgid "%s website"
 msgstr "Sito di %s"
 
-#: src/Migration/Link_Buttons.php:651
+#: src/Migration/Link_Buttons.php:852
 #: src/Render.php:117
 msgid "Source code"
 msgstr "Codice sorgente"
@@ -1179,12 +1203,13 @@ msgid "Portfolio"
 msgstr "Portfolio"
 
 #: src/Render.php:325
-#: js/blocks.js:217
+#: js/blocks.js:509
 msgid "Project types"
 msgstr "Tipi di progetto"
 
 #: src/Render.php:326
-#: js/blocks.js:218
+#: js/blocks.js:372
+#: js/blocks.js:510
 msgid "Clients"
 msgstr "Clienti"
 
@@ -1211,6 +1236,10 @@ msgstr "Un campo elenco di un progetto"
 #: src/Templates.php:31
 msgid "\"Fork me on GitHub\" ribbon of a project"
 msgstr "Fascetta \"Fork me on GitHub\" di un progetto"
+
+#: src/Templates.php:32
+msgid "Logo wall"
+msgstr "Muro di loghi"
 
 #: templates/details.php:22
 msgid "Project details"
@@ -1240,16 +1269,19 @@ msgstr "Prodotti e soluzioni"
 
 #: js/bindings.js:225
 #: js/blocks.js:57
+#: js/blocks.js:372
 msgid "Products"
 msgstr "Prodotti"
 
 #: js/bindings.js:236
 #: js/blocks.js:68
+#: js/blocks.js:388
 msgid "Past projects"
 msgstr "Progetti storici"
 
 #: js/bindings.js:237
 #: js/blocks.js:69
+#: js/blocks.js:386
 msgid "All"
 msgstr "Tutti"
 
@@ -1267,16 +1299,18 @@ msgid "Number of projects"
 msgstr "Numero di progetti"
 
 #: js/blocks.js:89
-#: js/blocks.js:228
+#: js/blocks.js:428
+#: js/blocks.js:520
 msgid "Layout"
 msgstr "Disposizione"
 
 #: js/blocks.js:92
+#: js/blocks.js:433
 msgid "Grid"
 msgstr "Griglia"
 
 #: js/blocks.js:93
-#: js/blocks.js:231
+#: js/blocks.js:523
 msgid "List"
 msgstr "Elenco"
 
@@ -1313,6 +1347,7 @@ msgid "This project has no link buttons yet."
 msgstr "Questo progetto non ha ancora pulsanti link."
 
 #: js/blocks.js:189
+#: js/blocks.js:372
 msgid "Show"
 msgstr "Mostra"
 
@@ -1328,19 +1363,209 @@ msgstr "Solo i pulsanti link"
 msgid "Trial only"
 msgstr "Solo la prova"
 
-#: js/blocks.js:208
+#: js/blocks.js:276
+msgid "No logos to copy."
+msgstr "Nessun logo da copiare."
+
+#: js/blocks.js:280
+msgid "HTML copied."
+msgstr "HTML copiato."
+
+#: js/blocks.js:290
+msgid "The HTML could not be made."
+msgstr "Non è stato possibile creare l'HTML."
+
+#: js/blocks.js:299
+#: js/blocks.js:305
+#: js/blocks.js:483
+msgid "Copy HTML"
+msgstr "Copia HTML"
+
+#: js/blocks.js:300
+msgid "Static HTML with inline styles, for other sites and newsletters: no scrolling, the grey logos stay grey."
+msgstr "HTML statico con gli stili in linea, per altri siti e newsletter: senza scorrimento, i loghi grigi restano grigi."
+
+#: js/blocks.js:311
+msgid "Select the HTML and copy it."
+msgstr "Seleziona l'HTML e copialo."
+
+#: js/blocks.js:338
+msgid "All technologies"
+msgstr "Tutte le tecnologie"
+
+#: js/blocks.js:370
+msgid "Logos"
+msgstr "Loghi"
+
+#: js/blocks.js:371
+msgid "Clients and projects with a logo and \"Show in logo walls\" on."
+msgstr "Clienti e progetti con un logo e \"Mostra nei muri di loghi\" attivo."
+
+#: js/blocks.js:376
+msgid "Technology"
+msgstr "Tecnologia"
+
+#: js/blocks.js:393
+msgid "Only these clients"
+msgstr "Solo questi clienti"
+
+#: js/blocks.js:394
+msgid "Only these projects"
+msgstr "Solo questi progetti"
+
+#: js/blocks.js:399
+msgid "Newest first"
+msgstr "Prima i più recenti"
+
+#: js/blocks.js:400
+msgid "Name"
+msgstr "Nome"
+
+#: js/blocks.js:401
+msgid "Order attribute of the projects"
+msgstr "Attributo Ordine dei progetti"
+
+#: js/blocks.js:402
+msgid "Random"
+msgstr "Casuale"
+
+#: js/blocks.js:403
+msgid "As chosen"
+msgstr "Come scelti"
+
+#: js/blocks.js:409
+msgid "Maximum number (0 = all)"
+msgstr "Numero massimo (0 = tutti)"
+
+#: js/blocks.js:416
+msgid "Project without a logo"
+msgstr "Progetto senza logo"
+
+#: js/blocks.js:419
+msgid "Not shown"
+msgstr "Non mostrato"
+
+#: js/blocks.js:420
+msgid "Use its main image"
+msgstr "Usa la sua immagine principale"
+
+#: js/blocks.js:430
+msgid "Mode"
+msgstr "Modalità"
+
+#: js/blocks.js:434
+msgid "Scrolling"
+msgstr "Scorrimento"
+
+#: js/blocks.js:439
+msgid "Logos per row"
+msgstr "Loghi per riga"
+
+#: js/blocks.js:440
+msgid "Speed (pixels per second)"
+msgstr "Velocità (pixel al secondo)"
+
+#: js/blocks.js:441
+msgid "Rows"
+msgstr "Righe"
+
+#: js/blocks.js:444
+msgid "Direction"
+msgstr "Direzione"
+
+#: js/blocks.js:447
+msgid "To the left"
+msgstr "Verso sinistra"
+
+#: js/blocks.js:448
+msgid "To the right"
+msgstr "Verso destra"
+
+#: js/blocks.js:449
+msgid "Rows in turn"
+msgstr "Righe alternate"
+
+#: js/blocks.js:454
+msgid "Pause under the mouse"
+msgstr "Pausa al passaggio del mouse"
+
+#: js/blocks.js:455
+msgid "Height (pixels)"
+msgstr "Altezza (pixel)"
+
+#: js/blocks.js:455
+msgid "The height of a square logo; wider logos are lower."
+msgstr "L'altezza di un logo quadrato; i loghi più larghi sono più bassi."
+
+#: js/blocks.js:456
+msgid "Normalization (%)"
+msgstr "Normalizzazione (%)"
+
+#: js/blocks.js:456
+msgid "0: same height. 50: same area, so wide and square logos look alike."
+msgstr "0: stessa altezza. 50: stessa area, così i loghi larghi e quelli quadrati si equivalgono."
+
+#: js/blocks.js:457
+msgid "Spacing (pixels)"
+msgstr "Spaziatura (pixel)"
+
+#: js/blocks.js:459
+msgid "Colour"
+msgstr "Colore"
+
+#: js/blocks.js:462
+msgid "Original"
+msgstr "Originale"
+
+#: js/blocks.js:463
+msgid "Grey, colour on hover"
+msgstr "Grigio, colore al passaggio del mouse"
+
+#: js/blocks.js:464
+msgid "One colour, dark"
+msgstr "Monocromatico scuro"
+
+#: js/blocks.js:465
+msgid "One colour, light"
+msgstr "Monocromatico chiaro"
+
+#: js/blocks.js:470
+msgid "Title"
+msgstr "Titolo"
+
+#: js/blocks.js:471
+msgid "Names under the logos"
+msgstr "Nomi sotto i loghi"
+
+#: js/blocks.js:473
+msgid "Links"
+msgstr "Link"
+
+#: js/blocks.js:474
+msgid "To the project page and to the client website."
+msgstr "Alla pagina del progetto e al sito del cliente."
+
+#: js/blocks.js:489
+msgid "Logo Wall"
+msgstr "Muro di loghi"
+
+#: js/blocks.js:489
+msgid "No logos yet: add a logo to the clients (Projects > Clients) or to the projects (Card panel), or show the main image of the projects without one."
+msgstr "Ancora nessun logo: aggiungi un logo ai clienti (Progetti > Clienti) o ai progetti (pannello Card), oppure mostra l'immagine principale dei progetti che non ce l'hanno."
+
+#: js/blocks.js:500
 msgid "Project List"
 msgstr "Elenco del progetto"
 
-#: js/blocks.js:208
+#: js/blocks.js:500
 msgid "This field is empty for this project."
 msgstr "Questo campo è vuoto per questo progetto."
 
-#: js/blocks.js:212
+#: js/blocks.js:504
 msgid "Field"
 msgstr "Campo"
 
-#: js/blocks.js:232
+#: js/blocks.js:524
 msgid "On one line"
 msgstr "Su una riga"
 
@@ -1380,6 +1605,40 @@ msgstr "Logo del cliente"
 msgid "Use this logo"
 msgstr "Usa questo logo"
 
+#: blocks/logo-wall/block.json
+msgctxt "block title"
+msgid "Logo Wall"
+msgstr "Muro di loghi"
+
+#: blocks/logo-wall/block.json
+msgctxt "block description"
+msgid "The logos of your clients and projects, sized to look alike, in a grid or scrolling."
+msgstr "I loghi dei tuoi clienti e progetti, dimensionati in modo uniforme, in griglia o a scorrimento."
+
+#: blocks/logo-wall/block.json
+msgctxt "block keyword"
+msgid "logos"
+msgstr "loghi"
+
+#: blocks/logo-wall/block.json
+msgctxt "block keyword"
+msgid "clients"
+msgstr "clienti"
+
+#: blocks/logo-wall/block.json
+msgctxt "block keyword"
+msgid "carousel"
+msgstr "carosello"
+
+#: blocks/logo-wall/block.json
+#: blocks/project-details/block.json
+#: blocks/project-links/block.json
+#: blocks/project-list/block.json
+#: blocks/projects/block.json
+msgctxt "block keyword"
+msgid "portfolio"
+msgstr "portfolio"
+
 #: blocks/project-details/block.json
 msgctxt "block title"
 msgid "Project Details"
@@ -1389,14 +1648,6 @@ msgstr "Scheda del progetto"
 msgctxt "block description"
 msgid "The details box of a portfolio project: type, platforms, technologies, version, client, links."
 msgstr "Il riquadro con la scheda di un progetto del portfolio: tipo, piattaforme, tecnologie, versione, cliente, link."
-
-#: blocks/project-details/block.json
-#: blocks/project-links/block.json
-#: blocks/project-list/block.json
-#: blocks/projects/block.json
-msgctxt "block keyword"
-msgid "portfolio"
-msgstr "portfolio"
 
 #: blocks/project-details/block.json
 #: blocks/project-links/block.json

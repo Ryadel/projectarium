@@ -10,6 +10,8 @@ and REST API a theme needs to present them. The plugin stores the data; the them
   [docs/customization.md](docs/customization.md).
 - Related projects by relevance (client, sector, types, technologies weighted by rarity, platforms), after the ones
   chosen in the editor.
+- Logo walls: the logos of clients, products and solutions, sized to look alike, in a grid or scrolling, with a
+  "Copy HTML" for other sites (Logo Wall block, `[projectarium_logo_wall]`, `projectarium_logo_wall()`).
 - A portfolio index page with readable filters.
 - Polylang: translatable projects and terms, language-independent fields kept in sync.
 - In-place migration from Jetpack Portfolio (same IDs and URLs), with a dry run and a way back.

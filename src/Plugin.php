@@ -38,6 +38,7 @@ final class Plugin {
 		Polylang::register_hooks();
 		Frontend::register_hooks();
 		Blocks::register_hooks();
+		Logo_Wall::register_hooks();
 		Bindings::register_hooks();
 		Query_Loop::register_hooks();
 		Patterns::register_hooks();

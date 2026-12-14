@@ -73,15 +73,19 @@ final class Terms {
 			);
 		}
 		return array(
-			'logo'   => array(
+			'logo'      => array(
 				'label'       => __( 'Logo', 'projectarium' ),
-				'description' => __( 'Shown in the clients strip of the index.', 'projectarium' ),
+				'description' => __( 'Ideally on a transparent background: shown in the logo walls and in the clients strip of the index.', 'projectarium' ),
 			),
-			'url'    => array(
+			'logo_wall' => array(
+				'label'       => __( 'Show in logo walls', 'projectarium' ),
+				'description' => __( 'Off: the client never appears in a logo wall, for example when the work is confidential.', 'projectarium' ),
+			),
+			'url'       => array(
 				'label'       => __( 'Website', 'projectarium' ),
 				'description' => '',
 			),
-			'sector' => array(
+			'sector'    => array(
 				'label'       => __( 'Sector', 'projectarium' ),
 				'description' => __( 'E.g. "Publishing", "Healthcare".', 'projectarium' ),
 			),
@@ -107,6 +111,11 @@ final class Terms {
 			echo '<button type="button" class="button projectarium-logo__choose">' . esc_html__( 'Choose logo', 'projectarium' ) . '</button> ';
 			echo '<button type="button" class="button-link projectarium-logo__remove"' . ( $value ? '' : ' hidden' ) . '>' . esc_html__( 'Remove', 'projectarium' ) . '</button>';
 			echo '</div>';
+			return;
+		}
+		if ( 'logo_wall' === $name ) {
+			echo '<input type="hidden" name="' . esc_attr( $attr ) . '" value="0" />';
+			echo '<label><input type="checkbox" name="' . esc_attr( $attr ) . '" id="' . esc_attr( $id ) . '" value="1"' . checked( '' === $value || (bool) $value, true, false ) . ' /> ' . esc_html__( 'Show in logo walls', 'projectarium' ) . '</label>';
 			return;
 		}
 		$type = 'order' === $name ? 'number' : ( 'url' === $name ? 'url' : 'text' );
@@ -176,7 +185,7 @@ final class Terms {
 				continue;
 			}
 			$value = Fields::sanitize( $values[ $name ], $field );
-			if ( '' === $value || 0 === $value ) {
+			if ( '' === $value || 0 === $value || Fields::default_value( $field ) === $value ) {
 				delete_term_meta( $term_id, Fields::key( $name ) );
 			} else {
 				update_term_meta( $term_id, Fields::key( $name ), $value );

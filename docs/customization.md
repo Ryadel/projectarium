@@ -52,6 +52,43 @@ Some fields are lists, so they do not fit a single paragraph or button:
 Both use the project of the page or of the Query Loop item, or a project you choose. They print nothing when the
 field is empty. Technologies, types and clients are taxonomies, so the standard **Terms** block works too.
 
+### Logo Wall
+
+The logos of the clients and of the projects, for a home page or a landing page. A client or project is shown when
+it has a logo (clients: **Logo** in Projects > Clients; projects: **Logo** in the Card panel) and **Show in logo
+walls** is on (the default). Options:
+
+- **Logos**: clients, custom solutions, products (any mix); a project type, a technology, the status; or only the
+  clients and projects you choose. Order: newest first (a client by its newest solution), name, the Order attribute,
+  random, or as chosen. A project without a logo is left out, or shown with its main image.
+- **Layout**: a grid with 2 to 12 logos per row (narrow screens wrap), or 1 to 3 rows scrolling to the left, to the
+  right or in turn, with a speed in pixels per second and a pause under the mouse. With reduced motion (system
+  setting) the rows stand still.
+- **Size**: the height of a square logo and the normalization: 0 gives every logo the same height, 50 the same area
+  (default), so a wide logo is lower and longer. Empty margins in the images are cut.
+- **Colour**: original, grey with colour on hover, one dark colour, one light colour (the last two for logos on a
+  transparent background).
+- Names under the logos, links (project page, client website), a title.
+
+**Copy HTML** (block settings) puts on the clipboard the static HTML of the wall: a table with inline styles and full
+image addresses, for another site or a newsletter. It does not scroll, and the grey logos stay grey.
+
+The same wall in PHP, or as a shortcode in the classic editor and in widgets:
+
+```php
+echo projectarium_logo_wall( array( 'source' => 'clients', 'mode' => 'scroll', 'height' => 40, 'color' => 'grey' ) );
+```
+
+```
+[projectarium_logo_wall source="clients,solutions" columns="5" height="56" color="grey"]
+```
+
+The arguments are documented in `includes/functions.php`. `projectarium_get_logo_wall( $args )` returns the logos
+with their normalized size, for a theme that prints its own HTML, and the `projectarium_logo_wall_entries` filter
+changes the list. The style (handle `projectarium-logo-wall`) is loaded also with theme support, since the wall is
+placed on purpose; a theme with its own styles can dequeue it. WP-CLI: `wp projectarium logo-wall` lists the logos and
+their size; `wp projectarium logo-wall --measure` measures again the margins of every logo.
+
 ### Patterns
 
 The **Portfolio** category of the pattern inserter has a grid of projects, a project header (label, title, lead,
@@ -88,6 +125,7 @@ The details box and the plugin blocks print their HTML through small templates i
 | `links.php` | the Project Links block |
 | `list.php` | the Project List block |
 | `github-ribbon.php` | the "Fork me on GitHub" ribbon of a project |
+| `logo-wall.php` | the Logo Wall block, shortcode and function |
 
 To change one, copy it to a `projectarium` folder in your theme (child theme first, then parent theme) and edit the
 copy:
@@ -139,7 +177,7 @@ foreach ( projectarium_get_projects( array( 'kind' => 'product', 'featured' => t
 
 Other functions: `projectarium_get_project()`, `projectarium_get_related()`, `projectarium_get_types()`,
 `projectarium_get_clients()`, `projectarium_index_url()`, `projectarium_is_index()`, `projectarium_query_vars()`,
-`projectarium_current_filter()`. Their documentation is in `includes/functions.php`. Strings are not escaped: escape
+`projectarium_current_filter()`, `projectarium_logo_wall()`, `projectarium_get_logo_wall()`. Their documentation is in `includes/functions.php`. Strings are not escaped: escape
 them for their context.
 
 A normalized project can be changed for every consumer with the `projectarium_item` filter.

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Projectarium 1.3.1\n"
+"Project-Id-Version: Projectarium 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Ryadel/projectarium/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T22:29:08+00:00\n"
+"POT-Creation-Date: 2026-12-14T06:53:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: projectarium\n"
@@ -66,7 +66,7 @@ msgstr ""
 
 #: src/Admin/List_Table.php:58
 #: src/Bindings.php:58
-#: src/Fields.php:277
+#: src/Fields.php:289
 #: js/bindings.js:221
 #: js/blocks.js:53
 msgid "Kind"
@@ -74,15 +74,16 @@ msgstr ""
 
 #: src/Admin/List_Table.php:59
 #: src/Admin/List_Table.php:83
-#: src/Fields.php:307
+#: src/Fields.php:319
 msgid "Featured"
 msgstr ""
 
 #: src/Admin/List_Table.php:60
 #: src/Bindings.php:59
-#: src/Fields.php:286
+#: src/Fields.php:298
 #: js/bindings.js:232
 #: js/blocks.js:64
+#: js/blocks.js:383
 msgid "Status"
 msgstr ""
 
@@ -98,9 +99,10 @@ msgstr ""
 
 #: src/Admin/List_Table.php:87
 #: src/Bindings.php:123
-#: src/Fields.php:288
+#: src/Fields.php:300
 #: js/bindings.js:235
 #: js/blocks.js:67
+#: js/blocks.js:387
 msgid "Active"
 msgstr ""
 
@@ -145,7 +147,7 @@ msgstr ""
 #: src/Admin/Meta_Boxes.php:320
 #: src/Admin/Meta_Boxes.php:381
 #: src/Admin/Meta_Boxes.php:412
-#: src/Admin/Terms.php:108
+#: src/Admin/Terms.php:112
 #: js/editor.js:311
 msgid "Remove"
 msgstr ""
@@ -287,6 +289,7 @@ msgstr ""
 #: src/Admin/Settings_Page.php:277
 #: js/bindings.js:226
 #: js/blocks.js:58
+#: js/blocks.js:372
 msgid "Custom solutions"
 msgstr ""
 
@@ -328,7 +331,8 @@ msgid "Shown on the page of a project of this type, e.g. \"Desktop application\"
 msgstr ""
 
 #: src/Admin/Terms.php:70
-#: src/Admin/Terms.php:228
+#: src/Admin/Terms.php:237
+#: js/blocks.js:396
 msgid "Order"
 msgstr ""
 
@@ -337,31 +341,42 @@ msgid "Position among the types in the filters of the index (lowest first)."
 msgstr ""
 
 #: src/Admin/Terms.php:77
-#: src/Admin/Terms.php:198
+#: src/Admin/Terms.php:207
+#: src/Fields.php:385
 msgid "Logo"
 msgstr ""
 
 #: src/Admin/Terms.php:78
-msgid "Shown in the clients strip of the index."
+msgid "Ideally on a transparent background: shown in the logo walls and in the clients strip of the index."
 msgstr ""
 
 #: src/Admin/Terms.php:81
-#: src/Fields.php:427
-#: src/Migration/Link_Buttons.php:652
+#: src/Admin/Terms.php:118
+#: src/Fields.php:391
+msgid "Show in logo walls"
+msgstr ""
+
+#: src/Admin/Terms.php:82
+msgid "Off: the client never appears in a logo wall, for example when the work is confidential."
+msgstr ""
+
+#: src/Admin/Terms.php:85
+#: src/Fields.php:451
+#: src/Migration/Link_Buttons.php:853
 #: src/Render.php:112
 msgid "Website"
 msgstr ""
 
-#: src/Admin/Terms.php:85
+#: src/Admin/Terms.php:89
 #: src/Render.php:55
 msgid "Sector"
 msgstr ""
 
-#: src/Admin/Terms.php:86
+#: src/Admin/Terms.php:90
 msgid "E.g. \"Publishing\", \"Healthcare\"."
 msgstr ""
 
-#: src/Admin/Terms.php:107
+#: src/Admin/Terms.php:111
 msgid "Choose logo"
 msgstr ""
 
@@ -370,13 +385,13 @@ msgid "Card text"
 msgstr ""
 
 #: src/Bindings.php:56
-#: src/Fields.php:326
+#: src/Fields.php:338
 msgid "Lead"
 msgstr ""
 
 #: src/Bindings.php:57
-#: src/Fields.php:269
-#: src/Fields.php:314
+#: src/Fields.php:281
+#: src/Fields.php:326
 msgid "Label"
 msgstr ""
 
@@ -390,17 +405,17 @@ msgstr ""
 #: src/Render.php:68
 #: src/Render.php:86
 #: src/Render.php:324
-#: js/blocks.js:216
+#: js/blocks.js:508
 msgid "Technologies"
 msgstr ""
 
 #: src/Bindings.php:62
-#: src/Fields.php:374
+#: src/Fields.php:398
 #: src/Patterns.php:107
 #: src/Render.php:64
 #: src/Render.php:82
 #: src/Render.php:323
-#: js/blocks.js:215
+#: js/blocks.js:507
 msgid "Platforms"
 msgstr ""
 
@@ -414,25 +429,25 @@ msgid "Version date"
 msgstr ""
 
 #: src/Bindings.php:67
-#: src/Fields.php:389
+#: src/Fields.php:413
 msgid "Release notes URL"
 msgstr ""
 
 #: src/Bindings.php:68
-#: src/Fields.php:394
+#: src/Fields.php:418
 #: src/Render.php:90
 msgid "Usage"
 msgstr ""
 
 #: src/Bindings.php:69
-#: src/Fields.php:400
+#: src/Fields.php:424
 #: src/Patterns.php:105
 #: src/Render.php:94
 msgid "License"
 msgstr ""
 
 #: src/Bindings.php:70
-#: src/Fields.php:405
+#: src/Fields.php:429
 #: src/Render.php:107
 msgid "Languages"
 msgstr ""
@@ -487,7 +502,7 @@ msgid "Trial: link"
 msgstr ""
 
 #: src/Bindings.php:83
-#: src/Fields.php:418
+#: src/Fields.php:442
 msgid "Quote"
 msgstr ""
 
@@ -500,7 +515,7 @@ msgid "Quote: role"
 msgstr ""
 
 #: src/Bindings.php:86
-#: src/Fields.php:367
+#: src/Fields.php:379
 msgid "Wide image"
 msgstr ""
 
@@ -513,7 +528,7 @@ msgid "Wide image: alternative text"
 msgstr ""
 
 #: src/Bindings.php:123
-#: src/Fields.php:289
+#: src/Fields.php:301
 msgid "Past project"
 msgstr ""
 
@@ -803,230 +818,239 @@ msgctxt "admin menu"
 msgid "Clients"
 msgstr ""
 
-#: src/Fields.php:243
+#: src/Fields.php:255
 #: js/blocks.js:153
 #: js/blocks.js:155
 msgid "Project"
 msgstr ""
 
-#: src/Fields.php:244
+#: src/Fields.php:256
 msgid "Card"
 msgstr ""
 
-#: src/Fields.php:245
+#: src/Fields.php:257
 msgctxt "editor panel"
 msgid "Project details"
 msgstr ""
 
-#: src/Fields.php:246
+#: src/Fields.php:258
 msgid "Client quote"
 msgstr ""
 
-#: src/Fields.php:247
+#: src/Fields.php:259
 msgid "Links and buttons"
 msgstr ""
 
-#: src/Fields.php:248
+#: src/Fields.php:260
 msgid "Related content"
 msgstr ""
 
-#: src/Fields.php:270
+#: src/Fields.php:282
 msgid "URL"
 msgstr ""
 
-#: src/Fields.php:279
+#: src/Fields.php:291
 msgid "Own product"
 msgstr ""
 
-#: src/Fields.php:280
+#: src/Fields.php:292
 msgid "Custom solution for a client"
 msgstr ""
 
-#: src/Fields.php:295
+#: src/Fields.php:307
 msgid "Primary type"
 msgstr ""
 
-#: src/Fields.php:296
+#: src/Fields.php:308
 msgid "The type shown on the page of the project."
 msgstr ""
 
-#: src/Fields.php:297
+#: src/Fields.php:309
 msgid "The first one"
 msgstr ""
 
-#: src/Fields.php:302
+#: src/Fields.php:314
 msgid "Release date"
 msgstr ""
 
-#: src/Fields.php:308
+#: src/Fields.php:320
 msgid "Shown among the featured products (ordered by the \"Order\" attribute)."
 msgstr ""
 
-#: src/Fields.php:315
+#: src/Fields.php:327
 msgid "Short label on the card, e.g. \"VS Code extension\"."
 msgstr ""
 
-#: src/Fields.php:320
+#: src/Fields.php:332
 msgid "Short text"
 msgstr ""
 
-#: src/Fields.php:321
+#: src/Fields.php:333
 msgid "One or two lines for the cards. Empty: the excerpt."
 msgstr ""
 
-#: src/Fields.php:327
+#: src/Fields.php:339
 msgid "Summary under the title of the page. Empty: the excerpt."
 msgstr ""
 
-#: src/Fields.php:333
+#: src/Fields.php:345
 msgid "Wide card"
 msgstr ""
 
-#: src/Fields.php:338
+#: src/Fields.php:350
 msgid "Image treatment"
 msgstr ""
 
-#: src/Fields.php:340
+#: src/Fields.php:352
 msgid "Fit (whole image)"
 msgstr ""
 
-#: src/Fields.php:341
+#: src/Fields.php:353
 msgid "Padding"
 msgstr ""
 
-#: src/Fields.php:342
+#: src/Fields.php:354
 msgid "Plain background"
 msgstr ""
 
-#: src/Fields.php:343
+#: src/Fields.php:355
 msgid "Solid colour background"
 msgstr ""
 
-#: src/Fields.php:344
+#: src/Fields.php:356
 msgid "White background"
 msgstr ""
 
-#: src/Fields.php:345
+#: src/Fields.php:357
 msgid "Align to top"
 msgstr ""
 
-#: src/Fields.php:346
+#: src/Fields.php:358
 msgid "Align to bottom"
 msgstr ""
 
-#: src/Fields.php:347
+#: src/Fields.php:359
 msgid "Placeholder"
 msgstr ""
 
-#: src/Fields.php:353
+#: src/Fields.php:365
 msgid "Background colour"
 msgstr ""
 
-#: src/Fields.php:354
+#: src/Fields.php:366
 msgid "Hexadecimal, e.g. #10223B."
 msgstr ""
 
-#: src/Fields.php:361
+#: src/Fields.php:373
 msgid "Image position"
 msgstr ""
 
-#: src/Fields.php:362
+#: src/Fields.php:374
 msgid "CSS object-position, e.g. \"center 40%\"."
 msgstr ""
 
-#: src/Fields.php:368
+#: src/Fields.php:380
 msgid "Optional wide logo, for narrow screens and related projects."
 msgstr ""
 
-#: src/Fields.php:379
+#: src/Fields.php:386
+msgid "The logo of the project, ideally on a transparent background: shown in the logo walls."
+msgstr ""
+
+#: src/Fields.php:392
+msgid "Off: the project never appears in a logo wall, for example for a confidential client."
+msgstr ""
+
+#: src/Fields.php:403
 msgid "Latest version"
 msgstr ""
 
-#: src/Fields.php:384
+#: src/Fields.php:408
 msgid "Date of the latest version"
 msgstr ""
 
-#: src/Fields.php:395
+#: src/Fields.php:419
 msgid "E.g. \"Graphical interface and command line\"."
 msgstr ""
 
-#: src/Fields.php:410
+#: src/Fields.php:434
 #: src/Render.php:72
 #: src/Render.php:327
-#: js/blocks.js:219
+#: js/blocks.js:511
 msgid "What we did"
 msgstr ""
 
-#: src/Fields.php:419
+#: src/Fields.php:443
 msgid "Author"
 msgstr ""
 
-#: src/Fields.php:420
+#: src/Fields.php:444
 msgid "Role"
 msgstr ""
 
-#: src/Fields.php:432
+#: src/Fields.php:456
 msgid "Source code repository"
 msgstr ""
 
-#: src/Fields.php:433
+#: src/Fields.php:457
 msgid "A repository makes the project open source."
 msgstr ""
 
-#: src/Fields.php:438
+#: src/Fields.php:462
 msgid "Open source"
 msgstr ""
 
-#: src/Fields.php:443
+#: src/Fields.php:467
 msgid "Show the \"Fork me on GitHub\" ribbon"
 msgstr ""
 
-#: src/Fields.php:444
+#: src/Fields.php:468
 msgid "In the top right corner of the project page. Needs a source code repository on github.com."
 msgstr ""
 
-#: src/Fields.php:450
+#: src/Fields.php:474
 msgid "Card destination"
 msgstr ""
 
-#: src/Fields.php:451
+#: src/Fields.php:475
 msgid "Empty: the cards open this page. Filled in: the cards lead to this address, for example an article."
 msgstr ""
 
-#: src/Fields.php:456
+#: src/Fields.php:480
 msgid "Trial version"
 msgstr ""
 
-#: src/Fields.php:462
+#: src/Fields.php:486
 msgid "Link buttons"
 msgstr ""
 
-#: src/Fields.php:463
+#: src/Fields.php:487
 msgid "In order: the first one is the main button. With none, the theme may show its own."
 msgstr ""
 
-#: src/Fields.php:465
+#: src/Fields.php:489
 #: src/Render.php:78
 msgid "Type"
 msgstr ""
 
-#: src/Fields.php:466
+#: src/Fields.php:490
+#: js/blocks.js:481
 msgid "Open in a new tab"
 msgstr ""
 
-#: src/Fields.php:468
+#: src/Fields.php:492
 msgid "Optional, e.g. app-store, google-play, github."
 msgstr ""
 
-#: src/Fields.php:475
+#: src/Fields.php:499
 msgid "Related projects"
 msgstr ""
 
-#: src/Fields.php:476
-msgid "Empty: projects of the same kind sharing a type, then the other open source ones."
+#: src/Fields.php:500
+msgid "Shown first, in this order. The places left go to the projects of the same kind with most in common."
 msgstr ""
 
-#: src/Fields.php:482
+#: src/Fields.php:506
 msgid "Related posts"
 msgstr ""
 
@@ -1130,12 +1154,12 @@ msgid "The Yoast SEO settings could not be restored."
 msgstr ""
 
 #. translators: %s: project name.
-#: src/Migration/Link_Buttons.php:649
+#: src/Migration/Link_Buttons.php:850
 #, php-format
 msgid "%s website"
 msgstr ""
 
-#: src/Migration/Link_Buttons.php:651
+#: src/Migration/Link_Buttons.php:852
 #: src/Render.php:117
 msgid "Source code"
 msgstr ""
@@ -1175,12 +1199,13 @@ msgid "Portfolio"
 msgstr ""
 
 #: src/Render.php:325
-#: js/blocks.js:217
+#: js/blocks.js:509
 msgid "Project types"
 msgstr ""
 
 #: src/Render.php:326
-#: js/blocks.js:218
+#: js/blocks.js:372
+#: js/blocks.js:510
 msgid "Clients"
 msgstr ""
 
@@ -1206,6 +1231,10 @@ msgstr ""
 
 #: src/Templates.php:31
 msgid "\"Fork me on GitHub\" ribbon of a project"
+msgstr ""
+
+#: src/Templates.php:32
+msgid "Logo wall"
 msgstr ""
 
 #: templates/details.php:22
@@ -1236,16 +1265,19 @@ msgstr ""
 
 #: js/bindings.js:225
 #: js/blocks.js:57
+#: js/blocks.js:372
 msgid "Products"
 msgstr ""
 
 #: js/bindings.js:236
 #: js/blocks.js:68
+#: js/blocks.js:388
 msgid "Past projects"
 msgstr ""
 
 #: js/bindings.js:237
 #: js/blocks.js:69
+#: js/blocks.js:386
 msgid "All"
 msgstr ""
 
@@ -1263,16 +1295,18 @@ msgid "Number of projects"
 msgstr ""
 
 #: js/blocks.js:89
-#: js/blocks.js:228
+#: js/blocks.js:428
+#: js/blocks.js:520
 msgid "Layout"
 msgstr ""
 
 #: js/blocks.js:92
+#: js/blocks.js:433
 msgid "Grid"
 msgstr ""
 
 #: js/blocks.js:93
-#: js/blocks.js:231
+#: js/blocks.js:523
 msgid "List"
 msgstr ""
 
@@ -1309,6 +1343,7 @@ msgid "This project has no link buttons yet."
 msgstr ""
 
 #: js/blocks.js:189
+#: js/blocks.js:372
 msgid "Show"
 msgstr ""
 
@@ -1324,19 +1359,209 @@ msgstr ""
 msgid "Trial only"
 msgstr ""
 
-#: js/blocks.js:208
+#: js/blocks.js:276
+msgid "No logos to copy."
+msgstr ""
+
+#: js/blocks.js:280
+msgid "HTML copied."
+msgstr ""
+
+#: js/blocks.js:290
+msgid "The HTML could not be made."
+msgstr ""
+
+#: js/blocks.js:299
+#: js/blocks.js:305
+#: js/blocks.js:483
+msgid "Copy HTML"
+msgstr ""
+
+#: js/blocks.js:300
+msgid "Static HTML with inline styles, for other sites and newsletters: no scrolling, the grey logos stay grey."
+msgstr ""
+
+#: js/blocks.js:311
+msgid "Select the HTML and copy it."
+msgstr ""
+
+#: js/blocks.js:338
+msgid "All technologies"
+msgstr ""
+
+#: js/blocks.js:370
+msgid "Logos"
+msgstr ""
+
+#: js/blocks.js:371
+msgid "Clients and projects with a logo and \"Show in logo walls\" on."
+msgstr ""
+
+#: js/blocks.js:376
+msgid "Technology"
+msgstr ""
+
+#: js/blocks.js:393
+msgid "Only these clients"
+msgstr ""
+
+#: js/blocks.js:394
+msgid "Only these projects"
+msgstr ""
+
+#: js/blocks.js:399
+msgid "Newest first"
+msgstr ""
+
+#: js/blocks.js:400
+msgid "Name"
+msgstr ""
+
+#: js/blocks.js:401
+msgid "Order attribute of the projects"
+msgstr ""
+
+#: js/blocks.js:402
+msgid "Random"
+msgstr ""
+
+#: js/blocks.js:403
+msgid "As chosen"
+msgstr ""
+
+#: js/blocks.js:409
+msgid "Maximum number (0 = all)"
+msgstr ""
+
+#: js/blocks.js:416
+msgid "Project without a logo"
+msgstr ""
+
+#: js/blocks.js:419
+msgid "Not shown"
+msgstr ""
+
+#: js/blocks.js:420
+msgid "Use its main image"
+msgstr ""
+
+#: js/blocks.js:430
+msgid "Mode"
+msgstr ""
+
+#: js/blocks.js:434
+msgid "Scrolling"
+msgstr ""
+
+#: js/blocks.js:439
+msgid "Logos per row"
+msgstr ""
+
+#: js/blocks.js:440
+msgid "Speed (pixels per second)"
+msgstr ""
+
+#: js/blocks.js:441
+msgid "Rows"
+msgstr ""
+
+#: js/blocks.js:444
+msgid "Direction"
+msgstr ""
+
+#: js/blocks.js:447
+msgid "To the left"
+msgstr ""
+
+#: js/blocks.js:448
+msgid "To the right"
+msgstr ""
+
+#: js/blocks.js:449
+msgid "Rows in turn"
+msgstr ""
+
+#: js/blocks.js:454
+msgid "Pause under the mouse"
+msgstr ""
+
+#: js/blocks.js:455
+msgid "Height (pixels)"
+msgstr ""
+
+#: js/blocks.js:455
+msgid "The height of a square logo; wider logos are lower."
+msgstr ""
+
+#: js/blocks.js:456
+msgid "Normalization (%)"
+msgstr ""
+
+#: js/blocks.js:456
+msgid "0: same height. 50: same area, so wide and square logos look alike."
+msgstr ""
+
+#: js/blocks.js:457
+msgid "Spacing (pixels)"
+msgstr ""
+
+#: js/blocks.js:459
+msgid "Colour"
+msgstr ""
+
+#: js/blocks.js:462
+msgid "Original"
+msgstr ""
+
+#: js/blocks.js:463
+msgid "Grey, colour on hover"
+msgstr ""
+
+#: js/blocks.js:464
+msgid "One colour, dark"
+msgstr ""
+
+#: js/blocks.js:465
+msgid "One colour, light"
+msgstr ""
+
+#: js/blocks.js:470
+msgid "Title"
+msgstr ""
+
+#: js/blocks.js:471
+msgid "Names under the logos"
+msgstr ""
+
+#: js/blocks.js:473
+msgid "Links"
+msgstr ""
+
+#: js/blocks.js:474
+msgid "To the project page and to the client website."
+msgstr ""
+
+#: js/blocks.js:489
+msgid "Logo Wall"
+msgstr ""
+
+#: js/blocks.js:489
+msgid "No logos yet: add a logo to the clients (Projects > Clients) or to the projects (Card panel), or show the main image of the projects without one."
+msgstr ""
+
+#: js/blocks.js:500
 msgid "Project List"
 msgstr ""
 
-#: js/blocks.js:208
+#: js/blocks.js:500
 msgid "This field is empty for this project."
 msgstr ""
 
-#: js/blocks.js:212
+#: js/blocks.js:504
 msgid "Field"
 msgstr ""
 
-#: js/blocks.js:232
+#: js/blocks.js:524
 msgid "On one line"
 msgstr ""
 
@@ -1376,6 +1601,40 @@ msgstr ""
 msgid "Use this logo"
 msgstr ""
 
+#: blocks/logo-wall/block.json
+msgctxt "block title"
+msgid "Logo Wall"
+msgstr ""
+
+#: blocks/logo-wall/block.json
+msgctxt "block description"
+msgid "The logos of your clients and projects, sized to look alike, in a grid or scrolling."
+msgstr ""
+
+#: blocks/logo-wall/block.json
+msgctxt "block keyword"
+msgid "logos"
+msgstr ""
+
+#: blocks/logo-wall/block.json
+msgctxt "block keyword"
+msgid "clients"
+msgstr ""
+
+#: blocks/logo-wall/block.json
+msgctxt "block keyword"
+msgid "carousel"
+msgstr ""
+
+#: blocks/logo-wall/block.json
+#: blocks/project-details/block.json
+#: blocks/project-links/block.json
+#: blocks/project-list/block.json
+#: blocks/projects/block.json
+msgctxt "block keyword"
+msgid "portfolio"
+msgstr ""
+
 #: blocks/project-details/block.json
 msgctxt "block title"
 msgid "Project Details"
@@ -1384,14 +1643,6 @@ msgstr ""
 #: blocks/project-details/block.json
 msgctxt "block description"
 msgid "The details box of a portfolio project: type, platforms, technologies, version, client, links."
-msgstr ""
-
-#: blocks/project-details/block.json
-#: blocks/project-links/block.json
-#: blocks/project-list/block.json
-#: blocks/projects/block.json
-msgctxt "block keyword"
-msgid "portfolio"
 msgstr ""
 
 #: blocks/project-details/block.json

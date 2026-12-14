@@ -398,6 +398,8 @@ final class Items {
 			'clients'        => $clients,
 			'image'          => self::image( (int) get_post_thumbnail_id( $post ) ),
 			'image_wide'     => self::image( (int) $f( 'image_wide' ) ),
+			'logo'           => self::image( (int) $f( 'logo' ) ),
+			'logo_wall'      => (bool) $f( 'logo_wall' ),
 			'media'          => (string) $f( 'media' ),
 			'background'     => (string) $f( 'background' ),
 			'position'       => (string) $f( 'position' ),
@@ -541,6 +543,7 @@ final class Items {
 			$data['sector']      = (string) Fields::get_term( $term->term_id, $term->taxonomy, 'sector' );
 			$data['description'] = trim( wp_strip_all_tags( $term->description ) );
 			$data['logo']        = self::image( (int) Fields::get_term( $term->term_id, $term->taxonomy, 'logo' ) );
+			$data['logo_wall']   = (bool) Fields::get_term( $term->term_id, $term->taxonomy, 'logo_wall' );
 			return $data;
 		}
 		$link        = get_term_link( $term );

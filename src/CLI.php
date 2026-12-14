@@ -146,6 +146,62 @@ final class CLI {
 	}
 
 	/**
+	 * Lists the logos of a logo wall with their normalized size, or measures again the empty margins of every logo.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--measure]
+	 * : Measure again the logos of all the clients and projects (and the main images of the projects).
+	 *
+	 * [--<field>=<value>]
+	 * : Any argument of projectarium_logo_wall(), e.g. --source=clients --height=40 --missing=image.
+	 *
+	 * [--format=<format>]
+	 * : table, csv, json or yaml.
+	 * ---
+	 * default: table
+	 * ---
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp projectarium logo-wall
+	 *     wp projectarium logo-wall --source=clients --height=40
+	 *     wp projectarium logo-wall --measure
+	 *
+	 * @subcommand logo-wall
+	 *
+	 * @param array $args       Positional arguments.
+	 * @param array $assoc_args Options.
+	 * @return void
+	 */
+	public function logo_wall( $args, $assoc_args ) {
+		if ( \WP_CLI\Utils\get_flag_value( $assoc_args, 'measure', false ) ) {
+			list( $measured, $cut ) = Logo_Wall::measure_all();
+			\WP_CLI::success( sprintf( '%d image(s) measured, %d with empty margins to cut.', $measured, $cut ) );
+			return;
+		}
+		$format = (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'format', 'table' );
+		unset( $assoc_args['format'] );
+		$rows = array();
+		foreach ( Logo_Wall::entries( $assoc_args ) as $entry ) {
+			$rows[] = array(
+				'kind'  => $entry['kind'],
+				'id'    => $entry['id'],
+				'name'  => $entry['name'],
+				'image' => $entry['image'] . ( $entry['fallback'] ? ' (main image)' : '' ),
+				'size'  => $entry['width'] . 'x' . $entry['height'],
+				'cut'   => $entry['box'] ? implode( ' ', $entry['box'] ) : '-',
+			);
+		}
+		if ( ! $rows ) {
+			\WP_CLI::line( 'No logos: add a logo to the clients or projects, or try --missing=image.' );
+			return;
+		}
+		\WP_CLI\Utils\format_items( $format, $rows, array( 'kind', 'id', 'name', 'image', 'size', 'cut' ) );
+		unset( $args );
+	}
+
+	/**
 	 * Prints the result of a migration or revert.
 	 *
 	 * @param array $result Result.

@@ -1,0 +1,184 @@
+/*
+ * Projectarium: logo walls (Logo Wall block, [projectarium_logo_wall], projectarium_logo_wall()).
+ * Loaded also with theme support; a theme with its own styles can dequeue the "projectarium-logo-wall" handle.
+ * Each logo has its normalized size inline (width and aspect ratio); here only the layout and the colour modes.
+ */
+
+.projectarium-logo-wall {
+	--projectarium-lw-min: max(4.5rem, calc(var(--projectarium-lw-height, 48px) * 1.75));
+	margin: 1.5rem 0;
+}
+
+.projectarium-logo-wall__title {
+	margin: 0 0 var(--projectarium-lw-gap, 32px);
+	text-align: center;
+}
+
+.projectarium-logo-wall__items,
+.projectarium-logo-wall__track {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.projectarium-logo-wall__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--projectarium-lw-height, 48px);
+	margin: 0;
+	padding: 0;
+}
+
+.projectarium-logo-wall__item::before,
+.projectarium-logo-wall__item::marker {
+	content: none;
+}
+
+.projectarium-logo-wall__link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 100%;
+	color: inherit;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.projectarium-logo-wall__logo {
+	display: block;
+	flex: none;
+	max-width: 100%;
+	height: auto;
+}
+
+.projectarium-logo-wall__logo img {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+/* A logo cut to its box: the whole image, bigger, moved so that its empty margins fall outside. */
+.projectarium-logo-wall__logo--cut {
+	position: relative;
+	overflow: hidden;
+}
+
+.projectarium-logo-wall__logo--cut img {
+	position: absolute;
+	max-width: none;
+}
+
+.projectarium-logo-wall__caption {
+	margin-top: 0.5em;
+	font-size: 0.8125rem;
+	line-height: 1.3;
+	text-align: center;
+}
+
+/* Grid: as many per row as the columns, centred; under the shortest cell they wrap by themselves. */
+.projectarium-logo-wall__items {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: var(--projectarium-lw-gap, 32px);
+}
+
+.projectarium-logo-wall__items > .projectarium-logo-wall__item {
+	flex: 0 0 calc((100% - (var(--projectarium-lw-columns, 6) - 1) * var(--projectarium-lw-gap, 32px)) / var(--projectarium-lw-columns, 6));
+	min-width: min(100%, var(--projectarium-lw-min));
+}
+
+/* Colours. */
+.projectarium-logo-wall--grey .projectarium-logo-wall__logo img {
+	filter: grayscale(1);
+	opacity: 0.7;
+	transition: filter 0.2s, opacity 0.2s;
+}
+
+.projectarium-logo-wall--grey .projectarium-logo-wall__item:hover .projectarium-logo-wall__logo img,
+.projectarium-logo-wall--grey .projectarium-logo-wall__link:focus-visible .projectarium-logo-wall__logo img {
+	filter: none;
+	opacity: 1;
+}
+
+.projectarium-logo-wall--dark .projectarium-logo-wall__logo img {
+	filter: brightness(0);
+	opacity: 0.8;
+}
+
+.projectarium-logo-wall--light .projectarium-logo-wall__logo img {
+	filter: brightness(0) invert(1);
+	opacity: 0.85;
+}
+
+.projectarium-logo-wall--dark .projectarium-logo-wall__item:hover .projectarium-logo-wall__logo img,
+.projectarium-logo-wall--light .projectarium-logo-wall__item:hover .projectarium-logo-wall__logo img {
+	opacity: 1;
+}
+
+/* Scrolling: two copies of the row side by side, each moved by its own width. */
+.projectarium-logo-wall__row {
+	display: flex;
+	width: 100%;
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+	mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.projectarium-logo-wall__row + .projectarium-logo-wall__row {
+	margin-top: var(--projectarium-lw-gap, 32px);
+}
+
+.projectarium-logo-wall__track {
+	display: flex;
+	flex: none;
+	align-items: center;
+	animation: projectarium-logo-wall var(--projectarium-lw-duration, 30s) linear infinite;
+}
+
+.projectarium-logo-wall__row--right .projectarium-logo-wall__track {
+	animation-direction: reverse;
+}
+
+.projectarium-logo-wall__track > .projectarium-logo-wall__item {
+	flex: none;
+	margin-right: var(--projectarium-lw-gap, 32px);
+}
+
+.projectarium-logo-wall--pause .projectarium-logo-wall__row:hover .projectarium-logo-wall__track,
+.projectarium-logo-wall--pause .projectarium-logo-wall__row:focus-within .projectarium-logo-wall__track {
+	animation-play-state: paused;
+}
+
+@keyframes projectarium-logo-wall {
+	from { transform: translateX(0); }
+	to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.projectarium-logo-wall__row {
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+
+	.projectarium-logo-wall__track {
+		flex: 1 1 auto;
+		flex-wrap: wrap;
+		justify-content: center;
+		row-gap: var(--projectarium-lw-gap, 32px);
+		animation: none;
+	}
+
+	.projectarium-logo-wall__track[aria-hidden="true"],
+	.projectarium-logo-wall__item--repeat {
+		display: none;
+	}
+}

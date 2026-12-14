@@ -29,6 +29,7 @@ final class Templates {
 			'links'         => __( 'Link buttons of a project', 'projectarium' ),
 			'list'          => __( 'A list field of a project', 'projectarium' ),
 			'github-ribbon' => __( '"Fork me on GitHub" ribbon of a project', 'projectarium' ),
+			'logo-wall'     => __( 'Logo wall', 'projectarium' ),
 		);
 	}
 
@@ -72,7 +73,7 @@ final class Templates {
 		 * Filters the file of a template.
 		 *
 		 * @param string $path File: the copy in the theme, else the plugin's.
-		 * @param string $name Template name: details, projects, card, links, list or github-ribbon.
+		 * @param string $name Template name: details, projects, card, links, list, github-ribbon or logo-wall.
 		 * @param array  $args Arguments passed to the template.
 		 */
 		return (string) apply_filters( 'projectarium_template', $path, $name, $args );
@@ -97,7 +98,7 @@ final class Templates {
 		 * Filters the HTML of a template.
 		 *
 		 * @param string $html HTML.
-		 * @param string $name Template name: details, projects, card, links, list or github-ribbon.
+		 * @param string $name Template name: details, projects, card, links, list, github-ribbon or logo-wall.
 		 * @param array  $args Arguments passed to the template.
 		 */
 		return (string) apply_filters( 'projectarium_template_html', $html, (string) $name, $args );
