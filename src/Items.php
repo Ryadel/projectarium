@@ -78,6 +78,23 @@ final class Items {
 		add_action( 'deleted_post', array( __CLASS__, 'flush' ) );
 		add_action( 'edited_term', array( __CLASS__, 'flush' ) );
 		add_action( 'pll_language_defined', array( __CLASS__, 'flush' ) );
+		foreach ( array( 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ) as $hook ) {
+			add_action( $hook, array( __CLASS__, 'flush_meta' ), 10, 3 );
+		}
+	}
+
+	/**
+	 * Empties the cache when a meta of a project changes outside a save (e.g. update_post_meta() of the related ones).
+	 *
+	 * @param int|int[] $meta_id   Meta ID(s).
+	 * @param int       $object_id Post ID.
+	 * @param string    $meta_key  Meta key.
+	 * @return void
+	 */
+	public static function flush_meta( $meta_id, $object_id, $meta_key ) {
+		if ( 0 === strpos( (string) $meta_key, 'projectarium_' ) && Content::POST_TYPE === get_post_type( (int) $object_id ) ) {
+			self::flush();
+		}
 	}
 
 	/**
@@ -597,8 +614,8 @@ final class Items {
 
 	/**
 	 * The related projects chosen in the editor and the other projects of the same kind with a relevance above 0, most
-	 * relevant first; on equal relevance active first, then newer (release date), then by menu order, then as listed by
-	 * query().
+	 * relevant first; on equal relevance active first, then as listed by query() (release date, then publication date,
+	 * newest first).
 	 *
 	 * @param \WP_Post $post Project.
 	 * @param string   $lang Language.
@@ -666,12 +683,7 @@ final class Items {
 				if ( 0 === $cmp ) {
 					$cmp = (int) ( 'active' === $b[2]['status'] ) <=> (int) ( 'active' === $a[2]['status'] );
 				}
-				if ( 0 === $cmp ) {
-					$cmp = strcmp( $b[2]['date'], $a[2]['date'] );
-				}
-				if ( 0 === $cmp ) {
-					$cmp = $a[2]['menu_order'] <=> $b[2]['menu_order'];
-				}
+				// Then as listed by query() (release date, then publication date, newest first), as in 1.3.
 				return 0 === $cmp ? $a[1] <=> $b[1] : $cmp;
 			}
 		);
@@ -692,7 +704,7 @@ final class Items {
 	 */
 	private static function relevance( array $project, array $item, array $weights, callable $rarity ) {
 		$slugs  = static fn( array $terms ) => array_unique( wp_list_pluck( $terms, 'slug' ) );
-		$texts  = static fn( array $values ) => array_unique( array_filter( array_map( static fn( $t ) => strtolower( trim( (string) $t ) ), $values ), 'strlen' ) );
+		$texts  = static fn( array $values ) => array_unique( array_filter( array_map( array( __CLASS__, 'fold' ), $values ), 'strlen' ) );
 		$types  = count( array_intersect( $slugs( $project['types'] ), $slugs( $item['types'] ) ) );
 		$score  = $weights['client'] * count( array_intersect( $slugs( $project['clients'] ), $slugs( $item['clients'] ) ) );
 		$score += $weights['sector'] * ( array_intersect( $texts( wp_list_pluck( $project['clients'], 'sector' ) ), $texts( wp_list_pluck( $item['clients'], 'sector' ) ) ) ? 1 : 0 );
@@ -705,6 +717,17 @@ final class Items {
 			$score = (float) $weights['open_source'];
 		}
 		return 'active' === $item['status'] ? (float) $score : $score * $weights['legacy'];
+	}
+
+	/**
+	 * A text for comparisons: trimmed, without accents, lower case ("ÉNERGIE " = "énergie" = "energie").
+	 *
+	 * @param mixed $text Text.
+	 * @return string
+	 */
+	private static function fold( $text ) {
+		$text = remove_accents( trim( (string) $text ) );
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $text, 'UTF-8' ) : strtolower( $text );
 	}
 
 	/**

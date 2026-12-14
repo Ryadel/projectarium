@@ -155,16 +155,17 @@ The relevance adds up, per candidate:
 | Key           | Counts                                                              | Solutions | Products |
 |---------------|---------------------------------------------------------------------|-----------|----------|
 | `client`      | each client in common                                               | 6         | 0        |
-| `sector`      | the clients share a sector (same text, any case)                    | 3         | 0        |
+| `sector`      | the clients share a sector (same text, any case and accents)        | 3         | 0        |
 | `type`        | each project type in common                                         | 4         | 0        |
 | `type_any`    | at least one project type in common (once)                          | 0         | 2        |
 | `technology`  | each technology in common, times its rarity (1 down to about 0.3)   | 2         | 0        |
-| `platform`    | each platform in common (same text, any case)                       | 1         | 0        |
+| `platform`    | each platform in common (same text, any case and accents)           | 1         | 0        |
 | `open_source` | both open source, only when nothing else is in common               | 0         | 1        |
 | `legacy`      | multiplies the score of a legacy project (0 = never suggested)      | 1         | 0        |
 
-On equal relevance: active projects first, then the newest, then the manual order. The product weights give the
-related products of the earlier versions (same type first, then the other open source products, active only).
+On equal relevance: active projects first, then the newest release, then the latest published (the manual
+order does not count). The product weights give the related products of the earlier versions (same type first, then
+the other open source products, active only).
 
 ```php
 // Solutions: technologies count as much as the project types.
