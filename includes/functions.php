@@ -57,8 +57,10 @@ function projectarium_get_project( $post = null ) {
 }
 
 /**
- * Related projects of a project: the chosen ones, else the active projects of the same kind sharing a type, then
- * the other open source ones.
+ * Related projects of a project: the ones chosen in the editor, then the other projects of the same kind by relevance
+ * (client, sector, types, technologies weighted by rarity, platforms; for the products: same type, then open source).
+ * Projects with nothing in common are left out, so the list can be shorter than $number. Filters:
+ * projectarium_related_weights, projectarium_related_fill, projectarium_related.
  *
  * @param int|WP_Post|null $post   Project; default the current post.
  * @param int              $number Maximum number, -1 for all.

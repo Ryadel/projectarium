@@ -4,7 +4,7 @@ Tags: portfolio, projects, case studies, products, jetpack
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,7 @@ Projectarium stores your portfolio and leaves the presentation to your theme. It
 * Fields for what a portfolio page usually shows: label, lead, platforms, version and release date, license, languages, website and repository, trial version, link buttons in the order you choose (download, store pages, documentation…), an optional "Fork me on GitHub" ribbon, related projects and articles. Solutions also have the client, what was done, and a quote.
 * Clients with logo, website, sector and description, reused across solutions. They have no public pages.
 * Status (active or legacy), featured projects and manual order.
+* Related projects picked by relevance: same client or sector, project types, technologies (the rare ones count more), platforms. The ones you choose come first.
 * Every field is available in the block editor, in the classic editor (Classic Editor plugin) and in the REST API.
 
 **Fully customizable**
@@ -81,6 +82,10 @@ Back up your site first. Then use **Projectarium > Settings > Migration from Jet
 
 Projects keep their IDs and URLs. `--solutions=<slugs>` marks some projects as custom solutions, `--meta-map=_subtitle:lead` copies an existing field into a Projectarium one, and `--revert` goes back to Jetpack.
 
+= How are the related projects chosen? =
+
+The ones you pick in the editor come first, in your order. The remaining places go to the other projects of the same kind that have most in common with it: the same client or client sector, project types, technologies (a technology used by few projects counts more than one used by all) and platforms. A project with nothing in common is never shown, so the list can be shorter, or empty. Products keep the order of earlier versions: same type first, then the other open source products. Themes can change the weights with the `projectarium_related_weights` filter, and show only the chosen projects with `projectarium_related_fill`.
+
 = What happens to a project that is not translated? =
 
 With Polylang, it is shown only in its own language, like any other translated content. A theme can show it in the other languages too with the `projectarium_language_fallback` filter.
@@ -98,6 +103,12 @@ By default, projects, terms and fields stay in the database: they are your conte
 5. The Projects block on the portfolio index page, with the same theme.
 
 == Changelog ==
+
+= 1.4.0 =
+* Related projects by relevance. When a project has no related projects chosen in the editor, or fewer than the theme shows, the other projects of the same kind and language are ranked by what they have in common: the same client (weight 6), the same client sector (3), each project type (4), each technology (2, times its rarity: a technology used by every project counts about a third of one used only by these two), each platform (1). Projects with nothing in common are left out: a list can now be shorter than before, or empty, instead of showing unrelated projects. On equal relevance: active projects first, then the newest, then the manual order.
+* The related projects chosen in the editor come first and in their order, as before, but no longer leave the other places empty: the most relevant projects fill them. The `projectarium_related_fill` filter (return false) shows only the chosen ones.
+* Products keep the related projects of 1.3: active products sharing a type, then, for an open source product, the other open source ones.
+* New filter `projectarium_related_weights`: the weights per kind (`client`, `sector`, `type`, `type_any`, `technology`, `platform`, `open_source`, `legacy`), for example to suggest legacy projects or to rank products by technology too. `projectarium_get_related()` and the `projectarium_related` filter do not change.
 
 = 1.3.1 =
 * Link buttons conversion: every write is read back. A project is changed only once the record of the conversion holds its lists, and marked as converted only once its new list is written. A project that could not be written stays to do: the command reports it, and the conversion runs again by itself ten minutes later. A conversion cut short also resumes on a later request.

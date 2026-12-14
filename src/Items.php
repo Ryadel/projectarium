@@ -20,11 +20,53 @@ defined( 'ABSPATH' ) || exit;
 final class Items {
 
 	/**
+	 * Weights of the relevance of the related projects, per kind of the project (filter projectarium_related_weights):
+	 * - client: per client in common;
+	 * - sector: the clients share a sector (same text, any case);
+	 * - type: per project type in common; type_any: once, when at least one type is in common;
+	 * - technology: per technology in common, times its rarity among the projects of the kind (1 for a technology
+	 *   only these two use, down to about 0.3 for one that every project uses);
+	 * - platform: per platform in common (same text, any case);
+	 * - open_source: both open source, counted only when nothing else is in common;
+	 * - legacy: multiplies the score of a legacy project (0 = never suggested).
+	 * The products keep the order of 1.3 (same type first, then the other open source ones, active only).
+	 */
+	const RELATED_WEIGHTS = array(
+		'solution' => array(
+			'client'      => 6,
+			'sector'      => 3,
+			'type'        => 4,
+			'type_any'    => 0,
+			'technology'  => 2,
+			'platform'    => 1,
+			'open_source' => 0,
+			'legacy'      => 1,
+		),
+		'product'  => array(
+			'client'      => 0,
+			'sector'      => 0,
+			'type'        => 0,
+			'type_any'    => 2,
+			'technology'  => 0,
+			'platform'    => 0,
+			'open_source' => 1,
+			'legacy'      => 0,
+		),
+	);
+
+	/**
 	 * Normalized items per language, newest first.
 	 *
 	 * @var array<string,array[]>
 	 */
 	private static $cache = array();
+
+	/**
+	 * Related projects computed in this request, per project, language and number.
+	 *
+	 * @var array<string,array[]>
+	 */
+	private static $related = array();
 
 	/**
 	 * Adds the hooks that empty the cache.
@@ -44,7 +86,8 @@ final class Items {
 	 * @return void
 	 */
 	public static function flush() {
-		self::$cache = array();
+		self::$cache   = array();
+		self::$related = array();
 	}
 
 	/**
@@ -510,8 +553,9 @@ final class Items {
 	}
 
 	/**
-	 * Related projects of a project: the chosen ones, else the active projects of the same kind sharing a type, then
-	 * the other open source ones when the project is open source (any active solution for a solution), newest first.
+	 * Related projects of a project: the chosen ones first, in their order, then (filter projectarium_related_fill) the
+	 * other projects of the same kind and language by relevance (relevance()), most relevant first. A project with
+	 * nothing in common is never suggested: the list can be shorter than $number, or empty.
 	 *
 	 * @param int    $post_id Project ID (any translation).
 	 * @param int    $number  Maximum number, -1 for all.
@@ -523,40 +567,25 @@ final class Items {
 		if ( ! $post || Content::POST_TYPE !== $post->post_type ) {
 			return array();
 		}
-		$self    = self::build( $post, null === $lang ? Polylang::current_language() : $lang );
-		$exclude = $self['translations'];
-		if ( $self['related'] ) {
-			$items = self::query(
-				array(
-					'include' => $self['related'],
-					'exclude' => $exclude, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- filtered in PHP by query(), not a WP_Query argument.
-					'status'  => 'any',
-					'orderby' => 'include',
-					'number'  => $number,
-					'lang'    => $lang,
-				)
-			);
-		} else {
-			// Same kind, active; solutions: any other solution; products: sharing a type first, then, both open source.
-			$types = wp_list_pluck( $self['types'], 'slug' );
-			$first = array();
-			$then  = array();
-			foreach ( self::query(
-				array(
-					'kind'    => $self['kind'],
-					'exclude' => $exclude, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- filtered in PHP by query(), not a WP_Query argument.
-					'lang'    => $lang,
-				)
-			) as $item ) {
-				if ( 'solution' === $self['kind'] || array_intersect( $types, wp_list_pluck( $item['types'], 'slug' ) ) ) {
-					$first[] = $item;
-				} elseif ( $self['open_source'] && $item['open_source'] ) {
-					$then[] = $item;
-				}
-			}
-			$items = array_merge( $first, $then );
-			$items = $number >= 0 ? array_slice( $items, 0, $number ) : $items;
+		$lang   = null === $lang ? Polylang::current_language() : (string) $lang;
+		$number = (int) $number;
+		$key    = $post->ID . '|' . $lang;
+		if ( ! isset( self::$related[ $key ] ) ) {
+			self::$related[ $key ] = self::find_related( $post, $lang );
 		}
+		$found = self::$related[ $key ];
+		$items = $found['chosen'];
+		/**
+		 * Filters whether the places left after the related projects chosen in the editor are filled with the most
+		 * relevant other projects.
+		 *
+		 * @param bool $fill    True by default; false = only the chosen ones, when there are any.
+		 * @param int  $post_id Project ID.
+		 */
+		if ( ! $items || apply_filters( 'projectarium_related_fill', true, (int) $post_id ) ) {
+			$items = array_merge( $items, $found['relevant'] );
+		}
+		$items = $number >= 0 ? array_slice( $items, 0, $number ) : $items;
 		/**
 		 * Filters the related projects of a project.
 		 *
@@ -564,6 +593,118 @@ final class Items {
 		 * @param int     $post_id Project ID.
 		 */
 		return apply_filters( 'projectarium_related', $items, (int) $post_id );
+	}
+
+	/**
+	 * The related projects chosen in the editor and the other projects of the same kind with a relevance above 0, most
+	 * relevant first; on equal relevance active first, then newer (release date), then by menu order, then as listed by
+	 * query().
+	 *
+	 * @param \WP_Post $post Project.
+	 * @param string   $lang Language.
+	 * @return array{chosen:array[],relevant:array[]}
+	 */
+	private static function find_related( \WP_Post $post, $lang ) {
+		$self    = self::build( $post, $lang );
+		$exclude = $self['translations'];
+		$chosen  = $self['related'] ? self::query(
+			array(
+				'include' => $self['related'],
+				'exclude' => $exclude, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- filtered in PHP by query(), not a WP_Query argument.
+				'status'  => 'any',
+				'orderby' => 'include',
+				'lang'    => $lang,
+			)
+		) : array();
+		$kind    = isset( self::RELATED_WEIGHTS[ $self['kind'] ] ) ? $self['kind'] : 'solution';
+		/**
+		 * Filters the weights of the relevance of the related projects (see Items::RELATED_WEIGHTS).
+		 *
+		 * @param array  $weights Weights: client, sector, type, type_any, technology, platform, open_source, legacy.
+		 * @param string $kind    Kind of the project: product | solution.
+		 * @param int    $post_id Project ID.
+		 */
+		$weights = wp_parse_args( (array) apply_filters( 'projectarium_related_weights', self::RELATED_WEIGHTS[ $kind ], $kind, (int) $post->ID ), self::RELATED_WEIGHTS[ $kind ] );
+
+		// One query: every published project of the kind in the language (the candidates and the base of the rarity).
+		$pool = self::query(
+			array(
+				'kind'   => $self['kind'],
+				'status' => 'any',
+				'lang'   => $lang,
+			)
+		);
+		$uses = array();
+		foreach ( $pool as $item ) {
+			foreach ( array_unique( wp_list_pluck( $item['technologies'], 'slug' ) ) as $slug ) {
+				$uses[ $slug ] = ( isset( $uses[ $slug ] ) ? $uses[ $slug ] : 0 ) + 1;
+			}
+		}
+		$total  = max( 1, count( $pool ) );
+		$rarity = static function ( $slug ) use ( $uses, $total ) {
+			$count = isset( $uses[ $slug ] ) ? $uses[ $slug ] : 1;
+			return log( $total / $count + 1 ) / log( $total + 1 );
+		};
+		$taken  = array();
+		foreach ( $chosen as $item ) {
+			$taken = array_merge( $taken, $item['translations'] );
+		}
+		$relevant = array();
+		foreach ( $pool as $position => $item ) {
+			if ( array_intersect( $exclude, $item['translations'] ) || array_intersect( $taken, $item['translations'] ) ) {
+				continue;
+			}
+			$score = self::relevance( $self, $item, $weights, $rarity );
+			if ( $score > 0 ) {
+				$relevant[] = array( $score, $position, $item );
+			}
+		}
+		usort(
+			$relevant,
+			static function ( array $a, array $b ) {
+				$cmp = $b[0] <=> $a[0];
+				if ( 0 === $cmp ) {
+					$cmp = (int) ( 'active' === $b[2]['status'] ) <=> (int) ( 'active' === $a[2]['status'] );
+				}
+				if ( 0 === $cmp ) {
+					$cmp = strcmp( $b[2]['date'], $a[2]['date'] );
+				}
+				if ( 0 === $cmp ) {
+					$cmp = $a[2]['menu_order'] <=> $b[2]['menu_order'];
+				}
+				return 0 === $cmp ? $a[1] <=> $b[1] : $cmp;
+			}
+		);
+		return array(
+			'chosen'   => $chosen,
+			'relevant' => array_column( $relevant, 2 ),
+		);
+	}
+
+	/**
+	 * Relevance of a project for another one, with the weights of find_related(); 0 = nothing in common.
+	 *
+	 * @param array    $project The project.
+	 * @param array    $item    A candidate.
+	 * @param array    $weights Weights.
+	 * @param callable $rarity  Rarity of a technology slug, 0 to 1.
+	 * @return float
+	 */
+	private static function relevance( array $project, array $item, array $weights, callable $rarity ) {
+		$slugs  = static fn( array $terms ) => array_unique( wp_list_pluck( $terms, 'slug' ) );
+		$texts  = static fn( array $values ) => array_unique( array_filter( array_map( static fn( $t ) => strtolower( trim( (string) $t ) ), $values ), 'strlen' ) );
+		$types  = count( array_intersect( $slugs( $project['types'] ), $slugs( $item['types'] ) ) );
+		$score  = $weights['client'] * count( array_intersect( $slugs( $project['clients'] ), $slugs( $item['clients'] ) ) );
+		$score += $weights['sector'] * ( array_intersect( $texts( wp_list_pluck( $project['clients'], 'sector' ) ), $texts( wp_list_pluck( $item['clients'], 'sector' ) ) ) ? 1 : 0 );
+		$score += $weights['type'] * $types + $weights['type_any'] * ( $types ? 1 : 0 );
+		foreach ( array_intersect( $slugs( $project['technologies'] ), $slugs( $item['technologies'] ) ) as $slug ) {
+			$score += $weights['technology'] * $rarity( $slug );
+		}
+		$score += $weights['platform'] * count( array_intersect( $texts( $project['platforms'] ), $texts( $item['platforms'] ) ) );
+		if ( $score <= 0 && $project['open_source'] && $item['open_source'] ) {
+			$score = (float) $weights['open_source'];
+		}
+		return 'active' === $item['status'] ? (float) $score : $score * $weights['legacy'];
 	}
 
 	/**

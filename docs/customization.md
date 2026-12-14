@@ -143,3 +143,40 @@ Other functions: `projectarium_get_project()`, `projectarium_get_related()`, `pr
 them for their context.
 
 A normalized project can be changed for every consumer with the `projectarium_item` filter.
+
+### Related projects
+
+`projectarium_get_related( $post, $number )` returns the projects chosen in the editor, in their order, then the other
+projects of the same kind and language by relevance, up to `$number`. Projects with nothing in common are left out, so
+the list can be shorter than `$number`, or empty: plan the space for that (for example, show an invitation instead).
+
+The relevance adds up, per candidate:
+
+| Key           | Counts                                                              | Solutions | Products |
+|---------------|---------------------------------------------------------------------|-----------|----------|
+| `client`      | each client in common                                               | 6         | 0        |
+| `sector`      | the clients share a sector (same text, any case)                    | 3         | 0        |
+| `type`        | each project type in common                                         | 4         | 0        |
+| `type_any`    | at least one project type in common (once)                          | 0         | 2        |
+| `technology`  | each technology in common, times its rarity (1 down to about 0.3)   | 2         | 0        |
+| `platform`    | each platform in common (same text, any case)                       | 1         | 0        |
+| `open_source` | both open source, only when nothing else is in common               | 0         | 1        |
+| `legacy`      | multiplies the score of a legacy project (0 = never suggested)      | 1         | 0        |
+
+On equal relevance: active projects first, then the newest, then the manual order. The product weights give the
+related products of the earlier versions (same type first, then the other open source products, active only).
+
+```php
+// Solutions: technologies count as much as the project types.
+add_filter( 'projectarium_related_weights', function ( $weights, $kind ) {
+	if ( 'solution' === $kind ) {
+		$weights['technology'] = 4;
+	}
+	return $weights;
+}, 10, 2 );
+
+// Only the related projects chosen in the editor, when there are any.
+add_filter( 'projectarium_related_fill', '__return_false' );
+```
+
+The final list can still be changed with the `projectarium_related` filter.

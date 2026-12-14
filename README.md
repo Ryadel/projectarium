@@ -8,6 +8,8 @@ and REST API a theme needs to present them. The plugin stores the data; the them
 - Fully customizable: block bindings for every field, a Query Loop of projects, blocks and patterns for site owners;
   templates a theme can override; a PHP API for themes that print everything themselves. See
   [docs/customization.md](docs/customization.md).
+- Related projects by relevance (client, sector, types, technologies weighted by rarity, platforms), after the ones
+  chosen in the editor.
 - A portfolio index page with readable filters.
 - Polylang: translatable projects and terms, language-independent fields kept in sync.
 - In-place migration from Jetpack Portfolio (same IDs and URLs), with a dry run and a way back.
